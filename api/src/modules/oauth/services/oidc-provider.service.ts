@@ -321,9 +321,27 @@ export class OidcProviderService implements OnModuleInit {
     });
     provider.on('grant.error', (ctx, err) => {
       this.logger.warn(
-        `grant.error: ${err.error} detail=${err.error_description ?? err.message}`,
+        `grant.error: ${err.error} detail=${err.error_description ?? err.message} ${this.describeClient(ctx)}`,
       );
     });
+    provider.on('grant.revoked', (ctx, grantId) => {
+      this.logger.warn(
+        `grant.revoked grant_id=${grantId} route=${ctx?.oidc?.route} ${this.describeClient(ctx)}`,
+      );
+    });
+    // Shows whether a client sent prompt=login without consent, which makes
+    // oidc-provider drop offline_access (no refresh token => drops every 15 min).
+    provider.on('authorization.success', (ctx) => {
+      this.logger.log(
+        `authorization.success ${this.describeClient(ctx)} prompt=${ctx?.oidc?.params?.prompt ?? '-'} scope="${ctx?.oidc?.params?.scope ?? ''}"`,
+      );
+    });
+  }
+
+  private describeClient(ctx: any): string {
+    const clientId = ctx?.oidc?.client?.clientId ?? ctx?.oidc?.params?.client_id;
+    const userAgent = ctx?.get?.('user-agent') ?? ctx?.headers?.['user-agent'];
+    return `client_id=${clientId ?? '-'} user_agent="${userAgent ?? '-'}"`;
   }
 
   /**

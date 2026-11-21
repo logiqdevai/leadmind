@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import type { Adapter, AdapterPayload } from 'oidc-provider';
 import { PrismaService } from '@/core/databases/prisma/prisma.service';
 import { Prisma } from '@/generated/prisma';
@@ -14,7 +15,18 @@ import { Prisma } from '@/generated/prisma';
  * every community adapter (mongo/redis) linked from the oidc-provider docs -
  * it avoids a bespoke Prisma model per oidc-provider concept.
  */
+/**
+ * How long a rotated refresh token is still accepted after its first use.
+ * oidc-provider treats any reuse of a consumed refresh token as theft and
+ * revokes the whole grant, which disconnects the app. Real clients race
+ * (parallel requests refreshing after a 401) and retry after dropped
+ * responses, so a short window is tolerated: the reuse just rotates again.
+ */
+const REFRESH_TOKEN_REUSE_GRACE_MS = 20_000;
+
 export class PrismaOidcAdapter implements Adapter {
+  private static readonly logger = new Logger('PrismaOidcAdapter');
+
   constructor(
     private readonly name: string,
     private readonly prisma: PrismaService,
@@ -65,8 +77,10 @@ export class PrismaOidcAdapter implements Adapter {
   }
 
   async consume(id: string): Promise<void> {
+    // Conditional so the original consumption time is kept: a reuse inside
+    // the grace window must not push the window forward.
     await this.prisma.oAuthModel.updateMany({
-      where: { model_name: this.name, key: id },
+      where: { model_name: this.name, key: id, consumed_at: null },
       data: { consumed_at: new Date() },
     });
   }
@@ -96,6 +110,15 @@ export class PrismaOidcAdapter implements Adapter {
 
     const payload = row.payload as unknown as AdapterPayload;
     if (!row.consumed_at) return payload;
+    if (
+      this.name === 'RefreshToken' &&
+      Date.now() - row.consumed_at.getTime() < REFRESH_TOKEN_REUSE_GRACE_MS
+    ) {
+      PrismaOidcAdapter.logger.warn(
+        `Refresh token reused ${Date.now() - row.consumed_at.getTime()}ms after rotation - accepted within grace window`,
+      );
+      return payload;
+    }
     return {
       ...payload,
       consumed: Math.floor(row.consumed_at.getTime() / 1000),
