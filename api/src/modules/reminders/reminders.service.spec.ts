@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { ReminderStatus } from '@/generated/prisma';
 import { RemindersService } from './reminders.service';
 
@@ -106,6 +106,84 @@ describe('RemindersService assignees', () => {
         expect(prisma.reminder.findMany.mock.calls[0][0].where.AND).toEqual([
             { OR: [{ assignees: { some: { user_uuid: ME } } }, { assignees: { none: {} } }] },
         ]);
+    });
+
+    describe('private reminders', () => {
+        const dto = { contact_uuid: 'c-1', remind_at: FUTURE };
+
+        it('are stored for their creator alone, whoever else was picked', async () => {
+            const { service, prisma } = setup();
+            await service.create(ORG, { ...dto, is_private: true, assignee_user_uuids: ['user-2'] }, { created_by_user_uuid: ME });
+            expect(assigneesWritten(prisma)).toEqual([ME]);
+            const data = prisma.reminder.create.mock.calls[0][0].data;
+            expect(data.is_private).toBe(true);
+            expect(data.created_by_user_uuid).toBe(ME);
+        });
+
+        it('need a member to own them', async () => {
+            const { service, prisma } = setup();
+            await expect(service.create(ORG, { ...dto, is_private: true })).rejects.toBeInstanceOf(BadRequestException);
+            expect(prisma.reminder.create).not.toHaveBeenCalled();
+        });
+
+        it('are public by default', async () => {
+            const { service, prisma } = setup();
+            await service.create(ORG, dto, { created_by_user_uuid: ME });
+            expect(prisma.reminder.create.mock.calls[0][0].data.is_private).toBe(false);
+        });
+
+        it('only notify their creator', async () => {
+            const { service } = setup();
+            expect(
+                await service.getRecipientUserUuids({
+                    organisation_uuid: ORG,
+                    assignees: [],
+                    is_private: true,
+                    created_by_user_uuid: ME,
+                }),
+            ).toEqual([ME]);
+        });
+
+        it('are hidden from other members when listing, but nothing is filtered without a viewer', async () => {
+            const { service, prisma } = setup();
+            await service.findAll(ORG, {}, ME);
+            expect(prisma.reminder.findMany.mock.calls[0][0].where.AND).toEqual([
+                { OR: [{ is_private: false }, { created_by_user_uuid: ME }] },
+            ]);
+            await service.findAll(ORG, {});
+            expect(prisma.reminder.findMany.mock.calls[1][0].where.AND).toBeUndefined();
+        });
+
+        it('look like they do not exist to other members', async () => {
+            const { service, prisma } = setup();
+            prisma.reminder.findFirst.mockResolvedValue(null);
+            await expect(service.findOne(ORG, 'rem-1', 'user-2')).rejects.toBeInstanceOf(NotFoundException);
+            expect(prisma.reminder.findFirst.mock.calls[0][0].where).toEqual({
+                uuid: 'rem-1',
+                organisation_uuid: ORG,
+                OR: [{ is_private: false }, { created_by_user_uuid: 'user-2' }],
+            });
+        });
+
+        it('can only have their privacy changed by the creator', async () => {
+            const { service, prisma } = setup();
+            prisma.reminder.findFirst.mockResolvedValue({
+                uuid: 'rem-1',
+                status: ReminderStatus.PENDING,
+                job_id: null,
+                is_private: false,
+                created_by_user_uuid: ME,
+            });
+            await expect(service.update(ORG, 'rem-1', { is_private: true }, 'user-2')).rejects.toBeInstanceOf(
+                ForbiddenException,
+            );
+            expect(prisma.reminder.update).not.toHaveBeenCalled();
+
+            await service.update(ORG, 'rem-1', { is_private: true }, ME);
+            const data = prisma.reminder.update.mock.calls[0][0].data;
+            expect(data.is_private).toBe(true);
+            expect(data.assignees).toEqual({ deleteMany: {}, create: [{ user_uuid: ME }] });
+        });
     });
 
     describe('getRecipientUserUuids', () => {

@@ -75,8 +75,14 @@ export const ApiRoutes = {
         threads: (uuid: string) => `/contacts/${uuid}/threads`,
         from_lead: (lead_uuid: string) => `/contacts/from-lead/${lead_uuid}`,
     },
+    call_scripts: {
+        list: "/call-scripts",
+        detail: (uuid: string) => `/call-scripts/${uuid}`,
+        set_default: (uuid: string) => `/call-scripts/${uuid}/default`,
+    },
     calls: {
         list: "/calls",
+        stats: "/calls/stats",
     },
     outreach: {
         list_messages: "/outreach/messages",

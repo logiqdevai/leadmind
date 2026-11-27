@@ -1,5 +1,6 @@
 import {
     BadRequestException,
+    ForbiddenException,
     Injectable,
     NotFoundException,
 } from '@nestjs/common';
@@ -15,6 +16,7 @@ import { UpdateReminderDto } from './dto/update-reminder.dto';
 import { ListRemindersDto } from './dto/list-reminders.dto';
 import { ActivityUndoRegistry } from '@/modules/activity-logs/activity-undo.registry';
 import { ReminderCalendarService } from './services/reminder-calendar.service';
+import { reminderVisibleTo } from './reminders.constants';
 
 const CONTACT_SELECT = {
     uuid: true,
@@ -81,13 +83,20 @@ export class RemindersService {
             throw new BadRequestException('Reminder date must be in the future');
         }
 
-        const assigneeUuids = await this.resolveAssignees(
-            organisation_uuid,
-            dto.assignee_user_uuids ?? (opts?.created_by_user_uuid ? [opts.created_by_user_uuid] : []),
-        );
+        const isPrivate = dto.is_private === true;
+        if (isPrivate && !opts?.created_by_user_uuid) {
+            throw new BadRequestException('A private reminder needs a member to own it');
+        }
+        // A private reminder is for its creator alone.
+        const assigneeUuids = isPrivate
+            ? [opts!.created_by_user_uuid!]
+            : await this.resolveAssignees(
+                  organisation_uuid,
+                  dto.assignee_user_uuids ?? (opts?.created_by_user_uuid ? [opts.created_by_user_uuid] : []),
+              );
 
         // Checked up front so a missing calendar connection doesn't leave a half-made reminder behind.
-        const calendarOwnerUuid = dto.calendar_user_uuid ?? opts?.created_by_user_uuid;
+        const calendarOwnerUuid = isPrivate ? opts?.created_by_user_uuid : (dto.calendar_user_uuid ?? opts?.created_by_user_uuid);
         const calendarConnection =
             dto.add_to_google_calendar && calendarOwnerUuid
                 ? await this.calendar.requireConnection(
@@ -109,6 +118,8 @@ export class RemindersService {
                 type: opts?.type ?? ReminderType.GENERAL,
                 outreach_message_uuid: opts?.outreach_message_uuid,
                 metadata: opts?.metadata,
+                is_private: isPrivate,
+                created_by_user_uuid: opts?.created_by_user_uuid,
                 assignees: { create: assigneeUuids.map((user_uuid) => ({ user_uuid })) },
             },
             include: REMINDER_INCLUDE,
@@ -146,24 +157,25 @@ export class RemindersService {
         return { user_uuids: await this.calendar.connectedUserUuids(organisation_uuid) };
     }
 
-    async findAll(organisation_uuid: string, query: ListRemindersDto) {
+    /** `viewer_uuid` hides other members' private reminders. */
+    async findAll(organisation_uuid: string, query: ListRemindersDto, viewer_uuid?: string) {
         const now = new Date();
         const where: Prisma.ReminderWhereInput = { organisation_uuid };
+        const and: Prisma.ReminderWhereInput[] = viewer_uuid ? [reminderVisibleTo(viewer_uuid)] : [];
         const timezone = await this.resolveTimezone(organisation_uuid, query.timezone);
 
         if (query.contact_uuid) where.contact_uuid = query.contact_uuid;
         if (query.status) where.status = query.status;
         if (query.for_user_uuid) {
             // What this member receives: reminders assigned to them plus the ones for everyone.
-            where.AND = [
-                {
-                    OR: [
-                        { assignees: { some: { user_uuid: query.for_user_uuid } } },
-                        { assignees: { none: {} } },
-                    ],
-                },
-            ];
+            and.push({
+                OR: [
+                    { assignees: { some: { user_uuid: query.for_user_uuid } } },
+                    { assignees: { none: {} } },
+                ],
+            });
         }
+        if (and.length > 0) where.AND = and;
 
         if (query.range === 'today') {
             // End of the day in the caller's timezone, not the server's.
@@ -247,9 +259,9 @@ export class RemindersService {
         return org?.timezone ?? 'UTC';
     }
 
-    async findOne(organisation_uuid: string, uuid: string): Promise<ReminderView> {
+    async findOne(organisation_uuid: string, uuid: string, viewer_uuid?: string): Promise<ReminderView> {
         const reminder = await this.prisma.reminder.findFirst({
-            where: { uuid, organisation_uuid },
+            where: { uuid, organisation_uuid, ...reminderVisibleTo(viewer_uuid) },
             include: REMINDER_INCLUDE,
         });
         if (!reminder) throw new NotFoundException('Reminder not found');
@@ -260,7 +272,14 @@ export class RemindersService {
      * Members who should get this reminder: its assignees that are still in the organisation, or every
      * member when it has none (or when all of its assignees have since left).
      */
-    async getRecipientUserUuids(reminder: { organisation_uuid: string; assignees: { uuid?: string; user_uuid?: string }[] }) {
+    async getRecipientUserUuids(reminder: {
+        organisation_uuid: string;
+        assignees: { uuid?: string; user_uuid?: string }[];
+        is_private?: boolean;
+        created_by_user_uuid?: string | null;
+    }) {
+        // Private reminders reach only the member who owns them.
+        if (reminder.is_private && reminder.created_by_user_uuid) return [reminder.created_by_user_uuid];
         const members = await this.prisma.organisationMember.findMany({
             where: { organisation_uuid: reminder.organisation_uuid },
             select: { user_uuid: true },
@@ -298,9 +317,18 @@ export class RemindersService {
         actor_user_uuid?: string,
     ): Promise<ReminderView> {
         const existing = await this.prisma.reminder.findFirst({
-            where: { uuid, organisation_uuid },
+            where: { uuid, organisation_uuid, ...reminderVisibleTo(actor_user_uuid) },
         });
         if (!existing) throw new NotFoundException('Reminder not found');
+
+        if (dto.is_private !== undefined && dto.is_private !== existing.is_private) {
+            if (!actor_user_uuid || (existing.created_by_user_uuid && existing.created_by_user_uuid !== actor_user_uuid)) {
+                throw new ForbiddenException('Only the member who created a reminder can change whether it is private');
+            }
+        }
+        const willBePrivate = dto.is_private ?? existing.is_private;
+        // Whoever owns a private reminder: its creator, or the member who is making it private.
+        const privateOwner = existing.created_by_user_uuid ?? actor_user_uuid;
 
         const remindAt = dto.remind_at ? new Date(dto.remind_at) : undefined;
         if (remindAt && remindAt <= new Date()) {
@@ -311,7 +339,7 @@ export class RemindersService {
         if (addingToCalendar && !actor_user_uuid) {
             throw new BadRequestException('Cannot add this reminder to a Google Calendar without a member');
         }
-        const calendarOwnerUuid = dto.calendar_user_uuid ?? actor_user_uuid!;
+        const calendarOwnerUuid = willBePrivate ? (privateOwner ?? actor_user_uuid!) : (dto.calendar_user_uuid ?? actor_user_uuid!);
         const newConnection = addingToCalendar
             ? await this.calendar.requireConnection(organisation_uuid, calendarOwnerUuid, calendarOwnerUuid === actor_user_uuid)
             : null;
@@ -340,9 +368,11 @@ export class RemindersService {
         }
 
         const assigneeUuids =
-            dto.assignee_user_uuids !== undefined
-                ? await this.resolveAssignees(organisation_uuid, dto.assignee_user_uuids)
-                : undefined;
+            willBePrivate && privateOwner && (dto.is_private === true || dto.assignee_user_uuids !== undefined)
+                ? [privateOwner]
+                : dto.assignee_user_uuids !== undefined
+                  ? await this.resolveAssignees(organisation_uuid, dto.assignee_user_uuids)
+                  : undefined;
 
         const updated = await this.prisma.reminder.update({
             where: { uuid },
@@ -351,6 +381,10 @@ export class RemindersService {
                 notes: dto.notes,
                 remind_at: remindAt,
                 status: dto.status,
+                ...(dto.is_private !== undefined && {
+                    is_private: dto.is_private,
+                    ...(dto.is_private && privateOwner && { created_by_user_uuid: privateOwner }),
+                }),
                 ...(newJobId !== undefined && { job_id: newJobId }),
                 ...(isStatusChange && { job_id: null }),
                 ...(assigneeUuids !== undefined && {
@@ -400,13 +434,13 @@ export class RemindersService {
         return reminder;
     }
 
-    async complete(organisation_uuid: string, uuid: string) {
-        return this.update(organisation_uuid, uuid, { status: ReminderStatus.COMPLETED });
+    async complete(organisation_uuid: string, uuid: string, viewer_uuid?: string) {
+        return this.update(organisation_uuid, uuid, { status: ReminderStatus.COMPLETED }, viewer_uuid);
     }
 
-    async remove(organisation_uuid: string, uuid: string) {
+    async remove(organisation_uuid: string, uuid: string, viewer_uuid?: string) {
         const existing = await this.prisma.reminder.findFirst({
-            where: { uuid, organisation_uuid },
+            where: { uuid, organisation_uuid, ...reminderVisibleTo(viewer_uuid) },
             include: { assignees: { select: { user_uuid: true } } },
         });
         if (!existing) throw new NotFoundException('Reminder not found');
@@ -420,20 +454,22 @@ export class RemindersService {
         return { uuid };
     }
 
-    async getUpcomingStats(organisation_uuid: string) {
+    async getUpcomingStats(organisation_uuid: string, viewer_uuid?: string) {
+        const visible = reminderVisibleTo(viewer_uuid);
         const now = new Date();
         const todayEnd = new Date(now);
         todayEnd.setHours(23, 59, 59, 999);
 
         const [pending, due_today, overdue, completed_this_week] = await Promise.all([
             this.prisma.reminder.count({
-                where: { organisation_uuid, status: ReminderStatus.PENDING },
+                where: { organisation_uuid, status: ReminderStatus.PENDING, ...visible },
             }),
             this.prisma.reminder.count({
                 where: {
                     organisation_uuid,
                     status: ReminderStatus.PENDING,
                     remind_at: { gte: now, lte: todayEnd },
+                    ...visible,
                 },
             }),
             this.prisma.reminder.count({
@@ -441,6 +477,7 @@ export class RemindersService {
                     organisation_uuid,
                     status: ReminderStatus.PENDING,
                     remind_at: { lt: now },
+                    ...visible,
                 },
             }),
             this.prisma.reminder.count({
@@ -448,6 +485,7 @@ export class RemindersService {
                     organisation_uuid,
                     status: ReminderStatus.COMPLETED,
                     updated_at: { gte: new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000) },
+                    ...visible,
                 },
             }),
         ]);

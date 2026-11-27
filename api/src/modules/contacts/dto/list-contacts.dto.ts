@@ -31,9 +31,9 @@ import {
     SortOrder,
 } from '../constants/contact-sort-fields.constants';
 
-import { OpeningHoursFilterDto } from './opening-hours-filter.dto';
+import { CallActivityFilterDto } from './call-activity-filter.dto';
 
-export class ListContactsDto extends OpeningHoursFilterDto {
+export class ListContactsDto extends CallActivityFilterDto {
     @ApiPropertyOptional({ enum: LeadStatus })
     @IsOptional()
     @IsEnum(LeadStatus)

@@ -66,8 +66,12 @@ export class RemindersController {
     })
     @ApiResponse({ status: 200 })
     @ApiResponse({ status: 401, description: 'Unauthorized' })
-    findAll(@CurrentUser('organisation_uuid') organisation_uuid: string, @Query() query: ListRemindersDto) {
-        return this.remindersService.findAll(organisation_uuid, query);
+    findAll(
+        @CurrentUser('organisation_uuid') organisation_uuid: string,
+        @CurrentUser('uuid') user_uuid: string,
+        @Query() query: ListRemindersDto,
+    ) {
+        return this.remindersService.findAll(organisation_uuid, query, user_uuid);
     }
 
     @Get('calendar-members')
@@ -82,8 +86,8 @@ export class RemindersController {
     @ApiOperation({ summary: 'Reminder statistics: pending, due today, overdue, completed this week' })
     @ApiResponse({ status: 200 })
     @ApiResponse({ status: 401, description: 'Unauthorized' })
-    getStats(@CurrentUser('organisation_uuid') organisation_uuid: string) {
-        return this.remindersService.getUpcomingStats(organisation_uuid);
+    getStats(@CurrentUser('organisation_uuid') organisation_uuid: string, @CurrentUser('uuid') user_uuid: string) {
+        return this.remindersService.getUpcomingStats(organisation_uuid, user_uuid);
     }
 
     @Get(':uuid')
@@ -91,8 +95,12 @@ export class RemindersController {
     @ApiResponse({ status: 200 })
     @ApiResponse({ status: 401, description: 'Unauthorized' })
     @ApiResponse({ status: 404, description: 'Reminder not found' })
-    findOne(@CurrentUser('organisation_uuid') organisation_uuid: string, @Param('uuid') uuid: string) {
-        return this.remindersService.findOne(organisation_uuid, uuid);
+    findOne(
+        @CurrentUser('organisation_uuid') organisation_uuid: string,
+        @CurrentUser('uuid') user_uuid: string,
+        @Param('uuid') uuid: string,
+    ) {
+        return this.remindersService.findOne(organisation_uuid, uuid, user_uuid);
     }
 
     @ActivityLog({ entityType: ActivityEntityType.REMINDER, action: ActivityAction.UPDATED, entityUuidFrom: 'params.uuid' })
@@ -116,8 +124,12 @@ export class RemindersController {
     @ApiResponse({ status: 200 })
     @ApiResponse({ status: 401, description: 'Unauthorized' })
     @ApiResponse({ status: 404, description: 'Reminder not found' })
-    complete(@CurrentUser('organisation_uuid') organisation_uuid: string, @Param('uuid') uuid: string) {
-        return this.remindersService.complete(organisation_uuid, uuid);
+    complete(
+        @CurrentUser('organisation_uuid') organisation_uuid: string,
+        @CurrentUser('uuid') user_uuid: string,
+        @Param('uuid') uuid: string,
+    ) {
+        return this.remindersService.complete(organisation_uuid, uuid, user_uuid);
     }
 
     @ActivityLog({ entityType: ActivityEntityType.REMINDER, action: ActivityAction.DELETED, entityUuidFrom: 'params.uuid' })
@@ -132,7 +144,11 @@ export class RemindersController {
     @ApiResponse({ status: 401, description: 'Unauthorized' })
     @ApiResponse({ status: 403, description: 'Forbidden — organisation admin role required' })
     @ApiResponse({ status: 404, description: 'Reminder not found' })
-    remove(@CurrentUser('organisation_uuid') organisation_uuid: string, @Param('uuid') uuid: string) {
-        return this.remindersService.remove(organisation_uuid, uuid);
+    remove(
+        @CurrentUser('organisation_uuid') organisation_uuid: string,
+        @CurrentUser('uuid') user_uuid: string,
+        @Param('uuid') uuid: string,
+    ) {
+        return this.remindersService.remove(organisation_uuid, uuid, user_uuid);
     }
 }

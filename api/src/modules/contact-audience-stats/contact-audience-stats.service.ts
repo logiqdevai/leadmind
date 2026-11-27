@@ -1,3 +1,4 @@
+import { pickCallActivityFilters } from '@/modules/contacts/utils/call-activity-filter.utils';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import {
     CampaignContactStatus,
@@ -118,6 +119,7 @@ export class ContactAudienceStatsService {
             open_day: query.open_day,
             open_from: query.open_from,
             open_to: query.open_to,
+            ...pickCallActivityFilters(query),
         });
 
         const scopeAnd: Prisma.ContactWhereInput[] = [];

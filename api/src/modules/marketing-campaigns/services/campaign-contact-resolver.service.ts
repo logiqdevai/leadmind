@@ -1,3 +1,4 @@
+import { pickCallActivityFilters } from '@/modules/contacts/utils/call-activity-filter.utils';
 import { Injectable } from '@nestjs/common';
 import { Channel, Prisma } from '@/generated/prisma';
 import { PrismaService } from '@/core/databases/prisma/prisma.service';
@@ -42,6 +43,7 @@ export class CampaignContactResolverService {
             open_day: filters.open_day,
             open_from: filters.open_from,
             open_to: filters.open_to,
+            ...pickCallActivityFilters(filters),
         });
 
         const and: Prisma.ContactWhereInput[] = [];

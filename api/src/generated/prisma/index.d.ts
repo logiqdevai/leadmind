@@ -181,6 +181,13 @@ export type SenderProfile = $Result.DefaultSelection<Prisma.$SenderProfilePayloa
  */
 export type MessageTemplate = $Result.DefaultSelection<Prisma.$MessageTemplatePayload>
 /**
+ * Model CallScript
+ * What a caller reads during a call. Content is rich-text HTML with contact placeholders
+ * ({{contact.first_name}}, {{contact.last_name}}, {{contact.company}}) filled in at call time.
+ * At most one script per organisation is the default; the service keeps that invariant.
+ */
+export type CallScript = $Result.DefaultSelection<Prisma.$CallScriptPayload>
+/**
  * Model MarketingCampaign
  * 
  */
@@ -2050,6 +2057,16 @@ export class PrismaClient<
   get messageTemplate(): Prisma.MessageTemplateDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.callScript`: Exposes CRUD operations for the **CallScript** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CallScripts
+    * const callScripts = await prisma.callScript.findMany()
+    * ```
+    */
+  get callScript(): Prisma.CallScriptDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.marketingCampaign`: Exposes CRUD operations for the **MarketingCampaign** model.
     * Example usage:
     * ```ts
@@ -3045,6 +3062,7 @@ export namespace Prisma {
     WebsiteScrapeRequest: 'WebsiteScrapeRequest',
     SenderProfile: 'SenderProfile',
     MessageTemplate: 'MessageTemplate',
+    CallScript: 'CallScript',
     MarketingCampaign: 'MarketingCampaign',
     MarketingCampaignContact: 'MarketingCampaignContact',
     OpenAiBatchJob: 'OpenAiBatchJob',
@@ -3113,7 +3131,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "organisation" | "organisationMember" | "organisationInvitation" | "apiKey" | "filter" | "savedContactFilter" | "sidebarFavorite" | "scoringInstruction" | "filterScoringInstruction" | "rawLead" | "lead" | "leadEnrichment" | "contact" | "contactOpeningHour" | "contactInfo" | "contactFilter" | "contactEnrichment" | "contactScore" | "contactList" | "contactListMember" | "contactTag" | "interaction" | "outreachMessage" | "messageThread" | "outreachSequence" | "outreachSequenceStep" | "sequenceEnrollment" | "filterJob" | "bulkJob" | "websiteScrapeRequest" | "senderProfile" | "messageTemplate" | "marketingCampaign" | "marketingCampaignContact" | "openAiBatchJob" | "integration" | "integrationAccount" | "integrationKey" | "integrationAccountDomain" | "mailTesterTest" | "mxToolboxCheck" | "deliverabilitySchedule" | "deliverabilityRun" | "domainSendingGuard" | "reminder" | "reminderAssignee" | "form" | "formField" | "formCompletion" | "formCompletionValue" | "contactAudienceAnalysis" | "aiUsageLog" | "apifyUsageLog" | "messagingGoal" | "emailSendLimit" | "sendingPolicy" | "sendingPolicyStage" | "campaignIntegration" | "campaignIntegrationState" | "sendingUsageCounter" | "goalAchievement" | "goalPersonalBest" | "activityLog" | "oAuthModel" | "oAuthConnection" | "mcpToolInvocationLog" | "orgTag" | "orgTagAssignment" | "availabilitySchedule" | "availabilityOverride" | "bookingBlock" | "bookingRecurringBlock" | "bookingPage" | "bookingPageMember" | "bookingLink" | "bookingLinkVisit" | "booking" | "bookingEvent" | "bookingInviteSettings" | "bookingInviteTemplate" | "bookingInvitation" | "bookingNotification" | "bookingPageTemplate" | "calendarConnection" | "notification"
+      modelProps: "user" | "organisation" | "organisationMember" | "organisationInvitation" | "apiKey" | "filter" | "savedContactFilter" | "sidebarFavorite" | "scoringInstruction" | "filterScoringInstruction" | "rawLead" | "lead" | "leadEnrichment" | "contact" | "contactOpeningHour" | "contactInfo" | "contactFilter" | "contactEnrichment" | "contactScore" | "contactList" | "contactListMember" | "contactTag" | "interaction" | "outreachMessage" | "messageThread" | "outreachSequence" | "outreachSequenceStep" | "sequenceEnrollment" | "filterJob" | "bulkJob" | "websiteScrapeRequest" | "senderProfile" | "messageTemplate" | "callScript" | "marketingCampaign" | "marketingCampaignContact" | "openAiBatchJob" | "integration" | "integrationAccount" | "integrationKey" | "integrationAccountDomain" | "mailTesterTest" | "mxToolboxCheck" | "deliverabilitySchedule" | "deliverabilityRun" | "domainSendingGuard" | "reminder" | "reminderAssignee" | "form" | "formField" | "formCompletion" | "formCompletionValue" | "contactAudienceAnalysis" | "aiUsageLog" | "apifyUsageLog" | "messagingGoal" | "emailSendLimit" | "sendingPolicy" | "sendingPolicyStage" | "campaignIntegration" | "campaignIntegrationState" | "sendingUsageCounter" | "goalAchievement" | "goalPersonalBest" | "activityLog" | "oAuthModel" | "oAuthConnection" | "mcpToolInvocationLog" | "orgTag" | "orgTagAssignment" | "availabilitySchedule" | "availabilityOverride" | "bookingBlock" | "bookingRecurringBlock" | "bookingPage" | "bookingPageMember" | "bookingLink" | "bookingLinkVisit" | "booking" | "bookingEvent" | "bookingInviteSettings" | "bookingInviteTemplate" | "bookingInvitation" | "bookingNotification" | "bookingPageTemplate" | "calendarConnection" | "notification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5556,6 +5574,80 @@ export namespace Prisma {
           count: {
             args: Prisma.MessageTemplateCountArgs<ExtArgs>
             result: $Utils.Optional<MessageTemplateCountAggregateOutputType> | number
+          }
+        }
+      }
+      CallScript: {
+        payload: Prisma.$CallScriptPayload<ExtArgs>
+        fields: Prisma.CallScriptFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CallScriptFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CallScriptFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>
+          }
+          findFirst: {
+            args: Prisma.CallScriptFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CallScriptFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>
+          }
+          findMany: {
+            args: Prisma.CallScriptFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>[]
+          }
+          create: {
+            args: Prisma.CallScriptCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>
+          }
+          createMany: {
+            args: Prisma.CallScriptCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CallScriptCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>[]
+          }
+          delete: {
+            args: Prisma.CallScriptDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>
+          }
+          update: {
+            args: Prisma.CallScriptUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>
+          }
+          deleteMany: {
+            args: Prisma.CallScriptDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CallScriptUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CallScriptUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>[]
+          }
+          upsert: {
+            args: Prisma.CallScriptUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CallScriptPayload>
+          }
+          aggregate: {
+            args: Prisma.CallScriptAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCallScript>
+          }
+          groupBy: {
+            args: Prisma.CallScriptGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CallScriptGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CallScriptCountArgs<ExtArgs>
+            result: $Utils.Optional<CallScriptCountAggregateOutputType> | number
           }
         }
       }
@@ -9622,6 +9714,7 @@ export namespace Prisma {
     websiteScrapeRequest?: WebsiteScrapeRequestOmit
     senderProfile?: SenderProfileOmit
     messageTemplate?: MessageTemplateOmit
+    callScript?: CallScriptOmit
     marketingCampaign?: MarketingCampaignOmit
     marketingCampaignContact?: MarketingCampaignContactOmit
     openAiBatchJob?: OpenAiBatchJobOmit
@@ -10059,6 +10152,7 @@ export namespace Prisma {
     ai_usage_logs: number
     apify_usage_logs: number
     message_templates: number
+    call_scripts: number
     activity_logs: number
     messaging_goals: number
     org_tags: number
@@ -10109,6 +10203,7 @@ export namespace Prisma {
     ai_usage_logs?: boolean | OrganisationCountOutputTypeCountAi_usage_logsArgs
     apify_usage_logs?: boolean | OrganisationCountOutputTypeCountApify_usage_logsArgs
     message_templates?: boolean | OrganisationCountOutputTypeCountMessage_templatesArgs
+    call_scripts?: boolean | OrganisationCountOutputTypeCountCall_scriptsArgs
     activity_logs?: boolean | OrganisationCountOutputTypeCountActivity_logsArgs
     messaging_goals?: boolean | OrganisationCountOutputTypeCountMessaging_goalsArgs
     org_tags?: boolean | OrganisationCountOutputTypeCountOrg_tagsArgs
@@ -10293,6 +10388,13 @@ export namespace Prisma {
    */
   export type OrganisationCountOutputTypeCountMessage_templatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MessageTemplateWhereInput
+  }
+
+  /**
+   * OrganisationCountOutputType without action
+   */
+  export type OrganisationCountOutputTypeCountCall_scriptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CallScriptWhereInput
   }
 
   /**
@@ -14080,6 +14182,7 @@ export namespace Prisma {
     ai_usage_logs?: boolean | Organisation$ai_usage_logsArgs<ExtArgs>
     apify_usage_logs?: boolean | Organisation$apify_usage_logsArgs<ExtArgs>
     message_templates?: boolean | Organisation$message_templatesArgs<ExtArgs>
+    call_scripts?: boolean | Organisation$call_scriptsArgs<ExtArgs>
     activity_logs?: boolean | Organisation$activity_logsArgs<ExtArgs>
     messaging_goals?: boolean | Organisation$messaging_goalsArgs<ExtArgs>
     org_tags?: boolean | Organisation$org_tagsArgs<ExtArgs>
@@ -14169,6 +14272,7 @@ export namespace Prisma {
     ai_usage_logs?: boolean | Organisation$ai_usage_logsArgs<ExtArgs>
     apify_usage_logs?: boolean | Organisation$apify_usage_logsArgs<ExtArgs>
     message_templates?: boolean | Organisation$message_templatesArgs<ExtArgs>
+    call_scripts?: boolean | Organisation$call_scriptsArgs<ExtArgs>
     activity_logs?: boolean | Organisation$activity_logsArgs<ExtArgs>
     messaging_goals?: boolean | Organisation$messaging_goalsArgs<ExtArgs>
     org_tags?: boolean | Organisation$org_tagsArgs<ExtArgs>
@@ -14225,6 +14329,7 @@ export namespace Prisma {
       ai_usage_logs: Prisma.$AiUsageLogPayload<ExtArgs>[]
       apify_usage_logs: Prisma.$ApifyUsageLogPayload<ExtArgs>[]
       message_templates: Prisma.$MessageTemplatePayload<ExtArgs>[]
+      call_scripts: Prisma.$CallScriptPayload<ExtArgs>[]
       activity_logs: Prisma.$ActivityLogPayload<ExtArgs>[]
       messaging_goals: Prisma.$MessagingGoalPayload<ExtArgs>[]
       org_tags: Prisma.$OrgTagPayload<ExtArgs>[]
@@ -14678,6 +14783,7 @@ export namespace Prisma {
     ai_usage_logs<T extends Organisation$ai_usage_logsArgs<ExtArgs> = {}>(args?: Subset<T, Organisation$ai_usage_logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiUsageLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     apify_usage_logs<T extends Organisation$apify_usage_logsArgs<ExtArgs> = {}>(args?: Subset<T, Organisation$apify_usage_logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApifyUsageLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     message_templates<T extends Organisation$message_templatesArgs<ExtArgs> = {}>(args?: Subset<T, Organisation$message_templatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessageTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    call_scripts<T extends Organisation$call_scriptsArgs<ExtArgs> = {}>(args?: Subset<T, Organisation$call_scriptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     activity_logs<T extends Organisation$activity_logsArgs<ExtArgs> = {}>(args?: Subset<T, Organisation$activity_logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     messaging_goals<T extends Organisation$messaging_goalsArgs<ExtArgs> = {}>(args?: Subset<T, Organisation$messaging_goalsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagingGoalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     org_tags<T extends Organisation$org_tagsArgs<ExtArgs> = {}>(args?: Subset<T, Organisation$org_tagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -15632,6 +15738,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MessageTemplateScalarFieldEnum | MessageTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * Organisation.call_scripts
+   */
+  export type Organisation$call_scriptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    where?: CallScriptWhereInput
+    orderBy?: CallScriptOrderByWithRelationInput | CallScriptOrderByWithRelationInput[]
+    cursor?: CallScriptWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CallScriptScalarFieldEnum | CallScriptScalarFieldEnum[]
   }
 
   /**
@@ -55405,6 +55535,1150 @@ export namespace Prisma {
 
 
   /**
+   * Model CallScript
+   */
+
+  export type AggregateCallScript = {
+    _count: CallScriptCountAggregateOutputType | null
+    _avg: CallScriptAvgAggregateOutputType | null
+    _sum: CallScriptSumAggregateOutputType | null
+    _min: CallScriptMinAggregateOutputType | null
+    _max: CallScriptMaxAggregateOutputType | null
+  }
+
+  export type CallScriptAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type CallScriptSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type CallScriptMinAggregateOutputType = {
+    id: number | null
+    uuid: string | null
+    organisation_uuid: string | null
+    name: string | null
+    content: string | null
+    is_default: boolean | null
+    created_by_user_uuid: string | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type CallScriptMaxAggregateOutputType = {
+    id: number | null
+    uuid: string | null
+    organisation_uuid: string | null
+    name: string | null
+    content: string | null
+    is_default: boolean | null
+    created_by_user_uuid: string | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type CallScriptCountAggregateOutputType = {
+    id: number
+    uuid: number
+    organisation_uuid: number
+    name: number
+    content: number
+    is_default: number
+    created_by_user_uuid: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type CallScriptAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type CallScriptSumAggregateInputType = {
+    id?: true
+  }
+
+  export type CallScriptMinAggregateInputType = {
+    id?: true
+    uuid?: true
+    organisation_uuid?: true
+    name?: true
+    content?: true
+    is_default?: true
+    created_by_user_uuid?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type CallScriptMaxAggregateInputType = {
+    id?: true
+    uuid?: true
+    organisation_uuid?: true
+    name?: true
+    content?: true
+    is_default?: true
+    created_by_user_uuid?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type CallScriptCountAggregateInputType = {
+    id?: true
+    uuid?: true
+    organisation_uuid?: true
+    name?: true
+    content?: true
+    is_default?: true
+    created_by_user_uuid?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type CallScriptAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CallScript to aggregate.
+     */
+    where?: CallScriptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CallScripts to fetch.
+     */
+    orderBy?: CallScriptOrderByWithRelationInput | CallScriptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CallScriptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CallScripts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CallScripts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CallScripts
+    **/
+    _count?: true | CallScriptCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CallScriptAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CallScriptSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CallScriptMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CallScriptMaxAggregateInputType
+  }
+
+  export type GetCallScriptAggregateType<T extends CallScriptAggregateArgs> = {
+        [P in keyof T & keyof AggregateCallScript]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCallScript[P]>
+      : GetScalarType<T[P], AggregateCallScript[P]>
+  }
+
+
+
+
+  export type CallScriptGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CallScriptWhereInput
+    orderBy?: CallScriptOrderByWithAggregationInput | CallScriptOrderByWithAggregationInput[]
+    by: CallScriptScalarFieldEnum[] | CallScriptScalarFieldEnum
+    having?: CallScriptScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CallScriptCountAggregateInputType | true
+    _avg?: CallScriptAvgAggregateInputType
+    _sum?: CallScriptSumAggregateInputType
+    _min?: CallScriptMinAggregateInputType
+    _max?: CallScriptMaxAggregateInputType
+  }
+
+  export type CallScriptGroupByOutputType = {
+    id: number
+    uuid: string
+    organisation_uuid: string
+    name: string
+    content: string
+    is_default: boolean
+    created_by_user_uuid: string | null
+    created_at: Date
+    updated_at: Date
+    _count: CallScriptCountAggregateOutputType | null
+    _avg: CallScriptAvgAggregateOutputType | null
+    _sum: CallScriptSumAggregateOutputType | null
+    _min: CallScriptMinAggregateOutputType | null
+    _max: CallScriptMaxAggregateOutputType | null
+  }
+
+  type GetCallScriptGroupByPayload<T extends CallScriptGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CallScriptGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CallScriptGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CallScriptGroupByOutputType[P]>
+            : GetScalarType<T[P], CallScriptGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CallScriptSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    uuid?: boolean
+    organisation_uuid?: boolean
+    name?: boolean
+    content?: boolean
+    is_default?: boolean
+    created_by_user_uuid?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["callScript"]>
+
+  export type CallScriptSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    uuid?: boolean
+    organisation_uuid?: boolean
+    name?: boolean
+    content?: boolean
+    is_default?: boolean
+    created_by_user_uuid?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["callScript"]>
+
+  export type CallScriptSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    uuid?: boolean
+    organisation_uuid?: boolean
+    name?: boolean
+    content?: boolean
+    is_default?: boolean
+    created_by_user_uuid?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["callScript"]>
+
+  export type CallScriptSelectScalar = {
+    id?: boolean
+    uuid?: boolean
+    organisation_uuid?: boolean
+    name?: boolean
+    content?: boolean
+    is_default?: boolean
+    created_by_user_uuid?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type CallScriptOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "organisation_uuid" | "name" | "content" | "is_default" | "created_by_user_uuid" | "created_at" | "updated_at", ExtArgs["result"]["callScript"]>
+  export type CallScriptInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
+  }
+  export type CallScriptIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
+  }
+  export type CallScriptIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
+  }
+
+  export type $CallScriptPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CallScript"
+    objects: {
+      organisation: Prisma.$OrganisationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      uuid: string
+      organisation_uuid: string
+      name: string
+      content: string
+      is_default: boolean
+      created_by_user_uuid: string | null
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["callScript"]>
+    composites: {}
+  }
+
+  type CallScriptGetPayload<S extends boolean | null | undefined | CallScriptDefaultArgs> = $Result.GetResult<Prisma.$CallScriptPayload, S>
+
+  type CallScriptCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CallScriptFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CallScriptCountAggregateInputType | true
+    }
+
+  export interface CallScriptDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CallScript'], meta: { name: 'CallScript' } }
+    /**
+     * Find zero or one CallScript that matches the filter.
+     * @param {CallScriptFindUniqueArgs} args - Arguments to find a CallScript
+     * @example
+     * // Get one CallScript
+     * const callScript = await prisma.callScript.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CallScriptFindUniqueArgs>(args: SelectSubset<T, CallScriptFindUniqueArgs<ExtArgs>>): Prisma__CallScriptClient<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CallScript that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CallScriptFindUniqueOrThrowArgs} args - Arguments to find a CallScript
+     * @example
+     * // Get one CallScript
+     * const callScript = await prisma.callScript.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CallScriptFindUniqueOrThrowArgs>(args: SelectSubset<T, CallScriptFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CallScriptClient<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CallScript that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CallScriptFindFirstArgs} args - Arguments to find a CallScript
+     * @example
+     * // Get one CallScript
+     * const callScript = await prisma.callScript.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CallScriptFindFirstArgs>(args?: SelectSubset<T, CallScriptFindFirstArgs<ExtArgs>>): Prisma__CallScriptClient<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CallScript that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CallScriptFindFirstOrThrowArgs} args - Arguments to find a CallScript
+     * @example
+     * // Get one CallScript
+     * const callScript = await prisma.callScript.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CallScriptFindFirstOrThrowArgs>(args?: SelectSubset<T, CallScriptFindFirstOrThrowArgs<ExtArgs>>): Prisma__CallScriptClient<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CallScripts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CallScriptFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CallScripts
+     * const callScripts = await prisma.callScript.findMany()
+     * 
+     * // Get first 10 CallScripts
+     * const callScripts = await prisma.callScript.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const callScriptWithIdOnly = await prisma.callScript.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CallScriptFindManyArgs>(args?: SelectSubset<T, CallScriptFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CallScript.
+     * @param {CallScriptCreateArgs} args - Arguments to create a CallScript.
+     * @example
+     * // Create one CallScript
+     * const CallScript = await prisma.callScript.create({
+     *   data: {
+     *     // ... data to create a CallScript
+     *   }
+     * })
+     * 
+     */
+    create<T extends CallScriptCreateArgs>(args: SelectSubset<T, CallScriptCreateArgs<ExtArgs>>): Prisma__CallScriptClient<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CallScripts.
+     * @param {CallScriptCreateManyArgs} args - Arguments to create many CallScripts.
+     * @example
+     * // Create many CallScripts
+     * const callScript = await prisma.callScript.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CallScriptCreateManyArgs>(args?: SelectSubset<T, CallScriptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CallScripts and returns the data saved in the database.
+     * @param {CallScriptCreateManyAndReturnArgs} args - Arguments to create many CallScripts.
+     * @example
+     * // Create many CallScripts
+     * const callScript = await prisma.callScript.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CallScripts and only return the `id`
+     * const callScriptWithIdOnly = await prisma.callScript.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CallScriptCreateManyAndReturnArgs>(args?: SelectSubset<T, CallScriptCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CallScript.
+     * @param {CallScriptDeleteArgs} args - Arguments to delete one CallScript.
+     * @example
+     * // Delete one CallScript
+     * const CallScript = await prisma.callScript.delete({
+     *   where: {
+     *     // ... filter to delete one CallScript
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CallScriptDeleteArgs>(args: SelectSubset<T, CallScriptDeleteArgs<ExtArgs>>): Prisma__CallScriptClient<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CallScript.
+     * @param {CallScriptUpdateArgs} args - Arguments to update one CallScript.
+     * @example
+     * // Update one CallScript
+     * const callScript = await prisma.callScript.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CallScriptUpdateArgs>(args: SelectSubset<T, CallScriptUpdateArgs<ExtArgs>>): Prisma__CallScriptClient<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CallScripts.
+     * @param {CallScriptDeleteManyArgs} args - Arguments to filter CallScripts to delete.
+     * @example
+     * // Delete a few CallScripts
+     * const { count } = await prisma.callScript.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CallScriptDeleteManyArgs>(args?: SelectSubset<T, CallScriptDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CallScripts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CallScriptUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CallScripts
+     * const callScript = await prisma.callScript.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CallScriptUpdateManyArgs>(args: SelectSubset<T, CallScriptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CallScripts and returns the data updated in the database.
+     * @param {CallScriptUpdateManyAndReturnArgs} args - Arguments to update many CallScripts.
+     * @example
+     * // Update many CallScripts
+     * const callScript = await prisma.callScript.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CallScripts and only return the `id`
+     * const callScriptWithIdOnly = await prisma.callScript.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CallScriptUpdateManyAndReturnArgs>(args: SelectSubset<T, CallScriptUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CallScript.
+     * @param {CallScriptUpsertArgs} args - Arguments to update or create a CallScript.
+     * @example
+     * // Update or create a CallScript
+     * const callScript = await prisma.callScript.upsert({
+     *   create: {
+     *     // ... data to create a CallScript
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CallScript we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CallScriptUpsertArgs>(args: SelectSubset<T, CallScriptUpsertArgs<ExtArgs>>): Prisma__CallScriptClient<$Result.GetResult<Prisma.$CallScriptPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CallScripts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CallScriptCountArgs} args - Arguments to filter CallScripts to count.
+     * @example
+     * // Count the number of CallScripts
+     * const count = await prisma.callScript.count({
+     *   where: {
+     *     // ... the filter for the CallScripts we want to count
+     *   }
+     * })
+    **/
+    count<T extends CallScriptCountArgs>(
+      args?: Subset<T, CallScriptCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CallScriptCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CallScript.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CallScriptAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CallScriptAggregateArgs>(args: Subset<T, CallScriptAggregateArgs>): Prisma.PrismaPromise<GetCallScriptAggregateType<T>>
+
+    /**
+     * Group by CallScript.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CallScriptGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CallScriptGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CallScriptGroupByArgs['orderBy'] }
+        : { orderBy?: CallScriptGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CallScriptGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCallScriptGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CallScript model
+   */
+  readonly fields: CallScriptFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CallScript.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CallScriptClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    organisation<T extends OrganisationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganisationDefaultArgs<ExtArgs>>): Prisma__OrganisationClient<$Result.GetResult<Prisma.$OrganisationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CallScript model
+   */
+  interface CallScriptFieldRefs {
+    readonly id: FieldRef<"CallScript", 'Int'>
+    readonly uuid: FieldRef<"CallScript", 'String'>
+    readonly organisation_uuid: FieldRef<"CallScript", 'String'>
+    readonly name: FieldRef<"CallScript", 'String'>
+    readonly content: FieldRef<"CallScript", 'String'>
+    readonly is_default: FieldRef<"CallScript", 'Boolean'>
+    readonly created_by_user_uuid: FieldRef<"CallScript", 'String'>
+    readonly created_at: FieldRef<"CallScript", 'DateTime'>
+    readonly updated_at: FieldRef<"CallScript", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CallScript findUnique
+   */
+  export type CallScriptFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * Filter, which CallScript to fetch.
+     */
+    where: CallScriptWhereUniqueInput
+  }
+
+  /**
+   * CallScript findUniqueOrThrow
+   */
+  export type CallScriptFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * Filter, which CallScript to fetch.
+     */
+    where: CallScriptWhereUniqueInput
+  }
+
+  /**
+   * CallScript findFirst
+   */
+  export type CallScriptFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * Filter, which CallScript to fetch.
+     */
+    where?: CallScriptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CallScripts to fetch.
+     */
+    orderBy?: CallScriptOrderByWithRelationInput | CallScriptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CallScripts.
+     */
+    cursor?: CallScriptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CallScripts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CallScripts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CallScripts.
+     */
+    distinct?: CallScriptScalarFieldEnum | CallScriptScalarFieldEnum[]
+  }
+
+  /**
+   * CallScript findFirstOrThrow
+   */
+  export type CallScriptFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * Filter, which CallScript to fetch.
+     */
+    where?: CallScriptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CallScripts to fetch.
+     */
+    orderBy?: CallScriptOrderByWithRelationInput | CallScriptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CallScripts.
+     */
+    cursor?: CallScriptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CallScripts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CallScripts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CallScripts.
+     */
+    distinct?: CallScriptScalarFieldEnum | CallScriptScalarFieldEnum[]
+  }
+
+  /**
+   * CallScript findMany
+   */
+  export type CallScriptFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * Filter, which CallScripts to fetch.
+     */
+    where?: CallScriptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CallScripts to fetch.
+     */
+    orderBy?: CallScriptOrderByWithRelationInput | CallScriptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CallScripts.
+     */
+    cursor?: CallScriptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CallScripts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CallScripts.
+     */
+    skip?: number
+    distinct?: CallScriptScalarFieldEnum | CallScriptScalarFieldEnum[]
+  }
+
+  /**
+   * CallScript create
+   */
+  export type CallScriptCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CallScript.
+     */
+    data: XOR<CallScriptCreateInput, CallScriptUncheckedCreateInput>
+  }
+
+  /**
+   * CallScript createMany
+   */
+  export type CallScriptCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CallScripts.
+     */
+    data: CallScriptCreateManyInput | CallScriptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CallScript createManyAndReturn
+   */
+  export type CallScriptCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * The data used to create many CallScripts.
+     */
+    data: CallScriptCreateManyInput | CallScriptCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CallScript update
+   */
+  export type CallScriptUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CallScript.
+     */
+    data: XOR<CallScriptUpdateInput, CallScriptUncheckedUpdateInput>
+    /**
+     * Choose, which CallScript to update.
+     */
+    where: CallScriptWhereUniqueInput
+  }
+
+  /**
+   * CallScript updateMany
+   */
+  export type CallScriptUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CallScripts.
+     */
+    data: XOR<CallScriptUpdateManyMutationInput, CallScriptUncheckedUpdateManyInput>
+    /**
+     * Filter which CallScripts to update
+     */
+    where?: CallScriptWhereInput
+    /**
+     * Limit how many CallScripts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CallScript updateManyAndReturn
+   */
+  export type CallScriptUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * The data used to update CallScripts.
+     */
+    data: XOR<CallScriptUpdateManyMutationInput, CallScriptUncheckedUpdateManyInput>
+    /**
+     * Filter which CallScripts to update
+     */
+    where?: CallScriptWhereInput
+    /**
+     * Limit how many CallScripts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CallScript upsert
+   */
+  export type CallScriptUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CallScript to update in case it exists.
+     */
+    where: CallScriptWhereUniqueInput
+    /**
+     * In case the CallScript found by the `where` argument doesn't exist, create a new CallScript with this data.
+     */
+    create: XOR<CallScriptCreateInput, CallScriptUncheckedCreateInput>
+    /**
+     * In case the CallScript was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CallScriptUpdateInput, CallScriptUncheckedUpdateInput>
+  }
+
+  /**
+   * CallScript delete
+   */
+  export type CallScriptDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+    /**
+     * Filter which CallScript to delete.
+     */
+    where: CallScriptWhereUniqueInput
+  }
+
+  /**
+   * CallScript deleteMany
+   */
+  export type CallScriptDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CallScripts to delete
+     */
+    where?: CallScriptWhereInput
+    /**
+     * Limit how many CallScripts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CallScript without action
+   */
+  export type CallScriptDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CallScript
+     */
+    select?: CallScriptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CallScript
+     */
+    omit?: CallScriptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CallScriptInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model MarketingCampaign
    */
 
@@ -70702,6 +71976,8 @@ export namespace Prisma {
     outreach_message_uuid: string | null
     calendar_event_id: string | null
     calendar_connection_uuid: string | null
+    is_private: boolean | null
+    created_by_user_uuid: string | null
     created_at: Date | null
     updated_at: Date | null
   }
@@ -70721,6 +71997,8 @@ export namespace Prisma {
     outreach_message_uuid: string | null
     calendar_event_id: string | null
     calendar_connection_uuid: string | null
+    is_private: boolean | null
+    created_by_user_uuid: string | null
     created_at: Date | null
     updated_at: Date | null
   }
@@ -70741,6 +72019,8 @@ export namespace Prisma {
     metadata: number
     calendar_event_id: number
     calendar_connection_uuid: number
+    is_private: number
+    created_by_user_uuid: number
     created_at: number
     updated_at: number
     _all: number
@@ -70770,6 +72050,8 @@ export namespace Prisma {
     outreach_message_uuid?: true
     calendar_event_id?: true
     calendar_connection_uuid?: true
+    is_private?: true
+    created_by_user_uuid?: true
     created_at?: true
     updated_at?: true
   }
@@ -70789,6 +72071,8 @@ export namespace Prisma {
     outreach_message_uuid?: true
     calendar_event_id?: true
     calendar_connection_uuid?: true
+    is_private?: true
+    created_by_user_uuid?: true
     created_at?: true
     updated_at?: true
   }
@@ -70809,6 +72093,8 @@ export namespace Prisma {
     metadata?: true
     calendar_event_id?: true
     calendar_connection_uuid?: true
+    is_private?: true
+    created_by_user_uuid?: true
     created_at?: true
     updated_at?: true
     _all?: true
@@ -70916,6 +72202,8 @@ export namespace Prisma {
     metadata: JsonValue | null
     calendar_event_id: string | null
     calendar_connection_uuid: string | null
+    is_private: boolean
+    created_by_user_uuid: string | null
     created_at: Date
     updated_at: Date
     _count: ReminderCountAggregateOutputType | null
@@ -70955,6 +72243,8 @@ export namespace Prisma {
     metadata?: boolean
     calendar_event_id?: boolean
     calendar_connection_uuid?: boolean
+    is_private?: boolean
+    created_by_user_uuid?: boolean
     created_at?: boolean
     updated_at?: boolean
     organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
@@ -70982,6 +72272,8 @@ export namespace Prisma {
     metadata?: boolean
     calendar_event_id?: boolean
     calendar_connection_uuid?: boolean
+    is_private?: boolean
+    created_by_user_uuid?: boolean
     created_at?: boolean
     updated_at?: boolean
     organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
@@ -71005,6 +72297,8 @@ export namespace Prisma {
     metadata?: boolean
     calendar_event_id?: boolean
     calendar_connection_uuid?: boolean
+    is_private?: boolean
+    created_by_user_uuid?: boolean
     created_at?: boolean
     updated_at?: boolean
     organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
@@ -71028,11 +72322,13 @@ export namespace Prisma {
     metadata?: boolean
     calendar_event_id?: boolean
     calendar_connection_uuid?: boolean
+    is_private?: boolean
+    created_by_user_uuid?: boolean
     created_at?: boolean
     updated_at?: boolean
   }
 
-  export type ReminderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "organisation_uuid" | "contact_uuid" | "title" | "notes" | "remind_at" | "status" | "source" | "type" | "job_id" | "outreach_message_uuid" | "metadata" | "calendar_event_id" | "calendar_connection_uuid" | "created_at" | "updated_at", ExtArgs["result"]["reminder"]>
+  export type ReminderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "organisation_uuid" | "contact_uuid" | "title" | "notes" | "remind_at" | "status" | "source" | "type" | "job_id" | "outreach_message_uuid" | "metadata" | "calendar_event_id" | "calendar_connection_uuid" | "is_private" | "created_by_user_uuid" | "created_at" | "updated_at", ExtArgs["result"]["reminder"]>
   export type ReminderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
     contact?: boolean | ContactDefaultArgs<ExtArgs>
@@ -71088,6 +72384,11 @@ export namespace Prisma {
        */
       calendar_event_id: string | null
       calendar_connection_uuid: string | null
+      /**
+       * Private reminders are only visible to, and notified to, the member who created them.
+       */
+      is_private: boolean
+      created_by_user_uuid: string | null
       created_at: Date
       updated_at: Date
     }, ExtArgs["result"]["reminder"]>
@@ -71534,6 +72835,8 @@ export namespace Prisma {
     readonly metadata: FieldRef<"Reminder", 'Json'>
     readonly calendar_event_id: FieldRef<"Reminder", 'String'>
     readonly calendar_connection_uuid: FieldRef<"Reminder", 'String'>
+    readonly is_private: FieldRef<"Reminder", 'Boolean'>
+    readonly created_by_user_uuid: FieldRef<"Reminder", 'String'>
     readonly created_at: FieldRef<"Reminder", 'DateTime'>
     readonly updated_at: FieldRef<"Reminder", 'DateTime'>
   }
@@ -121874,6 +123177,21 @@ export namespace Prisma {
   export type MessageTemplateScalarFieldEnum = (typeof MessageTemplateScalarFieldEnum)[keyof typeof MessageTemplateScalarFieldEnum]
 
 
+  export const CallScriptScalarFieldEnum: {
+    id: 'id',
+    uuid: 'uuid',
+    organisation_uuid: 'organisation_uuid',
+    name: 'name',
+    content: 'content',
+    is_default: 'is_default',
+    created_by_user_uuid: 'created_by_user_uuid',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type CallScriptScalarFieldEnum = (typeof CallScriptScalarFieldEnum)[keyof typeof CallScriptScalarFieldEnum]
+
+
   export const MarketingCampaignScalarFieldEnum: {
     id: 'id',
     uuid: 'uuid',
@@ -122145,6 +123463,8 @@ export namespace Prisma {
     metadata: 'metadata',
     calendar_event_id: 'calendar_event_id',
     calendar_connection_uuid: 'calendar_connection_uuid',
+    is_private: 'is_private',
+    created_by_user_uuid: 'created_by_user_uuid',
     created_at: 'created_at',
     updated_at: 'updated_at'
   };
@@ -124303,6 +125623,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogListRelationFilter
     apify_usage_logs?: ApifyUsageLogListRelationFilter
     message_templates?: MessageTemplateListRelationFilter
+    call_scripts?: CallScriptListRelationFilter
     activity_logs?: ActivityLogListRelationFilter
     messaging_goals?: MessagingGoalListRelationFilter
     org_tags?: OrgTagListRelationFilter
@@ -124363,6 +125684,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogOrderByRelationAggregateInput
     apify_usage_logs?: ApifyUsageLogOrderByRelationAggregateInput
     message_templates?: MessageTemplateOrderByRelationAggregateInput
+    call_scripts?: CallScriptOrderByRelationAggregateInput
     activity_logs?: ActivityLogOrderByRelationAggregateInput
     messaging_goals?: MessagingGoalOrderByRelationAggregateInput
     org_tags?: OrgTagOrderByRelationAggregateInput
@@ -124426,6 +125748,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogListRelationFilter
     apify_usage_logs?: ApifyUsageLogListRelationFilter
     message_templates?: MessageTemplateListRelationFilter
+    call_scripts?: CallScriptListRelationFilter
     activity_logs?: ActivityLogListRelationFilter
     messaging_goals?: MessagingGoalListRelationFilter
     org_tags?: OrgTagListRelationFilter
@@ -127772,6 +129095,83 @@ export namespace Prisma {
     updated_at?: DateTimeWithAggregatesFilter<"MessageTemplate"> | Date | string
   }
 
+  export type CallScriptWhereInput = {
+    AND?: CallScriptWhereInput | CallScriptWhereInput[]
+    OR?: CallScriptWhereInput[]
+    NOT?: CallScriptWhereInput | CallScriptWhereInput[]
+    id?: IntFilter<"CallScript"> | number
+    uuid?: StringFilter<"CallScript"> | string
+    organisation_uuid?: StringFilter<"CallScript"> | string
+    name?: StringFilter<"CallScript"> | string
+    content?: StringFilter<"CallScript"> | string
+    is_default?: BoolFilter<"CallScript"> | boolean
+    created_by_user_uuid?: StringNullableFilter<"CallScript"> | string | null
+    created_at?: DateTimeFilter<"CallScript"> | Date | string
+    updated_at?: DateTimeFilter<"CallScript"> | Date | string
+    organisation?: XOR<OrganisationScalarRelationFilter, OrganisationWhereInput>
+  }
+
+  export type CallScriptOrderByWithRelationInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    organisation_uuid?: SortOrder
+    name?: SortOrder
+    content?: SortOrder
+    is_default?: SortOrder
+    created_by_user_uuid?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    organisation?: OrganisationOrderByWithRelationInput
+  }
+
+  export type CallScriptWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    uuid?: string
+    AND?: CallScriptWhereInput | CallScriptWhereInput[]
+    OR?: CallScriptWhereInput[]
+    NOT?: CallScriptWhereInput | CallScriptWhereInput[]
+    organisation_uuid?: StringFilter<"CallScript"> | string
+    name?: StringFilter<"CallScript"> | string
+    content?: StringFilter<"CallScript"> | string
+    is_default?: BoolFilter<"CallScript"> | boolean
+    created_by_user_uuid?: StringNullableFilter<"CallScript"> | string | null
+    created_at?: DateTimeFilter<"CallScript"> | Date | string
+    updated_at?: DateTimeFilter<"CallScript"> | Date | string
+    organisation?: XOR<OrganisationScalarRelationFilter, OrganisationWhereInput>
+  }, "id" | "uuid">
+
+  export type CallScriptOrderByWithAggregationInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    organisation_uuid?: SortOrder
+    name?: SortOrder
+    content?: SortOrder
+    is_default?: SortOrder
+    created_by_user_uuid?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: CallScriptCountOrderByAggregateInput
+    _avg?: CallScriptAvgOrderByAggregateInput
+    _max?: CallScriptMaxOrderByAggregateInput
+    _min?: CallScriptMinOrderByAggregateInput
+    _sum?: CallScriptSumOrderByAggregateInput
+  }
+
+  export type CallScriptScalarWhereWithAggregatesInput = {
+    AND?: CallScriptScalarWhereWithAggregatesInput | CallScriptScalarWhereWithAggregatesInput[]
+    OR?: CallScriptScalarWhereWithAggregatesInput[]
+    NOT?: CallScriptScalarWhereWithAggregatesInput | CallScriptScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"CallScript"> | number
+    uuid?: StringWithAggregatesFilter<"CallScript"> | string
+    organisation_uuid?: StringWithAggregatesFilter<"CallScript"> | string
+    name?: StringWithAggregatesFilter<"CallScript"> | string
+    content?: StringWithAggregatesFilter<"CallScript"> | string
+    is_default?: BoolWithAggregatesFilter<"CallScript"> | boolean
+    created_by_user_uuid?: StringNullableWithAggregatesFilter<"CallScript"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"CallScript"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"CallScript"> | Date | string
+  }
+
   export type MarketingCampaignWhereInput = {
     AND?: MarketingCampaignWhereInput | MarketingCampaignWhereInput[]
     OR?: MarketingCampaignWhereInput[]
@@ -129146,6 +130546,8 @@ export namespace Prisma {
     metadata?: JsonNullableFilter<"Reminder">
     calendar_event_id?: StringNullableFilter<"Reminder"> | string | null
     calendar_connection_uuid?: StringNullableFilter<"Reminder"> | string | null
+    is_private?: BoolFilter<"Reminder"> | boolean
+    created_by_user_uuid?: StringNullableFilter<"Reminder"> | string | null
     created_at?: DateTimeFilter<"Reminder"> | Date | string
     updated_at?: DateTimeFilter<"Reminder"> | Date | string
     organisation?: XOR<OrganisationScalarRelationFilter, OrganisationWhereInput>
@@ -129172,6 +130574,8 @@ export namespace Prisma {
     metadata?: SortOrderInput | SortOrder
     calendar_event_id?: SortOrderInput | SortOrder
     calendar_connection_uuid?: SortOrderInput | SortOrder
+    is_private?: SortOrder
+    created_by_user_uuid?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     organisation?: OrganisationOrderByWithRelationInput
@@ -129201,6 +130605,8 @@ export namespace Prisma {
     metadata?: JsonNullableFilter<"Reminder">
     calendar_event_id?: StringNullableFilter<"Reminder"> | string | null
     calendar_connection_uuid?: StringNullableFilter<"Reminder"> | string | null
+    is_private?: BoolFilter<"Reminder"> | boolean
+    created_by_user_uuid?: StringNullableFilter<"Reminder"> | string | null
     created_at?: DateTimeFilter<"Reminder"> | Date | string
     updated_at?: DateTimeFilter<"Reminder"> | Date | string
     organisation?: XOR<OrganisationScalarRelationFilter, OrganisationWhereInput>
@@ -129227,6 +130633,8 @@ export namespace Prisma {
     metadata?: SortOrderInput | SortOrder
     calendar_event_id?: SortOrderInput | SortOrder
     calendar_connection_uuid?: SortOrderInput | SortOrder
+    is_private?: SortOrder
+    created_by_user_uuid?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     _count?: ReminderCountOrderByAggregateInput
@@ -129255,6 +130663,8 @@ export namespace Prisma {
     metadata?: JsonNullableWithAggregatesFilter<"Reminder">
     calendar_event_id?: StringNullableWithAggregatesFilter<"Reminder"> | string | null
     calendar_connection_uuid?: StringNullableWithAggregatesFilter<"Reminder"> | string | null
+    is_private?: BoolWithAggregatesFilter<"Reminder"> | boolean
+    created_by_user_uuid?: StringNullableWithAggregatesFilter<"Reminder"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"Reminder"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"Reminder"> | Date | string
   }
@@ -133508,6 +134918,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -133568,6 +134979,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -133627,6 +135039,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -133687,6 +135100,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -137312,6 +138726,86 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CallScriptCreateInput = {
+    uuid?: string
+    name: string
+    content: string
+    is_default?: boolean
+    created_by_user_uuid?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    organisation: OrganisationCreateNestedOneWithoutCall_scriptsInput
+  }
+
+  export type CallScriptUncheckedCreateInput = {
+    id?: number
+    uuid?: string
+    organisation_uuid: string
+    name: string
+    content: string
+    is_default?: boolean
+    created_by_user_uuid?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type CallScriptUpdateInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    is_default?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    organisation?: OrganisationUpdateOneRequiredWithoutCall_scriptsNestedInput
+  }
+
+  export type CallScriptUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    organisation_uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    is_default?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CallScriptCreateManyInput = {
+    id?: number
+    uuid?: string
+    organisation_uuid: string
+    name: string
+    content: string
+    is_default?: boolean
+    created_by_user_uuid?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type CallScriptUpdateManyMutationInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    is_default?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CallScriptUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    organisation_uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    is_default?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MarketingCampaignCreateInput = {
     uuid?: string
     name: string
@@ -138860,6 +140354,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     organisation: OrganisationCreateNestedOneWithoutRemindersInput
@@ -138886,6 +140382,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     booking?: BookingUncheckedCreateNestedOneWithoutReminderInput
@@ -138905,6 +140403,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     organisation?: OrganisationUpdateOneRequiredWithoutRemindersNestedInput
@@ -138931,6 +140431,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     booking?: BookingUncheckedUpdateOneWithoutReminderNestedInput
@@ -138954,6 +140456,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -138970,6 +140474,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -138990,6 +140496,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -143810,6 +145318,12 @@ export namespace Prisma {
     none?: MessageTemplateWhereInput
   }
 
+  export type CallScriptListRelationFilter = {
+    every?: CallScriptWhereInput
+    some?: CallScriptWhereInput
+    none?: CallScriptWhereInput
+  }
+
   export type OrgTagListRelationFilter = {
     every?: OrgTagWhereInput
     some?: OrgTagWhereInput
@@ -143932,6 +145446,10 @@ export namespace Prisma {
   }
 
   export type MessageTemplateOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CallScriptOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -146750,6 +148268,50 @@ export namespace Prisma {
     id?: SortOrder
   }
 
+  export type CallScriptCountOrderByAggregateInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    organisation_uuid?: SortOrder
+    name?: SortOrder
+    content?: SortOrder
+    is_default?: SortOrder
+    created_by_user_uuid?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type CallScriptAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type CallScriptMaxOrderByAggregateInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    organisation_uuid?: SortOrder
+    name?: SortOrder
+    content?: SortOrder
+    is_default?: SortOrder
+    created_by_user_uuid?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type CallScriptMinOrderByAggregateInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    organisation_uuid?: SortOrder
+    name?: SortOrder
+    content?: SortOrder
+    is_default?: SortOrder
+    created_by_user_uuid?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type CallScriptSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
   export type EnumCampaignStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CampaignStatus | EnumCampaignStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CampaignStatus[] | ListEnumCampaignStatusFieldRefInput<$PrismaModel>
@@ -147965,6 +149527,8 @@ export namespace Prisma {
     metadata?: SortOrder
     calendar_event_id?: SortOrder
     calendar_connection_uuid?: SortOrder
+    is_private?: SortOrder
+    created_by_user_uuid?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -147988,6 +149552,8 @@ export namespace Prisma {
     outreach_message_uuid?: SortOrder
     calendar_event_id?: SortOrder
     calendar_connection_uuid?: SortOrder
+    is_private?: SortOrder
+    created_by_user_uuid?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -148007,6 +149573,8 @@ export namespace Prisma {
     outreach_message_uuid?: SortOrder
     calendar_event_id?: SortOrder
     calendar_connection_uuid?: SortOrder
+    is_private?: SortOrder
+    created_by_user_uuid?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -152516,6 +154084,13 @@ export namespace Prisma {
     connect?: MessageTemplateWhereUniqueInput | MessageTemplateWhereUniqueInput[]
   }
 
+  export type CallScriptCreateNestedManyWithoutOrganisationInput = {
+    create?: XOR<CallScriptCreateWithoutOrganisationInput, CallScriptUncheckedCreateWithoutOrganisationInput> | CallScriptCreateWithoutOrganisationInput[] | CallScriptUncheckedCreateWithoutOrganisationInput[]
+    connectOrCreate?: CallScriptCreateOrConnectWithoutOrganisationInput | CallScriptCreateOrConnectWithoutOrganisationInput[]
+    createMany?: CallScriptCreateManyOrganisationInputEnvelope
+    connect?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+  }
+
   export type ActivityLogCreateNestedManyWithoutOrganisationInput = {
     create?: XOR<ActivityLogCreateWithoutOrganisationInput, ActivityLogUncheckedCreateWithoutOrganisationInput> | ActivityLogCreateWithoutOrganisationInput[] | ActivityLogUncheckedCreateWithoutOrganisationInput[]
     connectOrCreate?: ActivityLogCreateOrConnectWithoutOrganisationInput | ActivityLogCreateOrConnectWithoutOrganisationInput[]
@@ -152849,6 +154424,13 @@ export namespace Prisma {
     connectOrCreate?: MessageTemplateCreateOrConnectWithoutOrganisationInput | MessageTemplateCreateOrConnectWithoutOrganisationInput[]
     createMany?: MessageTemplateCreateManyOrganisationInputEnvelope
     connect?: MessageTemplateWhereUniqueInput | MessageTemplateWhereUniqueInput[]
+  }
+
+  export type CallScriptUncheckedCreateNestedManyWithoutOrganisationInput = {
+    create?: XOR<CallScriptCreateWithoutOrganisationInput, CallScriptUncheckedCreateWithoutOrganisationInput> | CallScriptCreateWithoutOrganisationInput[] | CallScriptUncheckedCreateWithoutOrganisationInput[]
+    connectOrCreate?: CallScriptCreateOrConnectWithoutOrganisationInput | CallScriptCreateOrConnectWithoutOrganisationInput[]
+    createMany?: CallScriptCreateManyOrganisationInputEnvelope
+    connect?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
   }
 
   export type ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput = {
@@ -153331,6 +154913,20 @@ export namespace Prisma {
     update?: MessageTemplateUpdateWithWhereUniqueWithoutOrganisationInput | MessageTemplateUpdateWithWhereUniqueWithoutOrganisationInput[]
     updateMany?: MessageTemplateUpdateManyWithWhereWithoutOrganisationInput | MessageTemplateUpdateManyWithWhereWithoutOrganisationInput[]
     deleteMany?: MessageTemplateScalarWhereInput | MessageTemplateScalarWhereInput[]
+  }
+
+  export type CallScriptUpdateManyWithoutOrganisationNestedInput = {
+    create?: XOR<CallScriptCreateWithoutOrganisationInput, CallScriptUncheckedCreateWithoutOrganisationInput> | CallScriptCreateWithoutOrganisationInput[] | CallScriptUncheckedCreateWithoutOrganisationInput[]
+    connectOrCreate?: CallScriptCreateOrConnectWithoutOrganisationInput | CallScriptCreateOrConnectWithoutOrganisationInput[]
+    upsert?: CallScriptUpsertWithWhereUniqueWithoutOrganisationInput | CallScriptUpsertWithWhereUniqueWithoutOrganisationInput[]
+    createMany?: CallScriptCreateManyOrganisationInputEnvelope
+    set?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+    disconnect?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+    delete?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+    connect?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+    update?: CallScriptUpdateWithWhereUniqueWithoutOrganisationInput | CallScriptUpdateWithWhereUniqueWithoutOrganisationInput[]
+    updateMany?: CallScriptUpdateManyWithWhereWithoutOrganisationInput | CallScriptUpdateManyWithWhereWithoutOrganisationInput[]
+    deleteMany?: CallScriptScalarWhereInput | CallScriptScalarWhereInput[]
   }
 
   export type ActivityLogUpdateManyWithoutOrganisationNestedInput = {
@@ -153999,6 +155595,20 @@ export namespace Prisma {
     update?: MessageTemplateUpdateWithWhereUniqueWithoutOrganisationInput | MessageTemplateUpdateWithWhereUniqueWithoutOrganisationInput[]
     updateMany?: MessageTemplateUpdateManyWithWhereWithoutOrganisationInput | MessageTemplateUpdateManyWithWhereWithoutOrganisationInput[]
     deleteMany?: MessageTemplateScalarWhereInput | MessageTemplateScalarWhereInput[]
+  }
+
+  export type CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput = {
+    create?: XOR<CallScriptCreateWithoutOrganisationInput, CallScriptUncheckedCreateWithoutOrganisationInput> | CallScriptCreateWithoutOrganisationInput[] | CallScriptUncheckedCreateWithoutOrganisationInput[]
+    connectOrCreate?: CallScriptCreateOrConnectWithoutOrganisationInput | CallScriptCreateOrConnectWithoutOrganisationInput[]
+    upsert?: CallScriptUpsertWithWhereUniqueWithoutOrganisationInput | CallScriptUpsertWithWhereUniqueWithoutOrganisationInput[]
+    createMany?: CallScriptCreateManyOrganisationInputEnvelope
+    set?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+    disconnect?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+    delete?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+    connect?: CallScriptWhereUniqueInput | CallScriptWhereUniqueInput[]
+    update?: CallScriptUpdateWithWhereUniqueWithoutOrganisationInput | CallScriptUpdateWithWhereUniqueWithoutOrganisationInput[]
+    updateMany?: CallScriptUpdateManyWithWhereWithoutOrganisationInput | CallScriptUpdateManyWithWhereWithoutOrganisationInput[]
+    deleteMany?: CallScriptScalarWhereInput | CallScriptScalarWhereInput[]
   }
 
   export type ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput = {
@@ -157449,6 +159059,20 @@ export namespace Prisma {
     update?: BookingInviteTemplateUpdateWithWhereUniqueWithoutTemplateInput | BookingInviteTemplateUpdateWithWhereUniqueWithoutTemplateInput[]
     updateMany?: BookingInviteTemplateUpdateManyWithWhereWithoutTemplateInput | BookingInviteTemplateUpdateManyWithWhereWithoutTemplateInput[]
     deleteMany?: BookingInviteTemplateScalarWhereInput | BookingInviteTemplateScalarWhereInput[]
+  }
+
+  export type OrganisationCreateNestedOneWithoutCall_scriptsInput = {
+    create?: XOR<OrganisationCreateWithoutCall_scriptsInput, OrganisationUncheckedCreateWithoutCall_scriptsInput>
+    connectOrCreate?: OrganisationCreateOrConnectWithoutCall_scriptsInput
+    connect?: OrganisationWhereUniqueInput
+  }
+
+  export type OrganisationUpdateOneRequiredWithoutCall_scriptsNestedInput = {
+    create?: XOR<OrganisationCreateWithoutCall_scriptsInput, OrganisationUncheckedCreateWithoutCall_scriptsInput>
+    connectOrCreate?: OrganisationCreateOrConnectWithoutCall_scriptsInput
+    upsert?: OrganisationUpsertWithoutCall_scriptsInput
+    connect?: OrganisationWhereUniqueInput
+    update?: XOR<XOR<OrganisationUpdateToOneWithWhereWithoutCall_scriptsInput, OrganisationUpdateWithoutCall_scriptsInput>, OrganisationUncheckedUpdateWithoutCall_scriptsInput>
   }
 
   export type MarketingCampaignCreatechannelsInput = {
@@ -165718,6 +167342,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     contact: ContactCreateNestedOneWithoutRemindersInput
@@ -165742,6 +167368,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     booking?: BookingUncheckedCreateNestedOneWithoutReminderInput
@@ -166057,6 +167685,37 @@ export namespace Prisma {
 
   export type MessageTemplateCreateManyOrganisationInputEnvelope = {
     data: MessageTemplateCreateManyOrganisationInput | MessageTemplateCreateManyOrganisationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CallScriptCreateWithoutOrganisationInput = {
+    uuid?: string
+    name: string
+    content: string
+    is_default?: boolean
+    created_by_user_uuid?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type CallScriptUncheckedCreateWithoutOrganisationInput = {
+    id?: number
+    uuid?: string
+    name: string
+    content: string
+    is_default?: boolean
+    created_by_user_uuid?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type CallScriptCreateOrConnectWithoutOrganisationInput = {
+    where: CallScriptWhereUniqueInput
+    create: XOR<CallScriptCreateWithoutOrganisationInput, CallScriptUncheckedCreateWithoutOrganisationInput>
+  }
+
+  export type CallScriptCreateManyOrganisationInputEnvelope = {
+    data: CallScriptCreateManyOrganisationInput | CallScriptCreateManyOrganisationInput[]
     skipDuplicates?: boolean
   }
 
@@ -167742,6 +169401,8 @@ export namespace Prisma {
     metadata?: JsonNullableFilter<"Reminder">
     calendar_event_id?: StringNullableFilter<"Reminder"> | string | null
     calendar_connection_uuid?: StringNullableFilter<"Reminder"> | string | null
+    is_private?: BoolFilter<"Reminder"> | boolean
+    created_by_user_uuid?: StringNullableFilter<"Reminder"> | string | null
     created_at?: DateTimeFilter<"Reminder"> | Date | string
     updated_at?: DateTimeFilter<"Reminder"> | Date | string
   }
@@ -167977,6 +169638,37 @@ export namespace Prisma {
     language?: StringFilter<"MessageTemplate"> | string
     created_at?: DateTimeFilter<"MessageTemplate"> | Date | string
     updated_at?: DateTimeFilter<"MessageTemplate"> | Date | string
+  }
+
+  export type CallScriptUpsertWithWhereUniqueWithoutOrganisationInput = {
+    where: CallScriptWhereUniqueInput
+    update: XOR<CallScriptUpdateWithoutOrganisationInput, CallScriptUncheckedUpdateWithoutOrganisationInput>
+    create: XOR<CallScriptCreateWithoutOrganisationInput, CallScriptUncheckedCreateWithoutOrganisationInput>
+  }
+
+  export type CallScriptUpdateWithWhereUniqueWithoutOrganisationInput = {
+    where: CallScriptWhereUniqueInput
+    data: XOR<CallScriptUpdateWithoutOrganisationInput, CallScriptUncheckedUpdateWithoutOrganisationInput>
+  }
+
+  export type CallScriptUpdateManyWithWhereWithoutOrganisationInput = {
+    where: CallScriptScalarWhereInput
+    data: XOR<CallScriptUpdateManyMutationInput, CallScriptUncheckedUpdateManyWithoutOrganisationInput>
+  }
+
+  export type CallScriptScalarWhereInput = {
+    AND?: CallScriptScalarWhereInput | CallScriptScalarWhereInput[]
+    OR?: CallScriptScalarWhereInput[]
+    NOT?: CallScriptScalarWhereInput | CallScriptScalarWhereInput[]
+    id?: IntFilter<"CallScript"> | number
+    uuid?: StringFilter<"CallScript"> | string
+    organisation_uuid?: StringFilter<"CallScript"> | string
+    name?: StringFilter<"CallScript"> | string
+    content?: StringFilter<"CallScript"> | string
+    is_default?: BoolFilter<"CallScript"> | boolean
+    created_by_user_uuid?: StringNullableFilter<"CallScript"> | string | null
+    created_at?: DateTimeFilter<"CallScript"> | Date | string
+    updated_at?: DateTimeFilter<"CallScript"> | Date | string
   }
 
   export type ActivityLogUpsertWithWhereUniqueWithoutOrganisationInput = {
@@ -168655,6 +170347,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -168714,6 +170407,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -168872,6 +170566,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -168931,6 +170626,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -169079,6 +170775,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -169138,6 +170835,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -169296,6 +170994,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -169355,6 +171054,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -169504,6 +171204,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -169563,6 +171264,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -169721,6 +171423,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -169780,6 +171483,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -169927,6 +171631,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -169986,6 +171691,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -170370,6 +172076,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -170429,6 +172136,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -170675,6 +172383,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -170734,6 +172443,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -170808,6 +172518,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -170867,6 +172578,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -171099,6 +172811,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -171158,6 +172871,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -171275,6 +172989,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -171334,6 +173049,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -172233,6 +173949,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -172292,6 +174009,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -172771,6 +174489,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     organisation: OrganisationCreateNestedOneWithoutRemindersInput
@@ -172795,6 +174515,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     booking?: BookingUncheckedCreateNestedOneWithoutReminderInput
@@ -173220,6 +174942,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -173279,6 +175002,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -175129,6 +176853,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -175188,6 +176913,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -175601,6 +177327,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -175660,6 +177387,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -176570,6 +178298,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -176629,6 +178358,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -177011,6 +178741,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -177070,6 +178801,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -177332,6 +179064,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -177391,6 +179124,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -177890,6 +179624,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     organisation: OrganisationCreateNestedOneWithoutRemindersInput
@@ -177914,6 +179650,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     booking?: BookingUncheckedCreateNestedOneWithoutReminderInput
@@ -178019,6 +179757,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -178078,6 +179817,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -178670,6 +180410,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -178729,6 +180470,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -179012,6 +180754,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -179071,6 +180814,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -179261,6 +181005,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -179320,6 +181065,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -179661,6 +181407,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -179720,6 +181467,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -181303,6 +183051,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -181362,6 +183111,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -181520,6 +183270,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -181579,6 +183330,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -181727,6 +183479,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -181786,6 +183539,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -181860,6 +183614,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -181919,6 +183674,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -181976,6 +183732,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -182035,6 +183792,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -182388,6 +184146,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -182447,6 +184206,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -182643,6 +184403,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisCreateNestedManyWithoutOrganisationInput
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -182702,6 +184463,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUncheckedCreateNestedManyWithoutOrganisationInput
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -183079,6 +184841,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUpdateManyWithoutOrganisationNestedInput
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -183138,6 +184901,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUncheckedUpdateManyWithoutOrganisationNestedInput
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -183444,6 +185208,260 @@ export namespace Prisma {
     data: XOR<BookingInviteTemplateUpdateManyMutationInput, BookingInviteTemplateUncheckedUpdateManyWithoutTemplateInput>
   }
 
+  export type OrganisationCreateWithoutCall_scriptsInput = {
+    uuid?: string
+    name: string
+    slug: string
+    timezone?: string
+    reply_to_email?: string | null
+    reply_forward_email?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
+    invitations?: OrganisationInvitationCreateNestedManyWithoutOrganisationInput
+    filters?: FilterCreateNestedManyWithoutOrganisationInput
+    contacts?: ContactCreateNestedManyWithoutOrganisationInput
+    outreach_messages?: OutreachMessageCreateNestedManyWithoutOrganisationInput
+    message_threads?: MessageThreadCreateNestedManyWithoutOrganisationInput
+    outreach_sequences?: OutreachSequenceCreateNestedManyWithoutOrganisationInput
+    interactions?: InteractionCreateNestedManyWithoutOrganisationInput
+    sender_profiles?: SenderProfileCreateNestedManyWithoutOrganisationInput
+    marketing_campaigns?: MarketingCampaignCreateNestedManyWithoutOrganisationInput
+    scoring_instructions?: ScoringInstructionCreateNestedManyWithoutOrganisationInput
+    openai_batch_jobs?: OpenAiBatchJobCreateNestedManyWithoutOrganisationInput
+    integrations?: IntegrationCreateNestedManyWithoutOrganisationInput
+    reminders?: ReminderCreateNestedManyWithoutOrganisationInput
+    forms?: FormCreateNestedManyWithoutOrganisationInput
+    contact_lists?: ContactListCreateNestedManyWithoutOrganisationInput
+    saved_contact_filters?: SavedContactFilterCreateNestedManyWithoutOrganisationInput
+    contact_audience_analyses?: ContactAudienceAnalysisCreateNestedManyWithoutOrganisationInput
+    ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
+    apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
+    message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
+    messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
+    org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
+    goal_achievements?: GoalAchievementCreateNestedManyWithoutOrganisationInput
+    goal_personal_bests?: GoalPersonalBestCreateNestedManyWithoutOrganisationInput
+    bulk_jobs?: BulkJobCreateNestedManyWithoutOrganisationInput
+    website_scrape_requests?: WebsiteScrapeRequestCreateNestedManyWithoutOrganisationInput
+    email_send_limits?: EmailSendLimitCreateNestedManyWithoutOrganisationInput
+    sending_policies?: SendingPolicyCreateNestedManyWithoutOrganisationInput
+    mail_tester_tests?: MailTesterTestCreateNestedManyWithoutOrganisationInput
+    mxtoolbox_checks?: MxToolboxCheckCreateNestedManyWithoutOrganisationInput
+    deliverability_schedules?: DeliverabilityScheduleCreateNestedManyWithoutOrganisationInput
+    api_keys?: ApiKeyCreateNestedManyWithoutOrganisationInput
+    oauth_connections?: OAuthConnectionCreateNestedManyWithoutOrganisationInput
+    mcp_tool_invocation_logs?: McpToolInvocationLogCreateNestedManyWithoutOrganisationInput
+    availability_schedules?: AvailabilityScheduleCreateNestedManyWithoutOrganisationInput
+    booking_blocks?: BookingBlockCreateNestedManyWithoutOrganisationInput
+    booking_recurring_blocks?: BookingRecurringBlockCreateNestedManyWithoutOrganisationInput
+    booking_pages?: BookingPageCreateNestedManyWithoutOrganisationInput
+    booking_links?: BookingLinkCreateNestedManyWithoutOrganisationInput
+    bookings?: BookingCreateNestedManyWithoutOrganisationInput
+    booking_invite_settings?: BookingInviteSettingsCreateNestedOneWithoutOrganisationInput
+    booking_invite_templates?: BookingInviteTemplateCreateNestedManyWithoutOrganisationInput
+    booking_invitations?: BookingInvitationCreateNestedManyWithoutOrganisationInput
+    booking_events?: BookingEventCreateNestedManyWithoutOrganisationInput
+    calendar_connections?: CalendarConnectionCreateNestedManyWithoutOrganisationInput
+    notifications?: NotificationCreateNestedManyWithoutOrganisationInput
+  }
+
+  export type OrganisationUncheckedCreateWithoutCall_scriptsInput = {
+    id?: number
+    uuid?: string
+    name: string
+    slug: string
+    timezone?: string
+    reply_to_email?: string | null
+    reply_forward_email?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
+    invitations?: OrganisationInvitationUncheckedCreateNestedManyWithoutOrganisationInput
+    filters?: FilterUncheckedCreateNestedManyWithoutOrganisationInput
+    contacts?: ContactUncheckedCreateNestedManyWithoutOrganisationInput
+    outreach_messages?: OutreachMessageUncheckedCreateNestedManyWithoutOrganisationInput
+    message_threads?: MessageThreadUncheckedCreateNestedManyWithoutOrganisationInput
+    outreach_sequences?: OutreachSequenceUncheckedCreateNestedManyWithoutOrganisationInput
+    interactions?: InteractionUncheckedCreateNestedManyWithoutOrganisationInput
+    sender_profiles?: SenderProfileUncheckedCreateNestedManyWithoutOrganisationInput
+    marketing_campaigns?: MarketingCampaignUncheckedCreateNestedManyWithoutOrganisationInput
+    scoring_instructions?: ScoringInstructionUncheckedCreateNestedManyWithoutOrganisationInput
+    openai_batch_jobs?: OpenAiBatchJobUncheckedCreateNestedManyWithoutOrganisationInput
+    integrations?: IntegrationUncheckedCreateNestedManyWithoutOrganisationInput
+    reminders?: ReminderUncheckedCreateNestedManyWithoutOrganisationInput
+    forms?: FormUncheckedCreateNestedManyWithoutOrganisationInput
+    contact_lists?: ContactListUncheckedCreateNestedManyWithoutOrganisationInput
+    saved_contact_filters?: SavedContactFilterUncheckedCreateNestedManyWithoutOrganisationInput
+    contact_audience_analyses?: ContactAudienceAnalysisUncheckedCreateNestedManyWithoutOrganisationInput
+    ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
+    apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
+    message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
+    messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
+    org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
+    goal_achievements?: GoalAchievementUncheckedCreateNestedManyWithoutOrganisationInput
+    goal_personal_bests?: GoalPersonalBestUncheckedCreateNestedManyWithoutOrganisationInput
+    bulk_jobs?: BulkJobUncheckedCreateNestedManyWithoutOrganisationInput
+    website_scrape_requests?: WebsiteScrapeRequestUncheckedCreateNestedManyWithoutOrganisationInput
+    email_send_limits?: EmailSendLimitUncheckedCreateNestedManyWithoutOrganisationInput
+    sending_policies?: SendingPolicyUncheckedCreateNestedManyWithoutOrganisationInput
+    mail_tester_tests?: MailTesterTestUncheckedCreateNestedManyWithoutOrganisationInput
+    mxtoolbox_checks?: MxToolboxCheckUncheckedCreateNestedManyWithoutOrganisationInput
+    deliverability_schedules?: DeliverabilityScheduleUncheckedCreateNestedManyWithoutOrganisationInput
+    api_keys?: ApiKeyUncheckedCreateNestedManyWithoutOrganisationInput
+    oauth_connections?: OAuthConnectionUncheckedCreateNestedManyWithoutOrganisationInput
+    mcp_tool_invocation_logs?: McpToolInvocationLogUncheckedCreateNestedManyWithoutOrganisationInput
+    availability_schedules?: AvailabilityScheduleUncheckedCreateNestedManyWithoutOrganisationInput
+    booking_blocks?: BookingBlockUncheckedCreateNestedManyWithoutOrganisationInput
+    booking_recurring_blocks?: BookingRecurringBlockUncheckedCreateNestedManyWithoutOrganisationInput
+    booking_pages?: BookingPageUncheckedCreateNestedManyWithoutOrganisationInput
+    booking_links?: BookingLinkUncheckedCreateNestedManyWithoutOrganisationInput
+    bookings?: BookingUncheckedCreateNestedManyWithoutOrganisationInput
+    booking_invite_settings?: BookingInviteSettingsUncheckedCreateNestedOneWithoutOrganisationInput
+    booking_invite_templates?: BookingInviteTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    booking_invitations?: BookingInvitationUncheckedCreateNestedManyWithoutOrganisationInput
+    booking_events?: BookingEventUncheckedCreateNestedManyWithoutOrganisationInput
+    calendar_connections?: CalendarConnectionUncheckedCreateNestedManyWithoutOrganisationInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutOrganisationInput
+  }
+
+  export type OrganisationCreateOrConnectWithoutCall_scriptsInput = {
+    where: OrganisationWhereUniqueInput
+    create: XOR<OrganisationCreateWithoutCall_scriptsInput, OrganisationUncheckedCreateWithoutCall_scriptsInput>
+  }
+
+  export type OrganisationUpsertWithoutCall_scriptsInput = {
+    update: XOR<OrganisationUpdateWithoutCall_scriptsInput, OrganisationUncheckedUpdateWithoutCall_scriptsInput>
+    create: XOR<OrganisationCreateWithoutCall_scriptsInput, OrganisationUncheckedCreateWithoutCall_scriptsInput>
+    where?: OrganisationWhereInput
+  }
+
+  export type OrganisationUpdateToOneWithWhereWithoutCall_scriptsInput = {
+    where?: OrganisationWhereInput
+    data: XOR<OrganisationUpdateWithoutCall_scriptsInput, OrganisationUncheckedUpdateWithoutCall_scriptsInput>
+  }
+
+  export type OrganisationUpdateWithoutCall_scriptsInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
+    reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
+    invitations?: OrganisationInvitationUpdateManyWithoutOrganisationNestedInput
+    filters?: FilterUpdateManyWithoutOrganisationNestedInput
+    contacts?: ContactUpdateManyWithoutOrganisationNestedInput
+    outreach_messages?: OutreachMessageUpdateManyWithoutOrganisationNestedInput
+    message_threads?: MessageThreadUpdateManyWithoutOrganisationNestedInput
+    outreach_sequences?: OutreachSequenceUpdateManyWithoutOrganisationNestedInput
+    interactions?: InteractionUpdateManyWithoutOrganisationNestedInput
+    sender_profiles?: SenderProfileUpdateManyWithoutOrganisationNestedInput
+    marketing_campaigns?: MarketingCampaignUpdateManyWithoutOrganisationNestedInput
+    scoring_instructions?: ScoringInstructionUpdateManyWithoutOrganisationNestedInput
+    openai_batch_jobs?: OpenAiBatchJobUpdateManyWithoutOrganisationNestedInput
+    integrations?: IntegrationUpdateManyWithoutOrganisationNestedInput
+    reminders?: ReminderUpdateManyWithoutOrganisationNestedInput
+    forms?: FormUpdateManyWithoutOrganisationNestedInput
+    contact_lists?: ContactListUpdateManyWithoutOrganisationNestedInput
+    saved_contact_filters?: SavedContactFilterUpdateManyWithoutOrganisationNestedInput
+    contact_audience_analyses?: ContactAudienceAnalysisUpdateManyWithoutOrganisationNestedInput
+    ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
+    apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
+    message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
+    messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
+    org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
+    goal_achievements?: GoalAchievementUpdateManyWithoutOrganisationNestedInput
+    goal_personal_bests?: GoalPersonalBestUpdateManyWithoutOrganisationNestedInput
+    bulk_jobs?: BulkJobUpdateManyWithoutOrganisationNestedInput
+    website_scrape_requests?: WebsiteScrapeRequestUpdateManyWithoutOrganisationNestedInput
+    email_send_limits?: EmailSendLimitUpdateManyWithoutOrganisationNestedInput
+    sending_policies?: SendingPolicyUpdateManyWithoutOrganisationNestedInput
+    mail_tester_tests?: MailTesterTestUpdateManyWithoutOrganisationNestedInput
+    mxtoolbox_checks?: MxToolboxCheckUpdateManyWithoutOrganisationNestedInput
+    deliverability_schedules?: DeliverabilityScheduleUpdateManyWithoutOrganisationNestedInput
+    api_keys?: ApiKeyUpdateManyWithoutOrganisationNestedInput
+    oauth_connections?: OAuthConnectionUpdateManyWithoutOrganisationNestedInput
+    mcp_tool_invocation_logs?: McpToolInvocationLogUpdateManyWithoutOrganisationNestedInput
+    availability_schedules?: AvailabilityScheduleUpdateManyWithoutOrganisationNestedInput
+    booking_blocks?: BookingBlockUpdateManyWithoutOrganisationNestedInput
+    booking_recurring_blocks?: BookingRecurringBlockUpdateManyWithoutOrganisationNestedInput
+    booking_pages?: BookingPageUpdateManyWithoutOrganisationNestedInput
+    booking_links?: BookingLinkUpdateManyWithoutOrganisationNestedInput
+    bookings?: BookingUpdateManyWithoutOrganisationNestedInput
+    booking_invite_settings?: BookingInviteSettingsUpdateOneWithoutOrganisationNestedInput
+    booking_invite_templates?: BookingInviteTemplateUpdateManyWithoutOrganisationNestedInput
+    booking_invitations?: BookingInvitationUpdateManyWithoutOrganisationNestedInput
+    booking_events?: BookingEventUpdateManyWithoutOrganisationNestedInput
+    calendar_connections?: CalendarConnectionUpdateManyWithoutOrganisationNestedInput
+    notifications?: NotificationUpdateManyWithoutOrganisationNestedInput
+  }
+
+  export type OrganisationUncheckedUpdateWithoutCall_scriptsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
+    reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
+    invitations?: OrganisationInvitationUncheckedUpdateManyWithoutOrganisationNestedInput
+    filters?: FilterUncheckedUpdateManyWithoutOrganisationNestedInput
+    contacts?: ContactUncheckedUpdateManyWithoutOrganisationNestedInput
+    outreach_messages?: OutreachMessageUncheckedUpdateManyWithoutOrganisationNestedInput
+    message_threads?: MessageThreadUncheckedUpdateManyWithoutOrganisationNestedInput
+    outreach_sequences?: OutreachSequenceUncheckedUpdateManyWithoutOrganisationNestedInput
+    interactions?: InteractionUncheckedUpdateManyWithoutOrganisationNestedInput
+    sender_profiles?: SenderProfileUncheckedUpdateManyWithoutOrganisationNestedInput
+    marketing_campaigns?: MarketingCampaignUncheckedUpdateManyWithoutOrganisationNestedInput
+    scoring_instructions?: ScoringInstructionUncheckedUpdateManyWithoutOrganisationNestedInput
+    openai_batch_jobs?: OpenAiBatchJobUncheckedUpdateManyWithoutOrganisationNestedInput
+    integrations?: IntegrationUncheckedUpdateManyWithoutOrganisationNestedInput
+    reminders?: ReminderUncheckedUpdateManyWithoutOrganisationNestedInput
+    forms?: FormUncheckedUpdateManyWithoutOrganisationNestedInput
+    contact_lists?: ContactListUncheckedUpdateManyWithoutOrganisationNestedInput
+    saved_contact_filters?: SavedContactFilterUncheckedUpdateManyWithoutOrganisationNestedInput
+    contact_audience_analyses?: ContactAudienceAnalysisUncheckedUpdateManyWithoutOrganisationNestedInput
+    ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
+    apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
+    message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
+    messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
+    org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
+    goal_achievements?: GoalAchievementUncheckedUpdateManyWithoutOrganisationNestedInput
+    goal_personal_bests?: GoalPersonalBestUncheckedUpdateManyWithoutOrganisationNestedInput
+    bulk_jobs?: BulkJobUncheckedUpdateManyWithoutOrganisationNestedInput
+    website_scrape_requests?: WebsiteScrapeRequestUncheckedUpdateManyWithoutOrganisationNestedInput
+    email_send_limits?: EmailSendLimitUncheckedUpdateManyWithoutOrganisationNestedInput
+    sending_policies?: SendingPolicyUncheckedUpdateManyWithoutOrganisationNestedInput
+    mail_tester_tests?: MailTesterTestUncheckedUpdateManyWithoutOrganisationNestedInput
+    mxtoolbox_checks?: MxToolboxCheckUncheckedUpdateManyWithoutOrganisationNestedInput
+    deliverability_schedules?: DeliverabilityScheduleUncheckedUpdateManyWithoutOrganisationNestedInput
+    api_keys?: ApiKeyUncheckedUpdateManyWithoutOrganisationNestedInput
+    oauth_connections?: OAuthConnectionUncheckedUpdateManyWithoutOrganisationNestedInput
+    mcp_tool_invocation_logs?: McpToolInvocationLogUncheckedUpdateManyWithoutOrganisationNestedInput
+    availability_schedules?: AvailabilityScheduleUncheckedUpdateManyWithoutOrganisationNestedInput
+    booking_blocks?: BookingBlockUncheckedUpdateManyWithoutOrganisationNestedInput
+    booking_recurring_blocks?: BookingRecurringBlockUncheckedUpdateManyWithoutOrganisationNestedInput
+    booking_pages?: BookingPageUncheckedUpdateManyWithoutOrganisationNestedInput
+    booking_links?: BookingLinkUncheckedUpdateManyWithoutOrganisationNestedInput
+    bookings?: BookingUncheckedUpdateManyWithoutOrganisationNestedInput
+    booking_invite_settings?: BookingInviteSettingsUncheckedUpdateOneWithoutOrganisationNestedInput
+    booking_invite_templates?: BookingInviteTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    booking_invitations?: BookingInvitationUncheckedUpdateManyWithoutOrganisationNestedInput
+    booking_events?: BookingEventUncheckedUpdateManyWithoutOrganisationNestedInput
+    calendar_connections?: CalendarConnectionUncheckedUpdateManyWithoutOrganisationNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutOrganisationNestedInput
+  }
+
   export type OrganisationCreateWithoutMarketing_campaignsInput = {
     uuid?: string
     name: string
@@ -183473,6 +185491,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -183532,6 +185551,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -184016,6 +186036,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -184075,6 +186096,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -184784,6 +186806,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -184843,6 +186866,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -185001,6 +187025,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -185060,6 +187085,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -185208,6 +187234,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -185267,6 +187294,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -185407,6 +187435,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -185466,6 +187495,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -185940,6 +187970,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -185999,6 +188030,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -186073,6 +188105,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -186132,6 +188165,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -186190,6 +188224,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -186249,6 +188284,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -186323,6 +188359,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -186382,6 +188419,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -186440,6 +188478,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -186499,6 +188538,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -186650,6 +188690,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -186709,6 +188750,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -187094,6 +189136,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -187153,6 +189196,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -187651,6 +189695,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -187710,6 +189755,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -188195,6 +190241,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     organisation: OrganisationCreateNestedOneWithoutRemindersInput
@@ -188220,6 +190268,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     booking?: BookingUncheckedCreateNestedOneWithoutReminderInput
@@ -188338,6 +190388,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     organisation?: OrganisationUpdateOneRequiredWithoutRemindersNestedInput
@@ -188363,6 +190415,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     booking?: BookingUncheckedUpdateOneWithoutReminderNestedInput
@@ -188488,6 +190542,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -188547,6 +190602,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -188693,6 +190749,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -188752,6 +190809,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -189613,6 +191671,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -189672,6 +191731,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -189928,6 +191988,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -189987,6 +192048,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -190245,6 +192307,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -190304,6 +192367,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -190378,6 +192442,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -190437,6 +192502,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -190495,6 +192561,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisCreateNestedManyWithoutOrganisationInput
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -190554,6 +192621,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUncheckedCreateNestedManyWithoutOrganisationInput
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -190628,6 +192696,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUpdateManyWithoutOrganisationNestedInput
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -190687,6 +192756,7 @@ export namespace Prisma {
     contact_audience_analyses?: ContactAudienceAnalysisUncheckedUpdateManyWithoutOrganisationNestedInput
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -190746,6 +192816,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
     goal_achievements?: GoalAchievementCreateNestedManyWithoutOrganisationInput
@@ -190805,6 +192876,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
     goal_achievements?: GoalAchievementUncheckedCreateNestedManyWithoutOrganisationInput
@@ -190996,6 +193068,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
     goal_achievements?: GoalAchievementUpdateManyWithoutOrganisationNestedInput
@@ -191055,6 +193128,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
     goal_achievements?: GoalAchievementUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -191219,6 +193293,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -191278,6 +193353,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -191352,6 +193428,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -191411,6 +193488,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -191469,6 +193547,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -191528,6 +193607,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -191763,6 +193843,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -191822,6 +193903,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -192743,6 +194825,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -192802,6 +194885,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -192990,6 +195074,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -193049,6 +195134,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -193233,6 +195319,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -193292,6 +195379,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -193450,6 +195538,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -193509,6 +195598,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -193657,6 +195747,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
     goal_achievements?: GoalAchievementCreateNestedManyWithoutOrganisationInput
@@ -193716,6 +195807,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
     goal_achievements?: GoalAchievementUncheckedCreateNestedManyWithoutOrganisationInput
@@ -193874,6 +195966,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
     goal_achievements?: GoalAchievementUpdateManyWithoutOrganisationNestedInput
@@ -193933,6 +196026,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
     goal_achievements?: GoalAchievementUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -194081,6 +196175,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -194140,6 +196235,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -194298,6 +196394,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -194357,6 +196454,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -194505,6 +196603,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -194564,6 +196663,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -194638,6 +196738,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -194697,6 +196798,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -194755,6 +196857,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     goal_achievements?: GoalAchievementCreateNestedManyWithoutOrganisationInput
@@ -194814,6 +196917,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     goal_achievements?: GoalAchievementUncheckedCreateNestedManyWithoutOrganisationInput
@@ -194913,6 +197017,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     goal_achievements?: GoalAchievementUpdateManyWithoutOrganisationNestedInput
@@ -194972,6 +197077,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     goal_achievements?: GoalAchievementUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -195112,6 +197218,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -195171,6 +197278,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -195358,6 +197466,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -195417,6 +197526,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -195653,6 +197763,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -195712,6 +197823,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -195954,6 +198066,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -196013,6 +198126,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -196251,6 +198365,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -196310,6 +198425,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -196552,6 +198668,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -196611,6 +198728,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -196849,6 +198967,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -196908,6 +199027,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -197421,6 +199541,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -197480,6 +199601,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -198204,6 +200326,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -198263,6 +200386,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -198852,6 +200976,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -198911,6 +201036,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -199481,6 +201607,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -199540,6 +201667,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -200103,6 +202231,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     organisation: OrganisationCreateNestedOneWithoutRemindersInput
@@ -200128,6 +202258,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     calendar_booking?: BookingUncheckedCreateNestedOneWithoutSource_reminderInput
@@ -200151,6 +202283,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     organisation: OrganisationCreateNestedOneWithoutRemindersInput
@@ -200176,6 +202310,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     booking?: BookingUncheckedCreateNestedOneWithoutReminderInput
@@ -200294,6 +202430,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -200353,6 +202490,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -200958,6 +203096,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     organisation?: OrganisationUpdateOneRequiredWithoutRemindersNestedInput
@@ -200983,6 +203123,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     calendar_booking?: BookingUncheckedUpdateOneWithoutSource_reminderNestedInput
@@ -201012,6 +203154,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     organisation?: OrganisationUpdateOneRequiredWithoutRemindersNestedInput
@@ -201037,6 +203181,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     booking?: BookingUncheckedUpdateOneWithoutReminderNestedInput
@@ -201121,6 +203267,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -201180,6 +203327,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -201438,6 +203586,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -201497,6 +203646,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -201751,6 +203901,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -201810,6 +203961,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -201884,6 +204036,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -201943,6 +204096,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -202001,6 +204155,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -202060,6 +204215,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -202180,6 +204336,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -202239,6 +204396,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -202349,6 +204507,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -202408,6 +204567,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -202780,6 +204940,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -202839,6 +205000,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -203807,6 +205969,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -203866,6 +206029,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -204129,6 +206293,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -204188,6 +206353,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -204352,6 +206518,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagCreateNestedManyWithoutOrganisationInput
@@ -204411,6 +206578,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     apify_usage_logs?: ApifyUsageLogUncheckedCreateNestedManyWithoutOrganisationInput
     message_templates?: MessageTemplateUncheckedCreateNestedManyWithoutOrganisationInput
+    call_scripts?: CallScriptUncheckedCreateNestedManyWithoutOrganisationInput
     activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutOrganisationInput
     messaging_goals?: MessagingGoalUncheckedCreateNestedManyWithoutOrganisationInput
     org_tags?: OrgTagUncheckedCreateNestedManyWithoutOrganisationInput
@@ -204569,6 +206737,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUpdateManyWithoutOrganisationNestedInput
@@ -204628,6 +206797,7 @@ export namespace Prisma {
     ai_usage_logs?: AiUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     apify_usage_logs?: ApifyUsageLogUncheckedUpdateManyWithoutOrganisationNestedInput
     message_templates?: MessageTemplateUncheckedUpdateManyWithoutOrganisationNestedInput
+    call_scripts?: CallScriptUncheckedUpdateManyWithoutOrganisationNestedInput
     activity_logs?: ActivityLogUncheckedUpdateManyWithoutOrganisationNestedInput
     messaging_goals?: MessagingGoalUncheckedUpdateManyWithoutOrganisationNestedInput
     org_tags?: OrgTagUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -207224,6 +209394,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -207332,6 +209504,17 @@ export namespace Prisma {
     booking_page_uuid?: string | null
     append_booking_cta?: boolean
     language?: string
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type CallScriptCreateManyOrganisationInput = {
+    id?: number
+    uuid?: string
+    name: string
+    content: string
+    is_default?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -208710,6 +210893,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     contact?: ContactUpdateOneRequiredWithoutRemindersNestedInput
@@ -208734,6 +210919,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     booking?: BookingUncheckedUpdateOneWithoutReminderNestedInput
@@ -208756,6 +210943,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -209095,6 +211284,38 @@ export namespace Prisma {
     booking_page_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     append_booking_cta?: BoolFieldUpdateOperationsInput | boolean
     language?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CallScriptUpdateWithoutOrganisationInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    is_default?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CallScriptUncheckedUpdateWithoutOrganisationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    is_default?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CallScriptUncheckedUpdateManyWithoutOrganisationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    is_default?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -211330,6 +213551,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -211846,6 +214069,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     organisation?: OrganisationUpdateOneRequiredWithoutRemindersNestedInput
@@ -211870,6 +214095,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     booking?: BookingUncheckedUpdateOneWithoutReminderNestedInput
@@ -211892,6 +214119,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -212675,6 +214904,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
     calendar_connection_uuid?: string | null
+    is_private?: boolean
+    created_by_user_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -212738,6 +214969,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     organisation?: OrganisationUpdateOneRequiredWithoutRemindersNestedInput
@@ -212762,6 +214995,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     booking?: BookingUncheckedUpdateOneWithoutReminderNestedInput
@@ -212784,6 +215019,8 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
     calendar_connection_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    is_private?: BoolFieldUpdateOperationsInput | boolean
+    created_by_user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }

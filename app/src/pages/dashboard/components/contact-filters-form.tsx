@@ -21,6 +21,33 @@ import { hasActiveContactFilters, toFullContactFiltersPatch } from "@/lib/contac
 import { cn } from "@/lib/utils";
 import { SearchSelect } from "@/components/ui/search-select";
 import { WEEKDAYS, WEEKDAY_LABELS, type Weekday } from "@/features/contacts/constants/opening-hours.constants";
+import { CALL_NOTE_STATUS_OPTIONS, type CallNoteStatus } from "@/features/contacts/constants/call-note-status.constants";
+import { CallOutcome } from "@/features/contacts/interfaces/contact.interface";
+
+const CALLED_OPTIONS = [
+    { id: "", label: "Any" },
+    { id: "true", label: "Called at least once" },
+    { id: "false", label: "Never called" },
+];
+
+const CALL_OUTCOME_OPTIONS = [
+    { id: "", label: "Any outcome" },
+    { id: CallOutcome.CONNECTED, label: "Connected" },
+    { id: CallOutcome.NO_ANSWER, label: "No answer" },
+    { id: CallOutcome.VOICEMAIL, label: "Voicemail" },
+    { id: CallOutcome.BUSY, label: "Busy" },
+];
+
+const CALL_NOTE_OPTIONS = [{ id: "", label: "Any quick note" }, ...CALL_NOTE_STATUS_OPTIONS];
+
+const REACHED_OWNER_OPTIONS = [
+    { id: "", label: "Any" },
+    { id: "true", label: "Yes - got past the gatekeeper" },
+    { id: "false", label: "No - never reached the owner" },
+];
+
+const boolToId = (value: boolean | undefined) => (value === undefined ? "" : String(value));
+const idToBool = (id: string) => (id === "" ? undefined : id === "true");
 
 interface ContactFiltersFormProps {
     value: ContactFilters;
@@ -339,6 +366,48 @@ export function ContactFiltersForm({
                 </div>
             </FilterSection>
 
+            <FilterSection
+                title="Call activity"
+                description="Filter by logged calls. Outcome, quick note and gatekeeper all have to match on the same call."
+            >
+                <OptionSelect
+                    label="Called"
+                    value={boolToId(value.has_calls)}
+                    options={CALLED_OPTIONS}
+                    disabled={disabled}
+                    onChange={(id) => {
+                        const has_calls = idToBool(id);
+                        // "Never called" can't be combined with criteria about a call.
+                        onChange(
+                            has_calls === false
+                                ? { has_calls, call_outcome: undefined, call_note_status: undefined, call_reached_owner: undefined }
+                                : { has_calls },
+                        );
+                    }}
+                />
+                <OptionSelect
+                    label="Call outcome"
+                    value={value.call_outcome ?? ""}
+                    options={CALL_OUTCOME_OPTIONS}
+                    disabled={disabled || value.has_calls === false}
+                    onChange={(id) => onChange({ call_outcome: (id || undefined) as CallOutcome | undefined })}
+                />
+                <OptionSelect
+                    label="Quick note"
+                    value={value.call_note_status ?? ""}
+                    options={CALL_NOTE_OPTIONS}
+                    disabled={disabled || value.has_calls === false}
+                    onChange={(id) => onChange({ call_note_status: (id || undefined) as CallNoteStatus | undefined })}
+                />
+                <OptionSelect
+                    label="Spoke with the owner"
+                    value={boolToId(value.call_reached_owner)}
+                    options={REACHED_OWNER_OPTIONS}
+                    disabled={disabled || value.has_calls === false}
+                    onChange={(id) => onChange({ call_reached_owner: idToBool(id) })}
+                />
+            </FilterSection>
+
             {sections.engagement ? (
                 <FilterSection
                     title="Engagement history"
@@ -536,6 +605,46 @@ function FilterSection({ title, description, children }: FilterSectionProps) {
                 <div className="grid gap-4 p-4 sm:grid-cols-2">{children}</div>
             ) : null}
         </section>
+    );
+}
+
+interface OptionSelectProps {
+    label: string;
+    value: string;
+    options: { id: string; label: string }[];
+    onChange: (id: string) => void;
+    disabled?: boolean;
+}
+
+/** Single-choice select whose first option (id "") means "no filter". */
+function OptionSelect({ label, value, options, onChange, disabled }: OptionSelectProps) {
+    return (
+        <div>
+            <Label>{label}</Label>
+            <Select
+                aria-label={label}
+                value={value}
+                onChange={(v) => {
+                    if (typeof v === "string") onChange(v);
+                }}
+                isDisabled={disabled}
+            >
+                <Select.Trigger>
+                    <Select.Value />
+                    <Select.Indicator />
+                </Select.Trigger>
+                <Select.Popover>
+                    <ListBox>
+                        {options.map((opt) => (
+                            <ListBox.Item key={opt.id} id={opt.id} textValue={opt.label}>
+                                {opt.label}
+                                <ListBox.ItemIndicator />
+                            </ListBox.Item>
+                        ))}
+                    </ListBox>
+                </Select.Popover>
+            </Select>
+        </div>
     );
 }
 

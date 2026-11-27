@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@heroui/react";
-import { Bell, Plus, Trash2 } from "lucide-react";
+import { Bell, Lock, Plus, Trash2 } from "lucide-react";
 import { NotificationPermissionBanner } from "@/components/ui/notification-permission-banner";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { ActionButtonWithPending } from "@/components/ui/action-button-with-pending";
@@ -72,8 +72,8 @@ function ReminderRow({ reminder }: { reminder: Reminder }) {
             <div
                 className={cn(
                     "flex items-start justify-between gap-3 rounded-xl border px-4 py-3 transition-colors",
-                    isOverdue && "border-red-200 bg-red-50/50",
-                    isDueToday && !isOverdue && "border-orange-200 bg-orange-50/50",
+                    isOverdue && "border-danger/30 bg-danger/10",
+                    isDueToday && !isOverdue && "border-warning/30 bg-warning/10",
                     !isOverdue && !isDueToday && "border-border bg-surface/80",
                     reminder.status === "COMPLETED" && "opacity-60",
                 )}
@@ -84,6 +84,12 @@ function ReminderRow({ reminder }: { reminder: Reminder }) {
                             {reminder.title ?? "Reminder"}
                         </span>
                         <ReminderStatusBadge status={reminder.status} />
+                        {reminder.is_private && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-surface-secondary px-2 py-0.5 text-xs font-medium text-muted">
+                                <Lock className="size-3" />
+                                Private
+                            </span>
+                        )}
                         {reminder.source === "AI" && <ReminderAiBadge />}
                         <ReminderTypeBadge type={reminder.type} />
                     </div>

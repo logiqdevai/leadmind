@@ -31,3 +31,26 @@ export interface ListCallsQuery {
     date_to?: string;
     sort_dir?: "asc" | "desc";
 }
+
+export interface CallUserStats {
+    user_uuid: string | null;
+    user: { uuid: string; full_name: string | null; email: string } | null;
+    calls: number;
+    connected: number;
+    reached_owner: number;
+    positive: number;
+    meetings_booked: number;
+    duration_minutes: number;
+}
+
+export interface CallStats {
+    total: number;
+    connected: number;
+    reached_owner: number;
+    /** Calls marked Interested or Meeting booked. */
+    positive: number;
+    meetings_booked: number;
+    by_outcome: { outcome: CallOutcome; count: number }[];
+    by_note_status: { status: CallNoteStatus | null; count: number }[];
+    by_user: CallUserStats[];
+}

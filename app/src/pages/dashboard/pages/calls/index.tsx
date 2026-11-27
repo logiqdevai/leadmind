@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@heroui/react";
+import { BarChart3 } from "lucide-react";
 import { useDashboardNavbarTitle } from "@/components/providers/dashboard-navbar-provider";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useOrganisationPermission } from "@/hooks/use-organisation-permission";
-import { useCalls } from "@/features/calls/hooks/use-calls";
+import { useCallStats, useCalls } from "@/features/calls/hooks/use-calls";
 import type { CallLogRow, ListCallsQuery } from "@/features/calls/interfaces/call.interface";
 import type { Interaction } from "@/features/contacts/interfaces/contact.interface";
 import { useDeleteInteraction } from "@/features/contacts/hooks/use-contacts";
@@ -17,8 +18,19 @@ import { dateToEndIso, dateToStartIso } from "../send-history/utils/send-history
 import { CallsFiltersBar, type CallsFilters } from "./components/calls-filters-bar";
 import { CallsTable } from "./components/calls-table";
 import { CallDetailModal } from "./components/call-detail-modal";
+import { CallsStats } from "./components/calls-stats";
 
 const PAGE_SIZE = 25;
+
+const STATS_STORAGE_KEY = "calls.show-stats";
+
+function readShowStats(): boolean {
+    try {
+        return window.localStorage.getItem(STATS_STORAGE_KEY) !== "false";
+    } catch {
+        return true;
+    }
+}
 
 /** URL search param backing each filter, so filtered views can be shared and survive reloads. */
 const PARAM: Record<keyof CallsFilters, string> = {
@@ -96,6 +108,21 @@ export default function CallsPage() {
     );
 
     const { data, isLoading, isFetching } = useCalls(query);
+
+    const [showStats, setShowStats] = useState(readShowStats);
+    useEffect(() => {
+        try {
+            window.localStorage.setItem(STATS_STORAGE_KEY, String(showStats));
+        } catch {
+            // Storage unavailable (private mode); the toggle just won't be remembered.
+        }
+    }, [showStats]);
+    // Stats cover every matching call, so pagination and sort are left out.
+    const statsQuery = useMemo(
+        () => ({ ...query, page: undefined, limit: undefined, sort_dir: undefined }),
+        [query],
+    );
+    const { data: stats, isLoading: statsLoading } = useCallStats(statsQuery);
     const rows = data?.data ?? [];
     const total = data?.total ?? 0;
     const totalPages = Math.max(data?.totalPages ?? 1, 1);
@@ -122,7 +149,22 @@ export default function CallsPage() {
 
     return (
         <div className="flex h-full min-h-0 flex-col gap-2">
-            <ContactsToolbar title="Calls" meta={meta} />
+            <ContactsToolbar
+                title="Calls"
+                meta={meta}
+                actions={
+                    <Button
+                        size="sm"
+                        variant={showStats ? "secondary" : "tertiary"}
+                        className="h-8 px-2.5 text-[12px]"
+                        aria-pressed={showStats}
+                        onPress={() => setShowStats((v) => !v)}
+                    >
+                        <BarChart3 className="size-3.5" />
+                        <span className="hidden sm:inline">{showStats ? "Hide stats" : "Show stats"}</span>
+                    </Button>
+                }
+            />
 
             <CallsFiltersBar
                 filters={filters}
@@ -131,6 +173,15 @@ export default function CallsPage() {
                 onChange={handleFilterChange}
                 onClear={() => setSearchParams(new URLSearchParams(), { replace: true })}
             />
+
+            {showStats ? (
+                <CallsStats
+                    stats={stats}
+                    isLoading={statsLoading}
+                    filters={filters}
+                    onFilter={handleFilterChange}
+                />
+            ) : null}
 
             {isLoading ? (
                 <SendHistoryTableSkeleton />

@@ -82,8 +82,13 @@ export type ContactListFilterParams = Pick<
     | 'open_day'
     | 'open_from'
     | 'open_to'
+    | 'has_calls'
+    | 'call_outcome'
+    | 'call_note_status'
+    | 'call_reached_owner'
 >;
 import { CallOutcome, LogCallDto } from './dto/log-call.dto';
+import { buildCallActivityWhere } from './utils/call-activity-filter.utils';
 import { UpdateInteractionDto } from './dto/update-interaction.dto';
 import { LogEmailDto } from './dto/log-email.dto';
 import { LogMeetingDto, MeetingOutcome } from './dto/log-meeting.dto';
@@ -278,6 +283,8 @@ export class ContactsService {
 
         const openingHoursWhere = buildOpeningHoursWhere(query);
         if (openingHoursWhere) andClauses.push(openingHoursWhere);
+
+        andClauses.push(...buildCallActivityWhere(query));
 
         if (query.tags && query.tags.length > 0) {
             andClauses.push(

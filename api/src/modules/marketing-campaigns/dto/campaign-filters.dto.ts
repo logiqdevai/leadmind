@@ -22,9 +22,9 @@ import {
 } from '@/modules/scoring-instructions/dto/contact-score-rule.dto';
 import { QueryBooleanTransform } from '@/shared/transforms/query-boolean.transform';
 
-import { OpeningHoursFilterDto } from '@/modules/contacts/dto/opening-hours-filter.dto';
+import { CallActivityFilterDto } from '@/modules/contacts/dto/call-activity-filter.dto';
 
-export class CampaignFiltersDto extends OpeningHoursFilterDto {
+export class CampaignFiltersDto extends CallActivityFilterDto {
     @ApiPropertyOptional({ enum: LeadStatus })
     @IsOptional()
     @IsEnum(LeadStatus)

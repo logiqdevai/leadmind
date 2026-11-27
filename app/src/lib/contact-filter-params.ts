@@ -5,6 +5,11 @@ import { isLeadStatus } from "@/features/contacts/constants/contacts.constants";
 import { isContactProfileField } from "@/features/contacts/constants/contact-profile-fields.constants";
 import { SourceType, type SourceType as SourceTypeValue } from "@/features/leads/interfaces/lead.interface";
 import { isWeekday } from "@/features/contacts/constants/opening-hours.constants";
+import { CALL_NOTE_STATUS_LABELS, isCallNoteStatus } from "@/features/contacts/constants/call-note-status.constants";
+import { CallOutcome, type CallOutcome as CallOutcomeValue } from "@/features/contacts/interfaces/contact.interface";
+
+const isCallOutcome = (value: string | null): value is CallOutcomeValue =>
+    !!value && (Object.values(CallOutcome) as string[]).includes(value);
 import { parseScoreRulesParam, serializeScoreRulesParam } from "@/lib/contact-score-rules";
 
 const isSourceType = (value: string | null): value is SourceTypeValue =>
@@ -67,6 +72,14 @@ export function parseContactFiltersFromSearchParams(
         open_day: isWeekday(searchParams.get("open_day")) ? (searchParams.get("open_day") as Weekday) : undefined,
         open_from: searchParams.get("open_from") || undefined,
         open_to: searchParams.get("open_to") || undefined,
+        has_calls: parseBooleanParam(searchParams.get("has_calls")),
+        call_outcome: isCallOutcome(searchParams.get("call_outcome"))
+            ? (searchParams.get("call_outcome") as CallOutcomeValue)
+            : undefined,
+        call_note_status: isCallNoteStatus(searchParams.get("call_note_status"))
+            ? (searchParams.get("call_note_status") as ContactFilters["call_note_status"])
+            : undefined,
+        call_reached_owner: parseBooleanParam(searchParams.get("call_reached_owner")),
     };
 }
 
@@ -101,6 +114,11 @@ export function serializeContactFiltersToSearchParams(
         open_day: filters.open_day,
         open_from: filters.open_from,
         open_to: filters.open_to,
+        has_calls: filters.has_calls !== undefined ? String(filters.has_calls) : undefined,
+        call_outcome: filters.call_outcome,
+        call_note_status: filters.call_note_status,
+        call_reached_owner:
+            filters.call_reached_owner !== undefined ? String(filters.call_reached_owner) : undefined,
     };
 }
 
@@ -141,6 +159,12 @@ export function describeContactFilters(filters: ContactFilters): string[] {
         const range = [filters.open_from, filters.open_to].filter(Boolean).join("–");
         parts.push(`open ${[filters.open_day, range].filter(Boolean).join(" ")}`);
     }
+    if (filters.has_calls !== undefined) parts.push(filters.has_calls ? "called" : "never called");
+    if (filters.call_outcome) parts.push(`call outcome ${filters.call_outcome.toLowerCase().replace(/_/g, " ")}`);
+    if (filters.call_note_status) parts.push(`call note "${CALL_NOTE_STATUS_LABELS[filters.call_note_status]}"`);
+    if (filters.call_reached_owner !== undefined) {
+        parts.push(filters.call_reached_owner ? "reached owner" : "never reached owner");
+    }
     if (filters.never_contacted) parts.push("never contacted");
     if (filters.include_unsubscribed) parts.push("including unsubscribed");
     if (filters.last_interaction_after) {
@@ -177,6 +201,10 @@ export const CONTACT_FILTER_KEYS: (keyof ContactFilters)[] = [
     "open_day",
     "open_from",
     "open_to",
+    "has_calls",
+    "call_outcome",
+    "call_note_status",
+    "call_reached_owner",
 ];
 
 export function toFullContactFiltersPatch(
@@ -220,6 +248,10 @@ export function buildContactListApiParams(
     if (query.open_day) params.open_day = query.open_day;
     if (query.open_from) params.open_from = query.open_from;
     if (query.open_to) params.open_to = query.open_to;
+    if (query.has_calls !== undefined) params.has_calls = String(query.has_calls);
+    if (query.call_outcome) params.call_outcome = query.call_outcome;
+    if (query.call_note_status) params.call_note_status = query.call_note_status;
+    if (query.call_reached_owner !== undefined) params.call_reached_owner = String(query.call_reached_owner);
 
     if (query.tags?.length) params.tags = query.tags.join(",");
     if (query.score_rules?.length) params.score_rules = JSON.stringify(query.score_rules);

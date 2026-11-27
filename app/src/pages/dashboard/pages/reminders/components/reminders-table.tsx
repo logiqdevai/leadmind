@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button, Table } from "@heroui/react";
-import { CheckCircle2, Pencil, Trash2 } from "lucide-react";
+import { CheckCircle2, Lock, Pencil, Trash2 } from "lucide-react";
 import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { Routes } from "@/routes/routes";
 import { extraListColumnClass } from "@/components/ui/mobile-list-filters";
@@ -120,6 +120,9 @@ export function RemindersTable({
                             {info.getValue() ?? "Reminder"}
                         </span>
                         <ReminderTypeBadge type={info.row.original.type} />
+                        {info.row.original.is_private && (
+                            <Lock className="size-3 shrink-0 text-muted" aria-label="Private reminder" />
+                        )}
                     </span>
                 ),
             }),

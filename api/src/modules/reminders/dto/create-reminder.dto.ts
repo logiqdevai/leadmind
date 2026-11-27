@@ -69,4 +69,13 @@ export class CreateReminderDto {
     @IsOptional()
     @IsUUID('4')
     calendar_user_uuid?: string;
+
+    @ApiPropertyOptional({
+        description:
+            'Private reminders are only visible to, and notified to, the member who created them. ' +
+            'They cannot be assigned to anyone else. Default false.',
+    })
+    @IsOptional()
+    @IsBoolean()
+    is_private?: boolean;
 }

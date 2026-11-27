@@ -22,6 +22,7 @@ import { ContactsModule } from './modules/contacts/contacts.module';
 import { SenderProfilesModule } from './modules/sender-profiles/sender-profiles.module';
 import { OutreachModule } from './modules/outreach/outreach.module';
 import { CallsModule } from './modules/calls/calls.module';
+import { CallScriptsModule } from './modules/call-scripts/call-scripts.module';
 import { SearchModule } from './modules/search/search.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { MarketingCampaignsModule } from './modules/marketing-campaigns/marketing-campaigns.module';
@@ -100,6 +101,7 @@ import { BookingsModule } from './modules/bookings/bookings.module';
     SenderProfilesModule,
     OutreachModule,
     CallsModule,
+    CallScriptsModule,
     ThreadsModule,
     SearchModule,
     DashboardModule,

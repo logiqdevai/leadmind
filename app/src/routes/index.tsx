@@ -36,6 +36,7 @@ const EditCampaignPage = lazy(() => import("@/pages/dashboard/pages/campaigns/pa
 const CampaignDetailPage = lazy(() => import("@/pages/dashboard/pages/campaigns/pages/detail"));
 const SendHistoryPage = lazy(() => import("@/pages/dashboard/pages/send-history"));
 const CallsPage = lazy(() => import("@/pages/dashboard/pages/calls"));
+const CallScriptsPage = lazy(() => import("@/pages/dashboard/pages/call-scripts"));
 const MailTesterPage = lazy(() => import("@/pages/dashboard/pages/mail-tester"));
 const DeliverabilityMonitorPage = lazy(() => import("@/pages/dashboard/pages/deliverability-monitor"));
 const MxToolboxPage = lazy(() => import("@/pages/dashboard/pages/mxtoolbox"));
@@ -464,6 +465,14 @@ export default function AppRoutes() {
           element={
             <Lazy>
               <CallsPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="call-scripts"
+          element={
+            <Lazy>
+              <CallScriptsPage />
             </Lazy>
           }
         />

@@ -17,9 +17,11 @@ import { LogMeetingModal } from "@/pages/dashboard/pages/contacts/pages/detail/c
 import { LogSmsModal } from "@/pages/dashboard/pages/contacts/pages/detail/components/log-sms-modal";
 import { BookingsTab, OutreachTab, RemindersTab } from "@/pages/dashboard/pages/contacts/pages/detail/components";
 import { ContactCallInfo } from "./contact-call-info";
+import { ContactCallScript } from "./contact-call-script";
 
 const CALL_TABS = [
     { id: "activity", label: "Notes & Activity" },
+    { id: "script", label: "Script" },
     { id: "email", label: "Email" },
     { id: "reminders", label: "Reminders" },
     { id: "bookings", label: "Bookings" },
@@ -199,7 +201,9 @@ export const ContactCallView: FC<ContactCallViewProps> = ({ contactUuid }) => {
             </ScrollableTabs>
 
             <div>
-                {activeTab === "email" ? (
+                {activeTab === "script" ? (
+                    <ContactCallScript contact={contact} />
+                ) : activeTab === "email" ? (
                     <OutreachTab contact={contact} />
                 ) : activeTab === "reminders" ? (
                     <RemindersTab contactUuid={contact.uuid} />

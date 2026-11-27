@@ -1,11 +1,12 @@
-import { useState, type FC, type ReactNode } from "react";
+import { useEffect, useState, type FC, type ReactNode } from "react";
 import { Button, Form, Input, Label } from "@heroui/react";
 import { Building2, Clock, Globe, Mail, MapPin, Pencil, Phone, User } from "lucide-react";
 import {
-    WEEKDAYS,
     WEEKDAY_LABELS,
-    formatDayHours,
+    getNearestInterval,
+    formatInterval,
     hasAnyOpeningHours,
+    weekdayOf,
 } from "@/features/contacts/constants/opening-hours.constants";
 import { ActionButtonWithPending } from "@/components/ui/action-button-with-pending";
 import { useUpdateContact } from "@/features/contacts/hooks/use-contacts";
@@ -164,9 +165,14 @@ export const ContactCallInfo: FC<ContactCallInfoProps> = ({ contact }) => {
     const websiteHref = contact.website?.trim() ? normalizeUrl(contact.website.trim()) : undefined;
     const extraPhones = extraValues(contact, ContactInfoType.PHONE, contact.phone);
     const extraEmails = extraValues(contact, ContactInfoType.EMAIL, contact.email);
-    // Date#getDay: 0 = Sunday; WEEKDAYS starts on Monday.
-    const today = WEEKDAYS[(new Date().getDay() + 6) % 7];
-    const todayIntervals = contact.opening_hours?.[today];
+    // Re-read the clock every minute so "open now" stays right while the modal is open.
+    const [now, setNow] = useState(() => new Date());
+    useEffect(() => {
+        const id = window.setInterval(() => setNow(new Date()), 60_000);
+        return () => window.clearInterval(id);
+    }, []);
+    const today = weekdayOf(now);
+    const nearest = getNearestInterval(contact.opening_hours, now);
 
     return (
         <div className="flex flex-col gap-4">
@@ -222,11 +228,15 @@ export const ContactCallInfo: FC<ContactCallInfoProps> = ({ contact }) => {
 
             <section className="rounded-2xl border border-border/80 bg-surface/80 p-4">
                 <InfoRow icon={Clock} label={`Opening hours · ${WEEKDAY_LABELS[today]}`}>
-                    <p className={todayIntervals?.length ? "text-sm text-foreground" : "text-sm text-muted"}>
-                        {hasAnyOpeningHours(contact.opening_hours) && todayIntervals
-                            ? formatDayHours(todayIntervals)
-                            : "Opening hours not available"}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <p className={nearest ? "text-sm text-foreground" : "text-sm text-muted"}>
+                            {!hasAnyOpeningHours(contact.opening_hours)
+                                ? "Opening hours not available"
+                                : nearest
+                                  ? formatInterval(nearest)
+                                  : "Closed"}
+                        </p>
+                    </div>
                 </InfoRow>
             </section>
 

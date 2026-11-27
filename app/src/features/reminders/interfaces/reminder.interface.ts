@@ -42,6 +42,9 @@ export interface Reminder {
     assignees: ReminderAssignee[];
     /** Set while the reminder is mirrored as an event on the creator's Google Calendar. */
     calendar_event_id?: string | null;
+    /** Private reminders are only visible to the member who created them. */
+    is_private?: boolean;
+    created_by_user_uuid?: string | null;
     created_at: string;
     updated_at: string;
 }
@@ -65,6 +68,8 @@ export interface CreateReminderPayload {
     add_to_google_calendar?: boolean;
     /** Member whose Google Calendar gets the event; defaults to the member saving. */
     calendar_user_uuid?: string;
+    /** Only you can see and get this reminder. Default false. */
+    is_private?: boolean;
 }
 
 export interface UpdateReminderPayload {
@@ -78,6 +83,7 @@ export interface UpdateReminderPayload {
     add_to_google_calendar?: boolean;
     /** Member whose Google Calendar gets the event; defaults to the member saving. */
     calendar_user_uuid?: string;
+    is_private?: boolean;
 }
 
 export interface ListRemindersQuery {

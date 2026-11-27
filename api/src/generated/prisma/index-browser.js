@@ -647,6 +647,18 @@ exports.Prisma.MessageTemplateScalarFieldEnum = {
   updated_at: 'updated_at'
 };
 
+exports.Prisma.CallScriptScalarFieldEnum = {
+  id: 'id',
+  uuid: 'uuid',
+  organisation_uuid: 'organisation_uuid',
+  name: 'name',
+  content: 'content',
+  is_default: 'is_default',
+  created_by_user_uuid: 'created_by_user_uuid',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
 exports.Prisma.MarketingCampaignScalarFieldEnum = {
   id: 'id',
   uuid: 'uuid',
@@ -882,6 +894,8 @@ exports.Prisma.ReminderScalarFieldEnum = {
   metadata: 'metadata',
   calendar_event_id: 'calendar_event_id',
   calendar_connection_uuid: 'calendar_connection_uuid',
+  is_private: 'is_private',
+  created_by_user_uuid: 'created_by_user_uuid',
   created_at: 'created_at',
   updated_at: 'updated_at'
 };
@@ -2180,6 +2194,7 @@ exports.Prisma.ModelName = {
   WebsiteScrapeRequest: 'WebsiteScrapeRequest',
   SenderProfile: 'SenderProfile',
   MessageTemplate: 'MessageTemplate',
+  CallScript: 'CallScript',
   MarketingCampaign: 'MarketingCampaign',
   MarketingCampaignContact: 'MarketingCampaignContact',
   OpenAiBatchJob: 'OpenAiBatchJob',

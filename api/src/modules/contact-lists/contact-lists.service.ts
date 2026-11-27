@@ -226,6 +226,7 @@ export class ContactListsService {
         order: SortOrder,
         skip: number,
         take: number,
+        viewer_uuid?: string,
     ): Promise<number[]> {
         const matching = await this.prisma.contactListMember.findMany({ where, select: { id: true } });
         if (matching.length === 0) return [];
@@ -244,6 +245,7 @@ export class ContactListsService {
                     FROM reminders
                     WHERE organisation_uuid = ${organisation_uuid}
                       AND status = ${ReminderStatus.PENDING}::"ReminderStatus"
+                      AND (is_private = false OR created_by_user_uuid = ${viewer_uuid ?? null})
                     GROUP BY contact_uuid`;
         const rows = await this.prisma.$queryRaw<{ id: number }[]>`
             SELECT m.id
@@ -257,7 +259,7 @@ export class ContactListsService {
     }
 
     /** `call_count`/`last_called_at` count every call logged on the contact in the organisation, whoever logged it. */
-    async findMembers(organisation_uuid: string, listUuid: string, query: ListContactListMembersDto) {
+    async findMembers(organisation_uuid: string, listUuid: string, query: ListContactListMembersDto, viewer_uuid?: string) {
         await this.ensureListOwned(organisation_uuid, listUuid);
 
         const page = query.page ?? 1;
@@ -281,6 +283,7 @@ export class ContactListsService {
                   query.sort_order ?? 'asc',
                   skip,
                   limit,
+                  viewer_uuid,
               )
             : null;
 
@@ -337,6 +340,8 @@ export class ContactListsService {
                 organisation_uuid,
                 status: ReminderStatus.PENDING,
                 contact_uuid: { in: members.map((m) => m.contact_uuid) },
+                // Other members' private reminders don't count.
+                OR: [{ is_private: false }, { created_by_user_uuid: viewer_uuid ?? null }],
             },
             _count: { _all: true },
             _min: { remind_at: true },

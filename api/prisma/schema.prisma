@@ -92,6 +92,7 @@ model Organisation {
   ai_usage_logs             AiUsageLog[]
   apify_usage_logs          ApifyUsageLog[]
   message_templates         MessageTemplate[]
+  call_scripts              CallScript[]
   activity_logs             ActivityLog[]
   messaging_goals           MessagingGoal[]
   org_tags                  OrgTag[]
@@ -986,6 +987,26 @@ model MessageTemplate {
   @@map("message_templates")
 }
 
+/// What a caller reads during a call. Content is rich-text HTML with contact placeholders
+/// ({{contact.first_name}}, {{contact.last_name}}, {{contact.company}}) filled in at call time.
+/// At most one script per organisation is the default; the service keeps that invariant.
+model CallScript {
+  id                   Int      @id @default(autoincrement())
+  uuid                 String   @unique @default(uuid())
+  organisation_uuid    String
+  name                 String
+  content              String   @db.Text
+  is_default           Boolean  @default(false)
+  created_by_user_uuid String?
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+
+  organisation Organisation @relation(fields: [organisation_uuid], references: [uuid], onDelete: Cascade)
+
+  @@index([organisation_uuid])
+  @@map("call_scripts")
+}
+
 model MarketingCampaign {
   id                         Int            @id @default(autoincrement())
   uuid                       String         @unique @default(uuid())
@@ -1669,6 +1690,9 @@ model Reminder {
   /// Google Calendar event mirroring this reminder, on the calendar connection that created it.
   calendar_event_id        String?
   calendar_connection_uuid String?
+  /// Private reminders are only visible to, and notified to, the member who created them.
+  is_private               Boolean        @default(false)
+  created_by_user_uuid     String?
 
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt

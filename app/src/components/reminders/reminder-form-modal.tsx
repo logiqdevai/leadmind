@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Calendar, Checkbox, DateField, DatePicker, Input, Label, ListBox, Modal, Select, TextArea } from "@heroui/react";
+import { Button, Calendar, Checkbox, DateField, DatePicker, Input, Label, ListBox, Modal, Select, Switch, TextArea } from "@heroui/react";
 import {
     fromDate,
     getLocalTimeZone,
@@ -83,12 +83,20 @@ export function ReminderFormModal({
     const { data: members = [] } = useOrganisationMembers(organisationUuid);
     const memberOptions = members.map((m) => ({ value: m.user_uuid, label: m.full_name?.trim() || m.email }));
     const [assigneeUuids, setAssigneeUuids] = useState<string[]>([]);
+    // Private reminders are only visible to, and only notify, their creator.
+    const [isPrivate, setIsPrivate] = useState(false);
+    const canEditPrivacy = !editing || !editing.created_by_user_uuid || editing.created_by_user_uuid === currentUserUuid;
 
     // The event goes on the calendar of one of the people the reminder is for (the saver when it is for everyone),
     // and only members with a connected Google Calendar can receive it.
     const { data: calendarMembers } = useReminderCalendarMembers();
     const connectedUuids = new Set(calendarMembers?.user_uuids ?? []);
-    const candidateUuids = assigneeUuids.length > 0 ? assigneeUuids : currentUserUuid ? [currentUserUuid] : [];
+    const candidateUuids =
+        isPrivate || assigneeUuids.length === 0
+            ? currentUserUuid
+                ? [currentUserUuid]
+                : []
+            : assigneeUuids;
     const eligibleUuids = candidateUuids.filter((uuid) => connectedUuids.has(uuid));
     const [calendarOwnerChoice, setCalendarOwnerChoice] = useState("");
     const calendarOwnerUuid = eligibleUuids.includes(calendarOwnerChoice)
@@ -139,6 +147,7 @@ export function ReminderFormModal({
             setNotes(editing.notes ?? "");
             setRemindAt(toDateValue(new Date(editing.remind_at)));
             setAssigneeUuids((editing.assignees ?? []).map((a) => a.uuid));
+            setIsPrivate(!!editing.is_private);
             setAddToGoogleCalendar(!!editing.calendar_event_id);
             setCalendarOwnerChoice("");
         } else {
@@ -148,6 +157,7 @@ export function ReminderFormModal({
             setNotes("");
             setRemindAt(defaultRemindAt());
             setAssigneeUuids(currentUserUuid ? [currentUserUuid] : []);
+            setIsPrivate(false);
             setSelectedContact(null);
             setSelectedFilterUuid("");
             setContactSearch("");
@@ -170,7 +180,8 @@ export function ReminderFormModal({
                         title: emptyToNullOnEdit(title, true),
                         notes: emptyToNullOnEdit(notes, true),
                         remind_at: dt.toISOString(),
-                        assignee_user_uuids: assigneeUuids,
+                        assignee_user_uuids: isPrivate && currentUserUuid ? [currentUserUuid] : assigneeUuids,
+                        is_private: canEditPrivacy ? isPrivate : undefined,
                         add_to_google_calendar: addToGoogleCalendar,
                         calendar_user_uuid:
                             addToGoogleCalendar && !hasCalendarEvent ? calendarOwnerUuid || undefined : undefined,
@@ -185,7 +196,8 @@ export function ReminderFormModal({
                     title: title.trim() || undefined,
                     notes: notes.trim() || undefined,
                     remind_at: dt.toISOString(),
-                    assignee_user_uuids: assigneeUuids,
+                    assignee_user_uuids: isPrivate && currentUserUuid ? [currentUserUuid] : assigneeUuids,
+                    is_private: isPrivate,
                     add_to_google_calendar: addToGoogleCalendar,
                     calendar_user_uuid: addToGoogleCalendar ? calendarOwnerUuid || undefined : undefined,
                 },
@@ -406,7 +418,35 @@ export function ReminderFormModal({
                             ))}
                         </div>
 
-                        <div className="flex flex-col gap-1.5">
+                        {canEditPrivacy && (
+                            <div className="flex items-start justify-between gap-3">
+                                <div className="min-w-0">
+                                    <p className="text-sm font-medium text-foreground">Private reminder</p>
+                                    <p className="text-xs text-muted">
+                                        {isPrivate
+                                            ? "Only you can see this reminder and you are the only one notified."
+                                            : "Everyone in the organisation can see this reminder."}
+                                    </p>
+                                </div>
+                                <Switch
+                                    isSelected={isPrivate}
+                                    onChange={(value) => {
+                                        const next = typeof value === "boolean" ? value : !isPrivate;
+                                        setIsPrivate(next);
+                                        if (next && currentUserUuid) setAssigneeUuids([currentUserUuid]);
+                                    }}
+                                    isDisabled={isPending}
+                                    aria-label="Private reminder"
+                                    className="shrink-0"
+                                >
+                                    <Switch.Control>
+                                        <Switch.Thumb />
+                                    </Switch.Control>
+                                </Switch>
+                            </div>
+                        )}
+
+                        <div className={isPrivate ? "hidden" : "flex flex-col gap-1.5"}>
                             <Label htmlFor="reminder-assignees">Assigned to</Label>
                             <MultiSelect
                                 id="reminder-assignees"

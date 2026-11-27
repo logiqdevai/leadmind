@@ -52,3 +52,30 @@ export function validateOpeningHours(hours: OpeningHours): string | null {
 
 export const hasAnyOpeningHours = (hours: OpeningHours | null | undefined): hours is OpeningHours =>
     !!hours && WEEKDAYS.some((day) => (hours[day] ?? []).length > 0);
+
+const toMinutes = (time: string): number => {
+    const [h, m] = time.split(":").map(Number);
+    return h * 60 + m;
+};
+
+/** The weekday (Monday-first) of a Date, in the viewer's local time. */
+export const weekdayOf = (date: Date): Weekday => WEEKDAYS[(date.getDay() + 6) % 7];
+
+/**
+ * Today's opening period closest to `now` (viewer's local time): the one in progress,
+ * else the next one today, else the last one that already ended. Null when today has none.
+ */
+export function getNearestInterval(hours: OpeningHours | null | undefined, now: Date): OpeningInterval | null {
+    const intervals = hours?.[weekdayOf(now)] ?? [];
+    if (intervals.length === 0) return null;
+    const minute = now.getHours() * 60 + now.getMinutes();
+    const sorted = [...intervals].sort((a, b) => toMinutes(a.open) - toMinutes(b.open));
+    const current = sorted.find((i) => {
+        const from = toMinutes(i.open);
+        const to = toMinutes(i.close);
+        return minute >= from && (to < from || minute < to);
+    });
+    if (current) return current;
+    const next = sorted.find((i) => toMinutes(i.open) > minute);
+    return next ?? sorted[sorted.length - 1];
+}

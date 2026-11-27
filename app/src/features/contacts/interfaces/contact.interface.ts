@@ -448,6 +448,12 @@ export interface ListContactsQuery {
     open_day?: Weekday;
     open_from?: string;
     open_to?: string;
+    /** Call activity: outcome, quick note and reached-owner must match on the same logged call. */
+    has_calls?: boolean;
+    call_outcome?: CallOutcome;
+    call_note_status?: CallNoteStatus;
+    /** true: a call got past the gatekeeper; false: called, but never reached the owner. */
+    call_reached_owner?: boolean;
     sort_by?: ContactSortField;
     sort_order?: SortOrder;
 }
