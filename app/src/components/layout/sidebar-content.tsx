@@ -46,6 +46,7 @@ import {
   CalendarCheck,
   CalendarSync,
   Clock,
+  PhoneCall,
 } from "lucide-react";
 import { Routes } from "@/routes/routes";
 import { usePermission } from "@/hooks/use-permission";
@@ -112,6 +113,7 @@ const navGroups: NavGroup[] = [
       { label: "Sequences", icon: Workflow, href: Routes.dashboard.sequences, end: false },
       { label: "Templates", icon: FileText, href: Routes.dashboard.message_templates, end: false },
       { label: "Send history", icon: Mail, href: Routes.dashboard.send_history, end: false },
+      { label: "Calls", icon: PhoneCall, href: Routes.dashboard.calls, end: false },
       { label: "Sender Profiles", icon: IdCard, href: Routes.dashboard.sender_profiles, end: false },
     ],
   },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Calendar, Checkbox, DateField, DatePicker, Input, Label, Modal, TextArea } from "@heroui/react";
+import { Button, Calendar, Checkbox, DateField, DatePicker, Input, Label, ListBox, Modal, Select, TextArea } from "@heroui/react";
 import {
     fromDate,
     getLocalTimeZone,
@@ -11,7 +11,7 @@ import {
 import { Search, User } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { ActionButtonWithPending } from "@/components/ui/action-button-with-pending";
-import { useCreateReminder, useUpdateReminder } from "@/features/reminders/hooks/use-reminders";
+import { useCreateReminder, useReminderCalendarMembers, useUpdateReminder } from "@/features/reminders/hooks/use-reminders";
 import { useFilters } from "@/features/filters/hooks/use-filters";
 import { listContacts } from "@/features/contacts/services/contacts.service";
 import { contactsQueryKeys } from "@/features/contacts/hooks/use-contacts";
@@ -22,7 +22,6 @@ import { SearchSelect } from "@/components/ui/search-select";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { useOrganisationMembers } from "@/features/organisations/hooks/use-organisations";
 import { useAuthStore } from "@/stores/auth";
-import { useCalendarConnections } from "@/features/bookings/hooks/use-availability";
 
 interface ReminderFormModalProps {
     contactUuid?: string;
@@ -85,15 +84,30 @@ export function ReminderFormModal({
     const memberOptions = members.map((m) => ({ value: m.user_uuid, label: m.full_name?.trim() || m.email }));
     const [assigneeUuids, setAssigneeUuids] = useState<string[]>([]);
 
-    // The event goes on the calendar of whoever saves the reminder, so it needs their own active connection.
-    const { data: calendarData } = useCalendarConnections();
-    const hasGoogleCalendar = (calendarData?.connections ?? []).some(
-        (c) => c.user_uuid === currentUserUuid && c.status === "ACTIVE",
-    );
-    // On by default, but only takes effect when the member actually has a connected calendar.
+    // The event goes on the calendar of one of the people the reminder is for (the saver when it is for everyone),
+    // and only members with a connected Google Calendar can receive it.
+    const { data: calendarMembers } = useReminderCalendarMembers();
+    const connectedUuids = new Set(calendarMembers?.user_uuids ?? []);
+    const candidateUuids = assigneeUuids.length > 0 ? assigneeUuids : currentUserUuid ? [currentUserUuid] : [];
+    const eligibleUuids = candidateUuids.filter((uuid) => connectedUuids.has(uuid));
+    const [calendarOwnerChoice, setCalendarOwnerChoice] = useState("");
+    const calendarOwnerUuid = eligibleUuids.includes(calendarOwnerChoice)
+        ? calendarOwnerChoice
+        : currentUserUuid && eligibleUuids.includes(currentUserUuid)
+          ? currentUserUuid
+          : (eligibleUuids[0] ?? "");
+    const memberLabel = (uuid: string) => memberOptions.find((o) => o.value === uuid)?.label ?? "This member";
+    // An existing event stays on the calendar it was created on.
+    const hasCalendarEvent = !!editing?.calendar_event_id;
+    // On by default, but only takes effect when there is a connected calendar to add it to.
     const [addToGoogleCalendarChoice, setAddToGoogleCalendar] = useState(true);
-    const canToggleCalendar = hasGoogleCalendar || !!editing?.calendar_event_id;
+    const canToggleCalendar = !!calendarOwnerUuid || hasCalendarEvent;
     const addToGoogleCalendar = addToGoogleCalendarChoice && canToggleCalendar;
+    const calendarLabel = hasCalendarEvent
+        ? "Add to Google Calendar"
+        : calendarOwnerUuid && calendarOwnerUuid !== currentUserUuid
+          ? `Add to ${memberLabel(calendarOwnerUuid)}'s Google Calendar`
+          : "Add to my Google Calendar";
 
     const [selectedContact, setSelectedContact] = useState<ReminderContact | null>(null);
     const [selectedFilterUuid, setSelectedFilterUuid] = useState<string>("");
@@ -126,8 +140,10 @@ export function ReminderFormModal({
             setRemindAt(toDateValue(new Date(editing.remind_at)));
             setAssigneeUuids((editing.assignees ?? []).map((a) => a.uuid));
             setAddToGoogleCalendar(!!editing.calendar_event_id);
+            setCalendarOwnerChoice("");
         } else {
             setAddToGoogleCalendar(true);
+            setCalendarOwnerChoice("");
             setTitle("");
             setNotes("");
             setRemindAt(defaultRemindAt());
@@ -156,6 +172,8 @@ export function ReminderFormModal({
                         remind_at: dt.toISOString(),
                         assignee_user_uuids: assigneeUuids,
                         add_to_google_calendar: addToGoogleCalendar,
+                        calendar_user_uuid:
+                            addToGoogleCalendar && !hasCalendarEvent ? calendarOwnerUuid || undefined : undefined,
                     },
                 },
                 { onSuccess: () => onOpenChange(false) },
@@ -169,6 +187,7 @@ export function ReminderFormModal({
                     remind_at: dt.toISOString(),
                     assignee_user_uuids: assigneeUuids,
                     add_to_google_calendar: addToGoogleCalendar,
+                    calendar_user_uuid: addToGoogleCalendar ? calendarOwnerUuid || undefined : undefined,
                 },
                 { onSuccess: () => onOpenChange(false) },
             );
@@ -414,11 +433,39 @@ export function ReminderFormModal({
                                 <Checkbox.Control>
                                     <Checkbox.Indicator />
                                 </Checkbox.Control>
-                                <span className="text-sm text-foreground">Add to my Google Calendar</span>
+                                <span className="text-sm text-foreground">{calendarLabel}</span>
                             </Checkbox>
-                            {!hasGoogleCalendar && !editing?.calendar_event_id && (
+                            {addToGoogleCalendar && !hasCalendarEvent && eligibleUuids.length > 1 && (
+                                <Select
+                                    aria-label="Calendar to add the event to"
+                                    className="w-full"
+                                    value={calendarOwnerUuid}
+                                    isDisabled={isPending}
+                                    onChange={(value) => setCalendarOwnerChoice(String(value))}
+                                >
+                                    <Select.Trigger>
+                                        <Select.Value />
+                                        <Select.Indicator />
+                                    </Select.Trigger>
+                                    <Select.Popover>
+                                        <ListBox>
+                                            {eligibleUuids.map((uuid) => (
+                                                <ListBox.Item key={uuid} id={uuid} textValue={memberLabel(uuid)}>
+                                                    {memberLabel(uuid)}
+                                                    <ListBox.ItemIndicator />
+                                                </ListBox.Item>
+                                            ))}
+                                        </ListBox>
+                                    </Select.Popover>
+                                </Select>
+                            )}
+                            {!calendarOwnerUuid && !hasCalendarEvent && (
                                 <p className="text-xs text-muted">
-                                    Connect your Google Calendar in the booking availability settings to enable this.
+                                    {candidateUuids.length === 1 && candidateUuids[0] !== currentUserUuid
+                                        ? `${memberLabel(candidateUuids[0])} hasn't connected a Google Calendar.`
+                                        : candidateUuids.length > 1
+                                          ? "None of the selected members have connected a Google Calendar."
+                                          : "Connect your Google Calendar in the booking availability settings to enable this."}
                                 </p>
                             )}
                         </div>

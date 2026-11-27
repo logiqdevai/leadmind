@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import type { Selection } from "@heroui/react";
 import { Button, Checkbox, ListBox, Select, Table } from "@heroui/react";
+import { MobileCardList } from "@/components/ui/mobile-card-list";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { PageSizeSelect } from "@/components/ui/page-size-select";
-import { Bell, PhoneCall, Trash2 } from "lucide-react";
+import { PhoneCall, Trash2 } from "lucide-react";
+import { ContactReminderChip } from "@/pages/dashboard/components/contact-reminder-chip";
 import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { TablePagination } from "@/components/ui/table-pagination";
 import { isTableNavInteractiveCell, tableNavInteractiveCellClassName, tableNavRowClassName } from "@/components/ui/table-row-link";
@@ -196,17 +198,11 @@ export function ListMembersTable({
                     const contact = info.row.original;
                     if (contact.reminder_count <= 0) return <span className="text-muted">—</span>;
                     return (
-                        <span
-                            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/10 px-1.5 py-0.5 text-[11px] font-medium text-accent"
-                            title={
-                                contact.next_reminder_at
-                                    ? `Next reminder ${new Date(contact.next_reminder_at).toLocaleString()}`
-                                    : undefined
-                            }
-                        >
-                            <Bell className="size-3" />
-                            Reminder{contact.reminder_count > 1 ? ` ×${contact.reminder_count}` : ""}
-                        </span>
+                        <ContactReminderChip
+                            contactUuid={contact.uuid}
+                            count={contact.reminder_count}
+                            nextReminderAt={contact.next_reminder_at}
+                        />
                     );
                 },
             }),
@@ -384,8 +380,23 @@ export function ListMembersTable({
                 cancelLabel="Only this one"
                 onConfirm={handleSyncConfirm}
             />
+            <MobileCardList
+                table={table}
+                isLoading={isLoading}
+                primaryColumnId="name"
+                skipColumnIds={["filters"]}
+                getRowLabel={(row) => row.original.name ?? row.original.email ?? "contact"}
+                selectedKeys={selectedKeys}
+                onSelectionChange={onSelectionChange}
+                emptyState={
+                    <div className="flex flex-col items-center justify-center gap-2 py-12 text-center text-muted">
+                        <p className="text-sm">No contacts in this list yet.</p>
+                        <p className="text-xs">Use the filters below to find and add contacts.</p>
+                    </div>
+                }
+            />
             <Table>
-                <Table.ScrollContainer className="w-full max-w-full overflow-x-hidden">
+                <Table.ScrollContainer className="hidden w-full max-w-full overflow-x-hidden md:block">
                     <Table.Content
                         aria-label="List members"
                         className="w-full table-fixed"
@@ -482,6 +493,7 @@ export function ListMembersTable({
                                                   "website",
                                                   "status",
                                                   "list_status",
+                                                  "reminder",
                                                   "actions",
                                               ]);
 

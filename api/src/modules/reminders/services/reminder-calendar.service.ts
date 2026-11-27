@@ -30,15 +30,33 @@ export class ReminderCalendarService {
         private readonly googleCalendar: GoogleCalendarService,
     ) {}
 
+    /** Members of the organisation whose Google Calendar is connected and usable. */
+    async connectedUserUuids(organisation_uuid: string): Promise<string[]> {
+        const connections = await this.prisma.calendarConnection.findMany({
+            where: {
+                organisation_uuid,
+                provider: CalendarProvider.GOOGLE,
+                status: CalendarConnectionStatus.ACTIVE,
+                composio_connected_account_id: { not: null },
+            },
+            select: { user_uuid: true },
+        });
+        return connections.map((c) => c.user_uuid);
+    }
+
     /** Fails fast, before anything is saved, when the member has no usable Google Calendar. */
-    async requireConnection(organisation_uuid: string, user_uuid: string) {
+    async requireConnection(organisation_uuid: string, user_uuid: string, own_calendar = true) {
         const connection = await this.prisma.calendarConnection.findUnique({
             where: {
                 organisation_uuid_user_uuid_provider: { organisation_uuid, user_uuid, provider: CalendarProvider.GOOGLE },
             },
         });
         if (!connection?.composio_connected_account_id || connection.status !== CalendarConnectionStatus.ACTIVE) {
-            throw new BadRequestException('Connect your Google Calendar first to add reminders to it');
+            throw new BadRequestException(
+                own_calendar
+                    ? 'Connect your Google Calendar first to add reminders to it'
+                    : "The selected member hasn't connected a Google Calendar",
+            );
         }
         return connection as typeof connection & { composio_connected_account_id: string };
     }

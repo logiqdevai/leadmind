@@ -10,6 +10,7 @@ import type { Contact, ContactSortField, SortOrder } from "@/features/contacts/i
 import { LeadStatus } from "@/features/contacts/interfaces/contact.interface";
 import { SortableColumnHeader } from "@/components/ui/table-sort-header";
 import { useDeleteContact, useUpdateContactStatus } from "@/features/contacts/hooks/use-contacts";
+import { MobileCardList } from "@/components/ui/mobile-card-list";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { isTableNavInteractiveCell, renderTableNavCellContent, tableNavInteractiveCellClassName, tableNavRowClassName } from "@/components/ui/table-row-link";
 import {
@@ -252,8 +253,24 @@ export function ContactsTable({ contacts, isLoading, isFetching, page, pageSize,
 
   return (
     <div className="bg-surface rounded-xl overflow-hidden min-w-0 w-full">
+      <MobileCardList
+        table={table}
+        isLoading={isLoading}
+        primaryColumnId="name"
+        skipColumnIds={["filters"]}
+        getHref={onContactOpen ? undefined : (row) => Routes.dashboard.contacts_detail.replace(":uuid", row.id)}
+        getRowLabel={(row) => row.original.name ?? row.original.email ?? "contact"}
+        selectedKeys={selectedKeys}
+        onSelectionChange={onSelectionChange}
+        emptyState={
+          <div className="flex flex-col items-center justify-center gap-2 py-12 text-center text-muted">
+            <p className="text-sm">No contacts match your filters.</p>
+            <p className="text-xs">Adopt a lead from the directory or add one manually.</p>
+          </div>
+        }
+      />
       <Table>
-        <Table.ScrollContainer className="w-full max-w-full overflow-x-hidden">
+        <Table.ScrollContainer className="hidden w-full max-w-full overflow-x-hidden md:block">
           <Table.Content
             aria-label="Contacts"
             className="w-full table-fixed"

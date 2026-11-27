@@ -18,6 +18,15 @@ export const listReminders = async (query: ListRemindersQuery = {}): Promise<Pag
     }
 };
 
+export const getReminderCalendarMembers = async (): Promise<{ user_uuids: string[] }> => {
+    try {
+        const response = await axiosInstance.get(ApiRoutes.reminders.calendarMembers);
+        return response.data;
+    } catch (error: any) {
+        throw new Error(error?.response?.data?.message || "Failed to load calendar members.");
+    }
+};
+
 export const getReminderStats = async (): Promise<ReminderStats> => {
     try {
         const response = await axiosInstance.get(ApiRoutes.reminders.stats);

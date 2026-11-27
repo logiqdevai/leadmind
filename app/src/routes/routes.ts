@@ -48,6 +48,7 @@ export const Routes = {
         campaigns_detail: "/dashboard/campaigns/:uuid",
         campaigns_edit: "/dashboard/campaigns/:uuid/edit",
         send_history: "/dashboard/send-history",
+        calls: "/dashboard/calls",
         mail_tester: "/dashboard/mail-tester",
         mxtoolbox: "/dashboard/domain-health",
         deliverability_monitor: "/dashboard/deliverability-monitor",

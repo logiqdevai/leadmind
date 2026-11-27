@@ -75,6 +75,9 @@ export const ApiRoutes = {
         threads: (uuid: string) => `/contacts/${uuid}/threads`,
         from_lead: (lead_uuid: string) => `/contacts/from-lead/${lead_uuid}`,
     },
+    calls: {
+        list: "/calls",
+    },
     outreach: {
         list_messages: "/outreach/messages",
         create_draft: "/outreach/messages/draft",
@@ -191,6 +194,7 @@ export const ApiRoutes = {
         prefix: "/reminders",
         list: "/reminders",
         stats: "/reminders/stats",
+        calendarMembers: "/reminders/calendar-members",
         create: "/reminders",
         get: (uuid: string) => `/reminders/${uuid}`,
         update: (uuid: string) => `/reminders/${uuid}`,

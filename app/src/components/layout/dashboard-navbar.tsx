@@ -26,6 +26,7 @@ const pageTitles: Record<string, string> = {
   [Routes.dashboard.settings_activity]: "Activity",
   [Routes.dashboard.lists]: "Lists",
   [Routes.dashboard.send_history]: "Send history",
+  [Routes.dashboard.calls]: "Calls",
   [Routes.dashboard.campaigns]: "Campaigns",
   [Routes.dashboard.message_templates]: "Templates",
   [Routes.dashboard.reminders]: "Reminders",

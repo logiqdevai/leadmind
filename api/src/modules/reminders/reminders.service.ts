@@ -87,9 +87,14 @@ export class RemindersService {
         );
 
         // Checked up front so a missing calendar connection doesn't leave a half-made reminder behind.
+        const calendarOwnerUuid = dto.calendar_user_uuid ?? opts?.created_by_user_uuid;
         const calendarConnection =
-            dto.add_to_google_calendar && opts?.created_by_user_uuid
-                ? await this.calendar.requireConnection(organisation_uuid, opts.created_by_user_uuid)
+            dto.add_to_google_calendar && calendarOwnerUuid
+                ? await this.calendar.requireConnection(
+                      organisation_uuid,
+                      calendarOwnerUuid,
+                      calendarOwnerUuid === opts?.created_by_user_uuid,
+                  )
                 : null;
 
         const created = await this.prisma.reminder.create({
@@ -134,6 +139,11 @@ export class RemindersService {
 
         await this.emitToRecipients(reminder, 'reminder.created');
         return reminder;
+    }
+
+    /** Which members can have a reminder added to their Google Calendar (uuids only, nothing else is shared). */
+    async calendarMembers(organisation_uuid: string): Promise<{ user_uuids: string[] }> {
+        return { user_uuids: await this.calendar.connectedUserUuids(organisation_uuid) };
     }
 
     async findAll(organisation_uuid: string, query: ListRemindersDto) {
@@ -301,8 +311,9 @@ export class RemindersService {
         if (addingToCalendar && !actor_user_uuid) {
             throw new BadRequestException('Cannot add this reminder to a Google Calendar without a member');
         }
+        const calendarOwnerUuid = dto.calendar_user_uuid ?? actor_user_uuid!;
         const newConnection = addingToCalendar
-            ? await this.calendar.requireConnection(organisation_uuid, actor_user_uuid!)
+            ? await this.calendar.requireConnection(organisation_uuid, calendarOwnerUuid, calendarOwnerUuid === actor_user_uuid)
             : null;
 
         // Cancel job when completing/cancelling or rescheduling

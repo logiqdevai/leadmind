@@ -59,6 +59,7 @@ import type {
 } from "../interfaces/contact.interface";
 import { enrichmentQueryKeys } from "@/features/enrichment/hooks/use-enrichment";
 import { contactListQueryKeys } from "@/features/contact-lists/hooks/use-contact-lists";
+import { callsQueryKeys } from "@/features/calls/hooks/use-calls";
 import type {
     ListMember,
     PaginatedListMembers,
@@ -650,6 +651,7 @@ export function useUpdateInteraction() {
         mutationFn: (vars: { uuid: string; interactionUuid: string; payload: UpdateInteractionPayload }) =>
             updateInteraction(vars.uuid, vars.interactionUuid, vars.payload),
         onSuccess: (_data, vars) => {
+            qc.invalidateQueries({ queryKey: callsQueryKeys.all });
             qc.invalidateQueries({ queryKey: contactsQueryKeys.interactions(vars.uuid) });
             qc.invalidateQueries({ queryKey: contactsQueryKeys.detail(vars.uuid) });
             qc.invalidateQueries({ queryKey: contactListQueryKeys.all });
@@ -667,6 +669,7 @@ export function useDeleteInteraction() {
         mutationFn: (vars: { uuid: string; interactionUuid: string }) =>
             deleteInteraction(vars.uuid, vars.interactionUuid),
         onSuccess: (_data, vars) => {
+            qc.invalidateQueries({ queryKey: callsQueryKeys.all });
             qc.invalidateQueries({ queryKey: contactsQueryKeys.interactions(vars.uuid) });
             qc.invalidateQueries({ queryKey: contactsQueryKeys.detail(vars.uuid) });
             qc.invalidateQueries({ queryKey: contactListQueryKeys.all });
@@ -684,6 +687,7 @@ export function useLogCall() {
         mutationFn: (vars: { uuid: string; payload: LogCallPayload }) =>
             logCall(vars.uuid, vars.payload),
         onSuccess: (_data, vars) => {
+            qc.invalidateQueries({ queryKey: callsQueryKeys.all });
             qc.invalidateQueries({ queryKey: contactsQueryKeys.interactions(vars.uuid) });
             qc.invalidateQueries({ queryKey: contactsQueryKeys.detail(vars.uuid) });
             toast({ title: "Call logged", duration: 1500 });

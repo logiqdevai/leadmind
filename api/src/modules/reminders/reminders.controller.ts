@@ -70,6 +70,14 @@ export class RemindersController {
         return this.remindersService.findAll(organisation_uuid, query);
     }
 
+    @Get('calendar-members')
+    @ApiOperation({ summary: 'Members with a connected Google Calendar, who can receive reminder events' })
+    @ApiResponse({ status: 200 })
+    @ApiResponse({ status: 401, description: 'Unauthorized' })
+    getCalendarMembers(@CurrentUser('organisation_uuid') organisation_uuid: string) {
+        return this.remindersService.calendarMembers(organisation_uuid);
+    }
+
     @Get('stats')
     @ApiOperation({ summary: 'Reminder statistics: pending, due today, overdue, completed this week' })
     @ApiResponse({ status: 200 })

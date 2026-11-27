@@ -1,6 +1,12 @@
 import { useState, type FC, type ReactNode } from "react";
 import { Button, Form, Input, Label } from "@heroui/react";
-import { Globe, Mail, MapPin, Pencil, Phone, User } from "lucide-react";
+import { Building2, Clock, Globe, Mail, MapPin, Pencil, Phone, User } from "lucide-react";
+import {
+    WEEKDAYS,
+    WEEKDAY_LABELS,
+    formatDayHours,
+    hasAnyOpeningHours,
+} from "@/features/contacts/constants/opening-hours.constants";
 import { ActionButtonWithPending } from "@/components/ui/action-button-with-pending";
 import { useUpdateContact } from "@/features/contacts/hooks/use-contacts";
 import type { Contact, UpdateContactPayload } from "@/features/contacts/interfaces/contact.interface";
@@ -95,6 +101,7 @@ const ContactDetailsEditor: FC<{ contact: Contact; onDone: () => void }> = ({ co
     const [last, setLast] = useState(initial.last);
     const [phone, setPhone] = useState(contact.phone ?? "");
     const [email, setEmail] = useState(contact.email ?? "");
+    const [company, setCompany] = useState(contact.company ?? "");
 
     const save = () => {
         const payload: UpdateContactPayload = {};
@@ -102,6 +109,7 @@ const ContactDetailsEditor: FC<{ contact: Contact; onDone: () => void }> = ({ co
         if (name !== (contact.name?.trim() ?? "")) payload.name = name || null;
         if (phone.trim() !== (contact.phone ?? "")) payload.phone = phone.trim() || null;
         if (email.trim() !== (contact.email ?? "")) payload.email = email.trim() || null;
+        if (company.trim() !== (contact.company?.trim() ?? "")) payload.company = company.trim() || null;
         if (!Object.keys(payload).length) return onDone();
         updateContact.mutate({ uuid: contact.uuid, payload }, { onSuccess: onDone });
     };
@@ -121,6 +129,10 @@ const ContactDetailsEditor: FC<{ contact: Contact; onDone: () => void }> = ({ co
             <div className="flex flex-col gap-1.5">
                 <Label htmlFor="cc-last">Last name</Label>
                 <Input id="cc-last" value={last} onChange={(e) => setLast(e.target.value)} />
+            </div>
+            <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <Label htmlFor="cc-company">Company</Label>
+                <Input id="cc-company" value={company} onChange={(e) => setCompany(e.target.value)} />
             </div>
             <div className="flex flex-col gap-1.5">
                 <Label htmlFor="cc-phone">Phone</Label>
@@ -152,6 +164,9 @@ export const ContactCallInfo: FC<ContactCallInfoProps> = ({ contact }) => {
     const websiteHref = contact.website?.trim() ? normalizeUrl(contact.website.trim()) : undefined;
     const extraPhones = extraValues(contact, ContactInfoType.PHONE, contact.phone);
     const extraEmails = extraValues(contact, ContactInfoType.EMAIL, contact.email);
+    // Date#getDay: 0 = Sunday; WEEKDAYS starts on Monday.
+    const today = WEEKDAYS[(new Date().getDay() + 6) % 7];
+    const todayIntervals = contact.opening_hours?.[today];
 
     return (
         <div className="flex flex-col gap-4">
@@ -171,6 +186,9 @@ export const ContactCallInfo: FC<ContactCallInfoProps> = ({ contact }) => {
                     <>
                         <InfoRow icon={User} label="Name">
                             <ProfileValue value={contact.name} />
+                        </InfoRow>
+                        <InfoRow icon={Building2} label="Company">
+                            <ProfileValue value={contact.company} />
                         </InfoRow>
                         <InfoRow icon={Phone} label="Phone">
                             <div className="flex flex-col gap-1">
@@ -200,6 +218,16 @@ export const ContactCallInfo: FC<ContactCallInfoProps> = ({ contact }) => {
                         </InfoRow>
                     </>
                 )}
+            </section>
+
+            <section className="rounded-2xl border border-border/80 bg-surface/80 p-4">
+                <InfoRow icon={Clock} label={`Opening hours · ${WEEKDAY_LABELS[today]}`}>
+                    <p className={todayIntervals?.length ? "text-sm text-foreground" : "text-sm text-muted"}>
+                        {hasAnyOpeningHours(contact.opening_hours) && todayIntervals
+                            ? formatDayHours(todayIntervals)
+                            : "Opening hours not available"}
+                    </p>
+                </InfoRow>
             </section>
 
             <section className="flex flex-col gap-2">

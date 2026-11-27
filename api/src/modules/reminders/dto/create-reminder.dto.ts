@@ -59,4 +59,14 @@ export class CreateReminderDto {
     @IsOptional()
     @IsBoolean()
     add_to_google_calendar?: boolean;
+
+    @ApiPropertyOptional({
+        format: 'uuid',
+        description:
+            'Member whose Google Calendar gets the event when add_to_google_calendar is on. ' +
+            'Omitted: the member making the request. Must have a connected calendar.',
+    })
+    @IsOptional()
+    @IsUUID('4')
+    calendar_user_uuid?: string;
 }

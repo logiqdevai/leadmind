@@ -7,6 +7,7 @@ import { extraListColumnClass } from "@/components/ui/mobile-list-filters";
 import { TagChips } from "@/components/tags/tag-chips";
 import { TablePagination } from "@/components/ui/table-pagination";
 import { isTableNavInteractiveCell, renderTableNavCellContent, tableNavInteractiveCellClassName, tableNavRowClassName } from "@/components/ui/table-row-link";
+import { MobileCardList } from "@/components/ui/mobile-card-list";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useDeleteContactList } from "@/features/contact-lists/hooks/use-contact-lists";
 import type { ContactList } from "@/features/contact-lists/interfaces/contact-list.interface";
@@ -119,18 +120,6 @@ export function ContactListsTable({
                     </span>
                 ),
             }),
-            columnHelper.accessor("description", {
-                id: "description",
-                header: "Description",
-                cell: (info) => {
-                    const val = info.getValue();
-                    return (
-                        <span title={val ?? undefined} className="block w-full min-w-0 truncate text-sm text-muted">
-                            {val ?? "—"}
-                        </span>
-                    );
-                },
-            }),
             columnHelper.display({
                 id: "tags",
                 header: "Tags",
@@ -198,8 +187,21 @@ export function ContactListsTable({
 
     return (
         <div className="bg-surface rounded-xl overflow-hidden min-w-0 w-full">
+            <MobileCardList
+                table={table}
+                isLoading={isLoading}
+                primaryColumnId="title"
+                getHref={(row) => Routes.dashboard.lists_detail.replace(":uuid", row.id)}
+                getRowLabel={(row) => `list ${row.original.title}`}
+                emptyState={
+                    <div className="flex flex-col items-center justify-center gap-2 py-12 text-center text-muted">
+                        <p className="text-sm">{emptyTitle}</p>
+                        <p className="text-xs">{emptyDescription}</p>
+                    </div>
+                }
+            />
             <Table>
-                <Table.ScrollContainer className="w-full max-w-full overflow-x-hidden">
+                <Table.ScrollContainer className="hidden w-full max-w-full overflow-x-hidden md:block">
                     <Table.Content
                         aria-label="Contact lists"
                         className="w-full table-fixed"
@@ -210,7 +212,7 @@ export function ContactListsTable({
                                     key={header.id}
                                     id={header.id}
                                     isRowHeader={header.id === "title"}
-                                    className={extraListColumnClass(header.id, ["description", "tags", "assignee", "sublists", "contacts", "updated_at"])}
+                                    className={extraListColumnClass(header.id, ["tags", "assignee", "sublists", "contacts", "updated_at"])}
                                 >
                                     {flexRender(header.column.columnDef.header, header.getContext())}
                                 </Table.Column>
@@ -249,7 +251,6 @@ export function ContactListsTable({
                                               );
                                               const isInteractive = isTableNavInteractiveCell(cell.column.id);
                                               const columnClass = extraListColumnClass(cell.column.id, [
-                                                  "description",
                                                   "tags",
                                                   "assignee",
                                                   "sublists",

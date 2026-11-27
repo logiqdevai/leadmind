@@ -63,6 +63,8 @@ export interface CreateReminderPayload {
     assignee_user_uuids?: string[];
     /** Also add the reminder to your connected Google Calendar. */
     add_to_google_calendar?: boolean;
+    /** Member whose Google Calendar gets the event; defaults to the member saving. */
+    calendar_user_uuid?: string;
 }
 
 export interface UpdateReminderPayload {
@@ -74,6 +76,8 @@ export interface UpdateReminderPayload {
     assignee_user_uuids?: string[];
     /** true: add to / keep on your Google Calendar; false: remove it from there. */
     add_to_google_calendar?: boolean;
+    /** Member whose Google Calendar gets the event; defaults to the member saving. */
+    calendar_user_uuid?: string;
 }
 
 export interface ListRemindersQuery {

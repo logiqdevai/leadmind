@@ -3,6 +3,7 @@ import {
     completeReminder,
     createReminder,
     deleteReminder,
+    getReminderCalendarMembers,
     getReminderStats,
     listReminders,
     updateReminder,
@@ -18,6 +19,7 @@ export const reminderQueryKeys = {
     all: ["reminders"] as const,
     list: (query: ListRemindersQuery) => ["reminders", "list", query] as const,
     stats: ["reminders", "stats"] as const,
+    calendarMembers: ["reminders", "calendar-members"] as const,
 };
 
 export function useReminders(query: ListRemindersQuery = {}) {
@@ -25,6 +27,15 @@ export function useReminders(query: ListRemindersQuery = {}) {
         queryKey: reminderQueryKeys.list(query),
         queryFn: () => listReminders(query),
         staleTime: 30_000,
+    });
+}
+
+/** Members whose Google Calendar is connected, so a reminder event can go on it. */
+export function useReminderCalendarMembers() {
+    return useQuery({
+        queryKey: reminderQueryKeys.calendarMembers,
+        queryFn: getReminderCalendarMembers,
+        staleTime: 60_000,
     });
 }
 
