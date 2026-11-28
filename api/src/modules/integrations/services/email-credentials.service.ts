@@ -241,6 +241,38 @@ export class EmailCredentialsService {
     return secrets.filter((secret): secret is string => Boolean(secret));
   }
 
+  /** Every Resend API key the org has stored (one per account), for fetching inbound mail. */
+  async listResendApiKeys(organisation_uuid: string): Promise<string[]> {
+    const integration = await this.prisma.integration.findUnique({
+      where: {
+        organisation_uuid_provider: {
+          organisation_uuid,
+          provider: ExternalIntegrationProvider.RESEND,
+        },
+      },
+      include: {
+        keys: { where: { key_type: IntegrationKeyType.API_KEY } },
+      },
+    });
+    if (!integration?.keys.length) {
+      return [];
+    }
+
+    const secrets = await Promise.all(
+      integration.keys.map((key) =>
+        this.integrationsService
+          .getDecryptedSecret(
+            organisation_uuid,
+            ExternalIntegrationProvider.RESEND,
+            IntegrationKeyType.API_KEY,
+            key.account,
+          )
+          .catch(() => null),
+      ),
+    );
+    return secrets.filter((secret): secret is string => Boolean(secret));
+  }
+
   async getSmtpConfig(
     organisation_uuid: string,
     account: string,

@@ -12,10 +12,16 @@ export class ResendAdapter {
     this.emailFromAddresses = EmailConfig.email_addresses;
   }
 
-  public async getReceivedEmail(emailId: string) {
+  public async getReceivedEmail(emailId: string, apiKey?: string) {
     try {
-      const resendClient = this.resendConfig.getResendClient();
-      return await resendClient.emails.receiving.get(emailId);
+      const resendClient = apiKey
+        ? this.resendConfig.createClient(apiKey)
+        : this.resendConfig.getResendClient();
+      const result = await resendClient.emails.receiving.get(emailId);
+      if (result?.error) {
+        throw new Error(result.error.message ?? 'Resend returned an error');
+      }
+      return result;
     } catch (error) {
       this.logger.error(error);
       throw new InternalServerErrorException('Failed to retrieve received email from Resend');

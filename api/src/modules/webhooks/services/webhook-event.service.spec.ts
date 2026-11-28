@@ -189,6 +189,7 @@ describe('WebhookEventService', () => {
                 sequenceEnrollmentService as any,
                 remindersService as any,
                 replyAnalysisQueue as any,
+                { listResendApiKeys: jest.fn().mockResolvedValue([]) } as any,
             ),
             prisma,
             resendAdapter,

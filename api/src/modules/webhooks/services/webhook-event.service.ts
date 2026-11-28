@@ -18,6 +18,7 @@ import { REPLY_ANALYSIS_QUEUE } from '@/core/queues/queues.constants';
 import { ResendAdapter } from '@/integrations/notifications/resend/resend/resend.adapter';
 import { ContactsService } from '@/modules/contacts/contacts.service';
 import { ContactListsService } from '@/modules/contact-lists/contact-lists.service';
+import { EmailCredentialsService } from '@/modules/integrations/services/email-credentials.service';
 import { MailService } from '@/modules/internal/mail/mail.service';
 import { CampaignMessageSendService } from '@/modules/marketing-campaigns/services/campaign-message-send.service';
 import { RemindersService } from '@/modules/reminders/reminders.service';
@@ -78,6 +79,7 @@ export class WebhookEventService {
         private readonly sequenceEnrollmentService: SequenceEnrollmentService,
         private readonly remindersService: RemindersService,
         @InjectQueue(REPLY_ANALYSIS_QUEUE) private readonly replyAnalysisQueue: Queue,
+        private readonly emailCredentials: EmailCredentialsService,
     ) { }
 
     async resolveOutboundMessageIdFromReceived(
@@ -703,7 +705,25 @@ export class WebhookEventService {
         organisation_uuid: string,
     ): Promise<{ ids: string[]; email: ReceivedEmailContent | null }> {
         try {
-            const result = await this.resendAdapter.getReceivedEmail(provider_received_id);
+            // Received mail is only readable with the key of the Resend account that owns the
+            // receiving domain. Orgs bring their own account, so try their keys first and
+            // the platform key last - using only the platform key returned an empty body.
+            const orgKeys = await this.emailCredentials
+                .listResendApiKeys(organisation_uuid)
+                .catch(() => [] as string[]);
+            let result: Awaited<ReturnType<ResendAdapter['getReceivedEmail']>> | null = null;
+            let lastError: unknown = null;
+            for (const key of [...orgKeys, undefined]) {
+                try {
+                    result = await this.resendAdapter.getReceivedEmail(provider_received_id, key);
+                    break;
+                } catch (error) {
+                    lastError = error;
+                }
+            }
+            if (!result && lastError) {
+                throw lastError;
+            }
             const email = result?.data;
             if (!email) {
                 return { ids: [], email: null };
