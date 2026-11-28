@@ -140,6 +140,7 @@ exports.Prisma.OrganisationScalarFieldEnum = {
   timezone: 'timezone',
   reply_to_email: 'reply_to_email',
   reply_forward_email: 'reply_forward_email',
+  booking_notification_email: 'booking_notification_email',
   created_at: 'created_at',
   updated_at: 'updated_at'
 };
@@ -306,6 +307,7 @@ exports.Prisma.ContactScalarFieldEnum = {
   email: 'email',
   phone: 'phone',
   company: 'company',
+  company_type: 'company_type',
   website: 'website',
   google_maps_url: 'google_maps_url',
   linkedin_url: 'linkedin_url',
@@ -889,6 +891,7 @@ exports.Prisma.ReminderScalarFieldEnum = {
   status: 'status',
   source: 'source',
   type: 'type',
+  quick_option: 'quick_option',
   job_id: 'job_id',
   outreach_message_uuid: 'outreach_message_uuid',
   metadata: 'metadata',
@@ -1474,6 +1477,7 @@ exports.Prisma.BookingNotificationScalarFieldEnum = {
   dedupe_key: 'dedupe_key',
   status: 'status',
   error: 'error',
+  provider_message_id: 'provider_message_id',
   sent_at: 'sent_at',
   created_at: 'created_at'
 };
@@ -1674,6 +1678,7 @@ exports.CallNoteStatus = exports.$Enums.CallNoteStatus = {
   NOT_AVAILABLE: 'NOT_AVAILABLE',
   NOT_INTERESTED: 'NOT_INTERESTED',
   CALL_LATER: 'CALL_LATER',
+  THEY_WILL_CALL: 'THEY_WILL_CALL',
   SEND_INFO: 'SEND_INFO',
   WRONG_NUMBER: 'WRONG_NUMBER',
   DO_NOT_CALL: 'DO_NOT_CALL',
@@ -1928,6 +1933,17 @@ exports.ReminderType = exports.$Enums.ReminderType = {
   MEETING: 'MEETING',
   TASK: 'TASK',
   FOLLOW_UP: 'FOLLOW_UP'
+};
+
+exports.ReminderQuickOption = exports.$Enums.ReminderQuickOption = {
+  CALL_LATER: 'CALL_LATER',
+  SEND_EMAIL: 'SEND_EMAIL',
+  SEND_INFO: 'SEND_INFO',
+  SEND_PROPOSAL: 'SEND_PROPOSAL',
+  BOOK_MEETING: 'BOOK_MEETING',
+  FOLLOW_UP: 'FOLLOW_UP',
+  CHECK_IN: 'CHECK_IN',
+  THEY_WILL_CALL: 'THEY_WILL_CALL'
 };
 
 exports.FieldType = exports.$Enums.FieldType = {

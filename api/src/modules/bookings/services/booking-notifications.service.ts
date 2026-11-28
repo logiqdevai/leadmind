@@ -40,7 +40,7 @@ const NOTIFICATION_INCLUDE = {
     },
     contact: { select: { country: true } },
     assigned_user: { select: { full_name: true, email: true } },
-    organisation: { select: { name: true, timezone: true, slug: true } },
+    organisation: { select: { name: true, timezone: true, slug: true, booking_notification_email: true } },
 } satisfies Prisma.BookingInclude;
 
 type NotificationBooking = Prisma.BookingGetPayload<{ include: typeof NOTIFICATION_INCLUDE }>;
@@ -177,8 +177,10 @@ export class BookingNotificationsService {
 
         const recipients: Recipient[] = [];
         if (inviteeEnabled) recipients.push({ email: booking.invitee_email, internal: false });
-        if ((page?.notify_assignee ?? false) && booking.assigned_user?.email) {
-            recipients.push({ email: booking.assigned_user.email, internal: true });
+        // Organiser alerts go to the organisation's configured booking address; with none set, none are sent.
+        const organiserEmail = booking.organisation.booking_notification_email?.trim();
+        if ((page?.notify_assignee ?? false) && organiserEmail) {
+            recipients.push({ email: organiserEmail, internal: true });
         }
         // Additional (admin) recipients get the important changes, not every reminder.
         if (kind !== BookingNotificationKind.REMINDER) {
@@ -213,7 +215,7 @@ export class BookingNotificationsService {
 
         try {
             const { subject, html } = await this.compose(booking, kind, recipient);
-            await this.messageSendService.sendTransactionalEmail(booking.organisation_uuid, {
+            const { provider_message_id } = await this.messageSendService.sendTransactionalEmail(booking.organisation_uuid, {
                 to: recipient.email,
                 subject,
                 html,
@@ -228,9 +230,10 @@ export class BookingNotificationsService {
                     recipient_email: recipient.email,
                     dedupe_key,
                     status: BookingNotificationStatus.SENT,
+                    provider_message_id,
                     sent_at: new Date(),
                 },
-                update: { status: BookingNotificationStatus.SENT, error: null, sent_at: new Date() },
+                update: { status: BookingNotificationStatus.SENT, error: null, provider_message_id, sent_at: new Date() },
             });
             await this.events.record(booking, BookingEventType.NOTIFICATION_SENT, SYSTEM_ACTOR, `${labelFor(kind)} sent to ${recipient.email}`, {
                 kind,
@@ -260,6 +263,36 @@ export class BookingNotificationsService {
             });
             return false;
         }
+    }
+
+    /**
+     * A provider webhook reported that a notification we sent was suppressed, bounced or failed after it was
+     * accepted. Flips it to FAILED and logs an error so a missed booking alert is never silent.
+     * Returns false when the message id is not a booking notification.
+     */
+    async recordDeliveryProblem(provider_message_id: string, event_type: string, reason?: string | null): Promise<boolean> {
+        const notification = await this.prisma.bookingNotification.findFirst({
+            where: { provider_message_id },
+            include: { booking: { select: { uuid: true, organisation_uuid: true } } },
+        });
+        if (!notification) return false;
+
+        const error = `${event_type}${reason ? `: ${reason}` : ''}`;
+        await this.prisma.bookingNotification.update({
+            where: { uuid: notification.uuid },
+            data: { status: BookingNotificationStatus.FAILED, error },
+        });
+        this.logger.error(
+            `Booking ${notification.booking_uuid} ${notification.kind} email to ${notification.recipient_email} was not delivered (${error})`,
+        );
+        await this.events.record(
+            notification.booking,
+            BookingEventType.NOTIFICATION_FAILED,
+            SYSTEM_ACTOR,
+            `${labelFor(notification.kind)} to ${notification.recipient_email} not delivered (${event_type})`,
+            { kind: notification.kind, recipient: notification.recipient_email, error, provider_message_id },
+        );
+        return true;
     }
 
     private async compose(booking: NotificationBooking, kind: BookingNotificationKind, recipient: Recipient) {

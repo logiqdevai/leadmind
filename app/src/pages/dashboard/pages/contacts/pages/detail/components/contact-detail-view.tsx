@@ -28,6 +28,9 @@ interface ContactDetailViewProps {
     showDelete?: boolean;
     headerActions?: ReactNode;
     onNavigationLockChange?: (locked: boolean) => void;
+    /** Controlled tab (e.g. synced to the URL). Omit to keep the tab in local state. */
+    activeTab?: string;
+    onActiveTabChange?: (tab: string) => void;
 }
 
 export const ContactDetailView: FC<ContactDetailViewProps> = ({
@@ -38,13 +41,21 @@ export const ContactDetailView: FC<ContactDetailViewProps> = ({
     showDelete = true,
     headerActions,
     onNavigationLockChange,
+    activeTab: controlledTab,
+    onActiveTabChange,
 }) => {
     const { data: contact, isLoading } = useContact(contactUuid);
     const deleteContact = useDeleteContact();
     const removeListContact = useRemoveListContact();
     const enrichContact = useEnrichContact();
 
-    const [activeTab, setActiveTab] = useState("overview");
+    const [localTab, setLocalTab] = useState("overview");
+    const isValidTab = (id?: string): id is string => CONTACT_DETAIL_TABS.some((t) => t.id === id);
+    const activeTab = isValidTab(controlledTab) ? controlledTab : controlledTab === undefined ? localTab : "overview";
+    const setActiveTab = (tab: string) => {
+        setLocalTab(tab);
+        onActiveTabChange?.(tab);
+    };
     const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
     const [enrichModalOpen, setEnrichModalOpen] = useState(false);
     const [highlightOutreachUuid, setHighlightOutreachUuid] = useState<string | null>(null);

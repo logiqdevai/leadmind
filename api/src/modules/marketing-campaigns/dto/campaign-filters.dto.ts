@@ -75,6 +75,11 @@ export class CampaignFiltersDto extends CallActivityFilterDto {
     @IsUUID()
     lead_uuid?: string;
 
+    @ApiPropertyOptional({ description: 'Only contacts with this company type (case-insensitive exact match)' })
+    @IsOptional()
+    @IsString()
+    company_type?: string;
+
     @ApiPropertyOptional({ enum: SourceType })
     @IsOptional()
     @IsEnum(SourceType)

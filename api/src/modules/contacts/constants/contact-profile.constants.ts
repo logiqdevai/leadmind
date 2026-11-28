@@ -12,5 +12,6 @@ export const CONTACT_PROFILE_UPDATE_KEYS = [
     'location',
     'country',
     'industry',
+    'company_type',
     'description',
 ] as const satisfies readonly (keyof UpdateContactDto)[];

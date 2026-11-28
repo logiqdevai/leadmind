@@ -12,5 +12,6 @@ export interface ProfileDraft {
   country: string;
   linkedin_url: string;
   industry: string;
+  company_type: string;
   description: string;
 }

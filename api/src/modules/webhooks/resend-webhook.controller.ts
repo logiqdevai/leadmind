@@ -12,6 +12,7 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Request } from 'express';
 import { PrismaService } from '@/core/databases/prisma/prisma.service';
 import { EmailCredentialsService } from '@/modules/integrations/services/email-credentials.service';
+import { BookingNotificationsService } from '@/modules/bookings/services/booking-notifications.service';
 import { WebhookEvent, WebhookEventService } from './services/webhook-event.service';
 import { verifyResendSignature } from './utils/verify-svix.util';
 
@@ -31,6 +32,7 @@ interface ResendWebhookBody {
             diagnosticCode?: string[];
         };
         failed?: { reason?: string };
+        suppressed?: { message?: string; type?: string };
         click?: { link?: string };
         headers?: Array<{ name: string; value: string }>;
     };
@@ -59,6 +61,9 @@ function parseToAddresses(to: string[] | string | undefined): string[] {
     return [...new Set(addresses)];
 }
 
+/** Resend events meaning an accepted email will not reach the recipient. */
+const DELIVERY_PROBLEM_TYPES = new Set(['email.bounced', 'email.suppressed', 'email.failed', 'email.complained']);
+
 @ApiTags('webhooks')
 @Controller('webhooks/resend')
 export class ResendWebhookController {
@@ -68,6 +73,7 @@ export class ResendWebhookController {
         private readonly webhookEventService: WebhookEventService,
         private readonly prisma: PrismaService,
         private readonly emailCredentials: EmailCredentialsService,
+        private readonly bookingNotifications: BookingNotificationsService,
     ) {}
 
     @Post()
@@ -122,6 +128,14 @@ export class ResendWebhookController {
                 );
             }
             return { ok: true };
+        }
+
+        if (DELIVERY_PROBLEM_TYPES.has(body.type) && body.data?.email_id) {
+            const reason =
+                body.data.bounce?.message ?? body.data.failed?.reason ?? body.data.suppressed?.message ?? body.data.suppressed?.type;
+            if (await this.bookingNotifications.recordDeliveryProblem(body.data.email_id, body.type, reason)) {
+                return { ok: true };
+            }
         }
 
         const event = this.toEvent(body);
@@ -182,7 +196,14 @@ export class ResendWebhookController {
             where: { provider_message_id: providerMessageId },
             select: { organisation_uuid: true },
         });
-        return message?.organisation_uuid ?? null;
+        if (message) return message.organisation_uuid;
+
+        // Booking emails are not outreach messages; they resolve through the booking they belong to.
+        const notification = await this.prisma.bookingNotification.findFirst({
+            where: { provider_message_id: providerMessageId },
+            select: { booking: { select: { organisation_uuid: true } } },
+        });
+        return notification?.booking.organisation_uuid ?? null;
     }
 
     private async handleReceived(
@@ -263,6 +284,16 @@ export class ResendWebhookController {
                 };
             case 'email.complained':
                 return { kind: 'complained', provider_message_id, metadata: { outreach_message_uuid } };
+            case 'email.suppressed':
+                return {
+                    kind: 'failed',
+                    channel: 'email',
+                    provider_message_id,
+                    metadata: {
+                        reason: body.data?.suppressed?.message ?? 'Recipient is on the suppression list',
+                        outreach_message_uuid,
+                    },
+                };
             case 'email.failed':
                 return {
                     kind: 'failed',

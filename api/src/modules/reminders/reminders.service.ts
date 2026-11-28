@@ -116,6 +116,7 @@ export class RemindersService {
                 status: dto.status ?? ReminderStatus.PENDING,
                 source: opts?.source ?? ReminderSource.MANUAL,
                 type: opts?.type ?? ReminderType.GENERAL,
+                quick_option: dto.quick_option ?? null,
                 outreach_message_uuid: opts?.outreach_message_uuid,
                 metadata: opts?.metadata,
                 is_private: isPrivate,
@@ -166,6 +167,7 @@ export class RemindersService {
 
         if (query.contact_uuid) where.contact_uuid = query.contact_uuid;
         if (query.status) where.status = query.status;
+        if (query.quick_option) where.quick_option = query.quick_option;
         if (query.for_user_uuid) {
             // What this member receives: reminders assigned to them plus the ones for everyone.
             and.push({
@@ -381,6 +383,7 @@ export class RemindersService {
                 notes: dto.notes,
                 remind_at: remindAt,
                 status: dto.status,
+                ...(dto.quick_option !== undefined && { quick_option: dto.quick_option }),
                 ...(dto.is_private !== undefined && {
                     is_private: dto.is_private,
                     ...(dto.is_private && privateOwner && { created_by_user_uuid: privateOwner }),

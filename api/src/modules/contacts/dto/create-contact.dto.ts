@@ -87,6 +87,13 @@ export class CreateContactDto {
     @MaxLength(500)
     linkedin_url?: string;
 
+    @ApiPropertyOptional({ maxLength: 100, description: 'Free-text business type, e.g. Hotel, Restaurant, Villa' })
+    @IsOptional()
+    @IsString()
+    @MaxLength(100)
+    @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+    company_type?: string;
+
     @ApiPropertyOptional({ maxLength: 200 })
     @IsOptional()
     @IsString()

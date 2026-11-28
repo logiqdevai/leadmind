@@ -77,6 +77,7 @@ export type ContactListFilterParams = Pick<
     | 'lead_uuid'
     | 'score_rules'
     | 'source_type'
+    | 'company_type'
     | 'profile_field'
     | 'has_profile_field'
     | 'open_day'
@@ -216,6 +217,7 @@ export class ContactsService {
                 notes: dto.notes,
                 ...profile,
                 ...(dto.country ? { country: dto.country } : {}),
+                ...(dto.company_type ? { company_type: dto.company_type } : {}),
                 email_validation_status: lead.email_validation_status,
                 email_validation_reason: lead.email_validation_reason,
                 email_validated_at: lead.email_validated_at,
@@ -301,6 +303,7 @@ export class ContactsService {
                 contact_filters: { some: { filter_uuid: query.filter_uuid } },
             }),
             ...(query.lead_uuid && { lead_uuid: query.lead_uuid }),
+            ...(query.company_type && { company_type: { equals: query.company_type, mode: 'insensitive' } }),
             ...(query.source_type && { lead: { source_type: query.source_type } }),
             ...(query.search && {
                 OR: [
@@ -797,7 +800,8 @@ export class ContactsService {
         for (const key of CONTACT_PROFILE_UPDATE_KEYS) {
             if (key === 'email' || key === 'website') continue;
             if (dto[key] !== undefined) {
-                data[key] = dto[key] as never;
+                // An empty company type clears it.
+                data[key] = (key === 'company_type' && dto[key] === '' ? null : dto[key]) as never;
             }
         }
         if (Object.keys(data).length > 0) {

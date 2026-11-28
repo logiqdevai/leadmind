@@ -142,6 +142,7 @@ export class OrganisationsService {
             timezone?: string;
             reply_to_email?: string | null;
             reply_forward_email?: string | null;
+            booking_notification_email?: string | null;
         } = {};
         if (dto.name) {
             data.name = dto.name;
@@ -164,6 +165,10 @@ export class OrganisationsService {
         }
         if (dto.reply_forward_email !== undefined) {
             data.reply_forward_email = dto.reply_forward_email?.trim() || null;
+        }
+
+        if (dto.booking_notification_email !== undefined) {
+            data.booking_notification_email = dto.booking_notification_email?.trim().toLowerCase() || null;
         }
 
         return this.prisma.organisation.update({

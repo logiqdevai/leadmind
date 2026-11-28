@@ -33,6 +33,8 @@ import { EmailValidationChip, StatusChip } from "@/pages/dashboard/pages/leads/c
 import { ContactListFormModal } from "@/pages/dashboard/pages/lists/components/contact-list-form-modal";
 import { Routes } from "@/routes/routes";
 import { CountryLabel, CountryPicker } from "@/components/ui/country-picker";
+import { SearchSelect } from "@/components/ui/search-select";
+import { companyTypeOptions } from "@/features/contacts/constants/company-type.constants";
 import type { ProfileDraft } from "../types";
 import { profileDraftFromContact, profileFieldPatch, sameUuidSet } from "../utils/profile-draft";
 import { BounceNotice } from "./bounce-notice";
@@ -262,6 +264,9 @@ function DetailPanel({ contact, onEdit }: { contact: Contact; onEdit: () => void
                 <Row label="Company">
                     <ProfileValue value={contact.company} />
                 </Row>
+                <Row label="Company type">
+                    <ProfileValue value={contact.company_type} />
+                </Row>
                 <Row label="Industry">
                     <ProfileValue value={contact.industry} />
                 </Row>
@@ -389,6 +394,7 @@ function EditForm({ contact, onDone }: { contact: Contact; onDone: () => void })
             country: profileFieldPatch(draft.country, prev.country),
             linkedin_url: profileFieldPatch(draft.linkedin_url, prev.linkedin_url),
             industry: profileFieldPatch(draft.industry, prev.industry),
+            company_type: profileFieldPatch(draft.company_type, prev.company_type),
             description: profileFieldPatch(draft.description, prev.description),
         };
         if (!sameUuidSet(draft.list_uuids, prev.list_uuids)) {
@@ -500,6 +506,19 @@ function EditForm({ contact, onDone }: { contact: Contact; onDone: () => void })
                         value={draft.country || null}
                         onChange={(code) => setField("country", code ?? "")}
                         clearLabel="None"
+                    />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                    <Label>Company type</Label>
+                    <SearchSelect
+                        aria-label="Company type"
+                        emptyLabel="None"
+                        placeholder="Select a type"
+                        searchPlaceholder="Search types…"
+                        options={companyTypeOptions(draft.company_type)}
+                        value={draft.company_type}
+                        onChange={(v) => setField("company_type", v)}
+                        fullWidth
                     />
                 </div>
                 <div className="flex flex-col gap-1.5">

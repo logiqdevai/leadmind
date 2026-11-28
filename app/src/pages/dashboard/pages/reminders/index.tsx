@@ -13,7 +13,14 @@ import { ReminderStatsCards } from "./components/reminder-stats-cards";
 import { RemindersTable } from "./components/reminders-table";
 import { MobileListFilters } from "@/components/ui/mobile-list-filters";
 
+import {
+    REMINDER_QUICK_OPTIONS,
+    isReminderQuickOption,
+} from "@/features/reminders/constants/reminder-quick-option.constants";
+
 const PAGE_SIZE = 20;
+
+const QUICK_OPTION_FILTERS = [{ id: "", label: "All quick options" }, ...REMINDER_QUICK_OPTIONS];
 
 const STATUS_OPTIONS = [
     { id: "", label: "All statuses" },
@@ -47,6 +54,7 @@ export default function RemindersPage() {
     const search = searchParams.get("search") ?? "";
     const statusParam = searchParams.get("status") ?? "";
     const rangeParam = searchParams.get("range") ?? "";
+    const quickOptionParam = searchParams.get("quick_option") ?? "";
     const assignedParam = searchParams.get("assigned") ?? "";
     const currentUserUuid = useAuthStore((s) => s.user_uuid);
 
@@ -69,6 +77,7 @@ export default function RemindersPage() {
         limit: PAGE_SIZE,
         search: debouncedSearch || undefined,
         status,
+        quick_option: isReminderQuickOption(quickOptionParam) ? quickOptionParam : undefined,
         range,
         sort: "closest",
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -133,6 +142,29 @@ export default function RemindersPage() {
                     <Select.Popover>
                         <ListBox>
                             {STATUS_OPTIONS.map((opt) => (
+                                <ListBox.Item key={opt.id} id={opt.id} textValue={opt.label}>
+                                    {opt.label}
+                                    <ListBox.ItemIndicator />
+                                </ListBox.Item>
+                            ))}
+                        </ListBox>
+                    </Select.Popover>
+                </Select>
+
+                <Select
+                    aria-label="Filter by quick option"
+                    placeholder="All quick options"
+                    value={quickOptionParam}
+                    onChange={(v) => updateParams({ quick_option: (v as string) || null, page: "1" })}
+                    className="w-44"
+                >
+                    <Select.Trigger>
+                        <Select.Value />
+                        <Select.Indicator />
+                    </Select.Trigger>
+                    <Select.Popover>
+                        <ListBox>
+                            {QUICK_OPTION_FILTERS.map((opt) => (
                                 <ListBox.Item key={opt.id} id={opt.id} textValue={opt.label}>
                                     {opt.label}
                                     <ListBox.ItemIndicator />

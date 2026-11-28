@@ -432,6 +432,7 @@ export class OrganisationDataCopyService {
                         linkedin_url: c.linkedin_url,
                         title: c.title,
                         location: c.location,
+                        company_type: c.company_type,
                         industry: c.industry,
                         description: c.description,
                         enrichment_summary: c.enrichment_summary,

@@ -37,6 +37,7 @@ export class CampaignContactResolverService {
             filter_uuid: filters.filter_uuid,
             lead_uuid: filters.lead_uuid,
             source_type: filters.source_type,
+            company_type: filters.company_type,
             score_rules: filters.score_rules,
             profile_field: filters.profile_field,
             has_profile_field: filters.has_profile_field,

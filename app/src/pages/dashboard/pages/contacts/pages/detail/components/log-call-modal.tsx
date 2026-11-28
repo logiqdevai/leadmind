@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button, Input, Label, Modal, TextArea } from "@heroui/react";
 import { ActionButtonWithPending } from "@/components/ui/action-button-with-pending";
 import { QuickNoteSelect } from "./quick-note-select";
@@ -9,6 +9,8 @@ import {
 } from "@/features/contacts/interfaces/contact.interface";
 import { useLogCall, useUpdateInteraction } from "@/features/contacts/hooks/use-contacts";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/stores/auth";
+import { useCallStats } from "@/features/calls/hooks/use-calls";
 import {
   CALL_NOTE_STATUS_OPTIONS,
   isCallNoteStatus,
@@ -56,6 +58,19 @@ export function LogCallModal({ contactUuid, interaction, isOpen, onOpenChange }:
   const [occurredAt, setOccurredAt] = useState<string>(() => toLocalDatetimeValue(new Date()));
   const [notes, setNotes] = useState<string>("");
   const [quickNote, setQuickNote] = useState<CallNoteStatus | null>(null);
+
+  // Calls the signed-in user has logged today (local day), refreshed whenever a call is logged.
+  const currentUserUuid = useAuthStore((s) => s.user_uuid);
+  const todayRange = useMemo(() => {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start);
+    end.setHours(23, 59, 59, 999);
+    return { date_from: start.toISOString(), date_to: end.toISOString() };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+  const { data: todayStats } = useCallStats({ user_uuid: currentUserUuid ?? undefined, ...todayRange });
+  const callsToday = currentUserUuid ? todayStats?.total : undefined;
 
   const handleQuickNote = (id: string) => {
     const preset = QUICK_NOTES.find((n) => n.id === id);
@@ -127,6 +142,11 @@ export function LogCallModal({ contactUuid, interaction, isOpen, onOpenChange }:
           <Modal.CloseTrigger />
           <Modal.Header>
             <Modal.Heading>{isEditing ? "Edit call" : "Log call"}</Modal.Heading>
+            {callsToday !== undefined && (
+              <p className="text-sm text-muted">
+                You've made {callsToday} {callsToday === 1 ? "call" : "calls"} today
+              </p>
+            )}
           </Modal.Header>
           <Modal.Body className="space-y-4">
             <div className="flex flex-col gap-1.5">

@@ -7,6 +7,7 @@ import { useBookingPages } from "@/features/bookings/hooks/use-booking-pages";
 import { useOrganisationPermission } from "@/hooks/use-organisation-permission";
 import { DashboardEmptyState } from "@/pages/dashboard/components/dashboard-shared";
 import { Routes } from "@/routes/routes";
+import { BookingNotificationEmailCard } from "./components/booking-notification-email-card";
 import { BookingPageCard } from "./components/booking-page-card";
 import { CreateBookingPageModal } from "./components/create-booking-page-modal";
 import { InviteSettingsModal } from "./components/invite-settings-modal";
@@ -63,6 +64,8 @@ const BookingPagesPage: FC = () => {
                     ) : null}
                 </div>
             </header>
+
+            <BookingNotificationEmailCard canManage={canManage} />
 
             {isLoading ? (
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

@@ -8,6 +8,7 @@ import { IntegrationsModule } from '@/modules/integrations/integrations.module';
 import { MailModule } from '@/modules/internal/mail/mail.module';
 import { MarketingCampaignsModule } from '@/modules/marketing-campaigns/marketing-campaigns.module';
 import { ContactsModule } from '@/modules/contacts/contacts.module';
+import { BookingsModule } from '@/modules/bookings/bookings.module';
 import { LeadsModule } from '@/modules/leads/leads.module';
 import { EnrichmentModule } from '@/modules/enrichment/enrichment.module';
 import { BulkJobsModule } from '@/modules/bulk-jobs/bulk-jobs.module';
@@ -43,6 +44,7 @@ import { OpenAiBatchDispatchService } from './services/openai-batch-dispatch.ser
     AiIntegrationModule,
     MarketingCampaignsModule,
     ContactsModule,
+    BookingsModule,
     LeadsModule,
     EnrichmentModule,
     BulkJobsModule,

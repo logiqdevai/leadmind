@@ -1,3 +1,5 @@
+import type { ReminderQuickOption } from "../constants/reminder-quick-option.constants";
+
 export type ReminderStatus = "PENDING" | "COMPLETED" | "CANCELLED";
 
 export type ReminderSource = "MANUAL" | "AI" | "SYSTEM";
@@ -34,6 +36,7 @@ export interface Reminder {
     status: ReminderStatus;
     source: ReminderSource;
     type: ReminderType;
+    quick_option?: ReminderQuickOption | null;
     job_id: string | null;
     outreach_message_uuid?: string | null;
     metadata?: { ai_draft?: ReminderAiDraft } | null;
@@ -60,6 +63,7 @@ export interface CreateReminderPayload {
     contact_uuid: string;
     title?: string;
     notes?: string;
+    quick_option?: ReminderQuickOption | null;
     remind_at: string;
     status?: ReminderStatus;
     /** Omitted: you. Empty array: everyone in the organisation. */
@@ -75,6 +79,7 @@ export interface CreateReminderPayload {
 export interface UpdateReminderPayload {
     title?: string | null;
     notes?: string | null;
+    quick_option?: ReminderQuickOption | null;
     remind_at?: string;
     status?: ReminderStatus;
     /** Replaces the assignees; empty array means everyone. */
@@ -91,6 +96,7 @@ export interface ListRemindersQuery {
     /** Reminders this member receives: assigned to them or to everyone. */
     for_user_uuid?: string;
     status?: ReminderStatus;
+    quick_option?: ReminderQuickOption;
     range?: "today" | "week" | "month" | "all" | "overdue";
     sort?: "closest" | "remind_at_asc" | "remind_at_desc";
     /** IANA timezone for the "today" range. */

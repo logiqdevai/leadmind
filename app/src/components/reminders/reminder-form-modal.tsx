@@ -22,6 +22,12 @@ import { SearchSelect } from "@/components/ui/search-select";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { useOrganisationMembers } from "@/features/organisations/hooks/use-organisations";
 import { useAuthStore } from "@/stores/auth";
+import {
+    REMINDER_QUICK_OPTIONS,
+    REMINDER_QUICK_OPTION_LABELS,
+    isReminderQuickOption,
+    type ReminderQuickOption,
+} from "@/features/reminders/constants/reminder-quick-option.constants";
 
 interface ReminderFormModalProps {
     contactUuid?: string;
@@ -75,6 +81,15 @@ export function ReminderFormModal({
 
     const [title, setTitle] = useState("");
     const [notes, setNotes] = useState("");
+    const [quickOption, setQuickOption] = useState<ReminderQuickOption | null>(null);
+
+    const handleQuickOption = (value: string) => {
+        if (!isReminderQuickOption(value)) return;
+        const previous = quickOption ? REMINDER_QUICK_OPTION_LABELS[quickOption] : null;
+        setQuickOption(value);
+        // Fill the title unless the user typed their own.
+        setTitle((current) => (!current.trim() || current.trim() === previous ? REMINDER_QUICK_OPTION_LABELS[value] : current));
+    };
     const [remindAt, setRemindAt] = useState<DateValue | null>(defaultRemindAt);
 
     // Who gets the reminder. New reminders default to the member creating them; empty = everyone.
@@ -145,6 +160,7 @@ export function ReminderFormModal({
         if (editing) {
             setTitle(editing.title ?? "");
             setNotes(editing.notes ?? "");
+            setQuickOption(isReminderQuickOption(editing.quick_option) ? editing.quick_option : null);
             setRemindAt(toDateValue(new Date(editing.remind_at)));
             setAssigneeUuids((editing.assignees ?? []).map((a) => a.uuid));
             setIsPrivate(!!editing.is_private);
@@ -155,6 +171,7 @@ export function ReminderFormModal({
             setCalendarOwnerChoice("");
             setTitle("");
             setNotes("");
+            setQuickOption(null);
             setRemindAt(defaultRemindAt());
             setAssigneeUuids(currentUserUuid ? [currentUserUuid] : []);
             setIsPrivate(false);
@@ -179,6 +196,7 @@ export function ReminderFormModal({
                     payload: {
                         title: emptyToNullOnEdit(title, true),
                         notes: emptyToNullOnEdit(notes, true),
+                        quick_option: quickOption,
                         remind_at: dt.toISOString(),
                         assignee_user_uuids: isPrivate && currentUserUuid ? [currentUserUuid] : assigneeUuids,
                         is_private: canEditPrivacy ? isPrivate : undefined,
@@ -195,6 +213,7 @@ export function ReminderFormModal({
                     contact_uuid: resolvedContactUuid,
                     title: title.trim() || undefined,
                     notes: notes.trim() || undefined,
+                    quick_option: quickOption ?? undefined,
                     remind_at: dt.toISOString(),
                     assignee_user_uuids: isPrivate && currentUserUuid ? [currentUserUuid] : assigneeUuids,
                     is_private: isPrivate,
@@ -319,6 +338,31 @@ export function ReminderFormModal({
                                 )}
                             </div>
                         )}
+
+                        <div className="flex flex-col gap-1.5">
+                            <Label>Quick options</Label>
+                            <Select
+                                aria-label="Quick options"
+                                placeholder="Choose a ready option"
+                                value={quickOption}
+                                onChange={(key) => key != null && handleQuickOption(String(key))}
+                            >
+                                <Select.Trigger className="w-full">
+                                    <Select.Value />
+                                    <Select.Indicator />
+                                </Select.Trigger>
+                                <Select.Popover>
+                                    <ListBox>
+                                        {REMINDER_QUICK_OPTIONS.map((o) => (
+                                            <ListBox.Item key={o.id} id={o.id} textValue={o.label}>
+                                                {o.label}
+                                                <ListBox.ItemIndicator />
+                                            </ListBox.Item>
+                                        ))}
+                                    </ListBox>
+                                </Select.Popover>
+                            </Select>
+                        </div>
 
                         <div className="flex flex-col gap-1.5">
                             <Label htmlFor="reminder-title">Title</Label>

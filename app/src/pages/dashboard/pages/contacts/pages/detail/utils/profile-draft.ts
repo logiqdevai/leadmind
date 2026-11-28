@@ -15,6 +15,7 @@ export function profileDraftFromContact(contact: Contact): ProfileDraft {
     country: contact.country ?? "",
     linkedin_url: contact.linkedin_url ?? "",
     industry: contact.industry ?? "",
+    company_type: contact.company_type ?? "",
     description: contact.description ?? "",
   };
 }

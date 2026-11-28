@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Button } from "@heroui/react";
-import { BarChart3 } from "lucide-react";
+import { Button, ListBox, Select, Tabs } from "@heroui/react";
+import { ScrollableTabs, ScrollableTabsList, tabTriggerClassName } from "@/components/ui/scrollable-tabs";
 import { useDashboardNavbarTitle } from "@/components/providers/dashboard-navbar-provider";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
@@ -20,17 +20,22 @@ import { CallsTable } from "./components/calls-table";
 import { CallDetailModal } from "./components/call-detail-modal";
 import { CallsStats } from "./components/calls-stats";
 
-const PAGE_SIZE = 25;
+const DEFAULT_PAGE_SIZE = 25;
+/** Page size value that loads every matching call in one go. */
+const SHOW_ALL = "all";
+/** The API caps a page at this many rows; "Show all" asks for that. */
+const SHOW_ALL_LIMIT = 10000;
+const PAGE_SIZE_OPTIONS = [
+    { id: "25", label: "25 per page" },
+    { id: "50", label: "50 per page" },
+    { id: "100", label: "100 per page" },
+    { id: SHOW_ALL, label: "Show all" },
+];
 
-const STATS_STORAGE_KEY = "calls.show-stats";
-
-function readShowStats(): boolean {
-    try {
-        return window.localStorage.getItem(STATS_STORAGE_KEY) !== "false";
-    } catch {
-        return true;
-    }
-}
+const TABS = [
+    { id: "calls", label: "Calls" },
+    { id: "analytics", label: "Analytics" },
+];
 
 /** URL search param backing each filter, so filtered views can be shared and survive reloads. */
 const PARAM: Record<keyof CallsFilters, string> = {
@@ -49,7 +54,11 @@ export default function CallsPage() {
     useDashboardNavbarTitle("Calls");
     const [searchParams, setSearchParams] = useSearchParams();
 
-    const page = Math.max(1, Number(searchParams.get("page") ?? 1));
+    const tab = searchParams.get("tab") === "analytics" ? "analytics" : "calls";
+    const pageSizeParam = searchParams.get("page_size") ?? String(DEFAULT_PAGE_SIZE);
+    const showAll = pageSizeParam === SHOW_ALL;
+    const pageSize = showAll ? SHOW_ALL_LIMIT : PAGE_SIZE_OPTIONS.some((o) => o.id === pageSizeParam) ? Number(pageSizeParam) : DEFAULT_PAGE_SIZE;
+    const page = showAll ? 1 : Math.max(1, Number(searchParams.get("page") ?? 1));
     const filters: CallsFilters = {
         search: searchParams.get(PARAM.search) ?? "",
         userUuid: searchParams.get(PARAM.userUuid) ?? "",
@@ -82,7 +91,7 @@ export default function CallsPage() {
     const query = useMemo<ListCallsQuery>(
         () => ({
             page,
-            limit: PAGE_SIZE,
+            limit: pageSize,
             search: debouncedSearch || undefined,
             user_uuid: filters.userUuid || undefined,
             outcome: (filters.outcome || undefined) as ListCallsQuery["outcome"],
@@ -95,6 +104,7 @@ export default function CallsPage() {
         }),
         [
             page,
+            pageSize,
             debouncedSearch,
             filters.userUuid,
             filters.outcome,
@@ -109,15 +119,7 @@ export default function CallsPage() {
 
     const { data, isLoading, isFetching } = useCalls(query);
 
-    const [showStats, setShowStats] = useState(readShowStats);
-    useEffect(() => {
-        try {
-            window.localStorage.setItem(STATS_STORAGE_KEY, String(showStats));
-        } catch {
-            // Storage unavailable (private mode); the toggle just won't be remembered.
-        }
-    }, [showStats]);
-    // Stats cover every matching call, so pagination and sort are left out.
+    // Analytics cover every matching call (aggregated server-side), so pagination and sort are left out.
     const statsQuery = useMemo(
         () => ({ ...query, page: undefined, limit: undefined, sort_dir: undefined }),
         [query],
@@ -152,38 +154,44 @@ export default function CallsPage() {
             <ContactsToolbar
                 title="Calls"
                 meta={meta}
-                actions={
-                    <Button
-                        size="sm"
-                        variant={showStats ? "secondary" : "tertiary"}
-                        className="h-8 px-2.5 text-[12px]"
-                        aria-pressed={showStats}
-                        onPress={() => setShowStats((v) => !v)}
-                    >
-                        <BarChart3 className="size-3.5" />
-                        <span className="hidden sm:inline">{showStats ? "Hide stats" : "Show stats"}</span>
-                    </Button>
-                }
             />
+
+            <ScrollableTabs
+                selectedKey={tab}
+                onSelectionChange={(key) => updateParams({ tab: String(key) === "analytics" ? "analytics" : null })}
+            >
+                <ScrollableTabsList mobileColumns={2}>
+                    {TABS.map((t) => (
+                        <Tabs.Tab key={t.id} id={t.id} className={tabTriggerClassName}>
+                            {t.label}
+                        </Tabs.Tab>
+                    ))}
+                </ScrollableTabsList>
+            </ScrollableTabs>
 
             <CallsFiltersBar
                 filters={filters}
                 userOptions={userOptions}
                 hasActiveFilters={hasActiveFilters}
                 onChange={handleFilterChange}
-                onClear={() => setSearchParams(new URLSearchParams(), { replace: true })}
+                onClear={() => {
+                    const keep = new URLSearchParams();
+                    for (const k of ["tab", "page_size"]) {
+                        const v = searchParams.get(k);
+                        if (v) keep.set(k, v);
+                    }
+                    setSearchParams(keep, { replace: true });
+                }}
             />
 
-            {showStats ? (
+            {tab === "analytics" ? (
                 <CallsStats
                     stats={stats}
                     isLoading={statsLoading}
                     filters={filters}
                     onFilter={handleFilterChange}
                 />
-            ) : null}
-
-            {isLoading ? (
+            ) : isLoading ? (
                 <SendHistoryTableSkeleton />
             ) : (
                 <div className="space-y-3">
@@ -193,27 +201,57 @@ export default function CallsPage() {
                             {isFetching ? " · Updating…" : ""}
                         </p>
                         <div className="flex items-center gap-1.5">
-                            <Button
-                                size="sm"
-                                variant="secondary"
-                                className="h-7 px-2.5 text-[12px]"
-                                isDisabled={page <= 1}
-                                onPress={() => updateParams({ page: String(page - 1) })}
+                            <Select
+                                aria-label="Rows per page"
+                                value={showAll ? SHOW_ALL : String(pageSize)}
+                                onChange={(v) =>
+                                    updateParams({
+                                        page_size: String(v) === String(DEFAULT_PAGE_SIZE) ? null : String(v),
+                                        page: null,
+                                    })
+                                }
+                                className="w-36"
                             >
-                                Previous
-                            </Button>
-                            <span className="min-w-[5.5rem] text-center text-[12px] text-muted tabular-nums">
-                                {page} / {totalPages}
-                            </span>
-                            <Button
-                                size="sm"
-                                variant="secondary"
-                                className="h-7 px-2.5 text-[12px]"
-                                isDisabled={page >= totalPages}
-                                onPress={() => updateParams({ page: String(page + 1) })}
-                            >
-                                Next
-                            </Button>
+                                <Select.Trigger>
+                                    <Select.Value />
+                                    <Select.Indicator />
+                                </Select.Trigger>
+                                <Select.Popover>
+                                    <ListBox>
+                                        {PAGE_SIZE_OPTIONS.map((o) => (
+                                            <ListBox.Item key={o.id} id={o.id} textValue={o.label}>
+                                                {o.label}
+                                                <ListBox.ItemIndicator />
+                                            </ListBox.Item>
+                                        ))}
+                                    </ListBox>
+                                </Select.Popover>
+                            </Select>
+                            {showAll ? null : (
+                                <>
+                                    <Button
+                                        size="sm"
+                                        variant="secondary"
+                                        className="h-7 px-2.5 text-[12px]"
+                                        isDisabled={page <= 1}
+                                        onPress={() => updateParams({ page: String(page - 1) })}
+                                    >
+                                        Previous
+                                    </Button>
+                                    <span className="min-w-[5.5rem] text-center text-[12px] text-muted tabular-nums">
+                                        {page} / {totalPages}
+                                    </span>
+                                    <Button
+                                        size="sm"
+                                        variant="secondary"
+                                        className="h-7 px-2.5 text-[12px]"
+                                        isDisabled={page >= totalPages}
+                                        onPress={() => updateParams({ page: String(page + 1) })}
+                                    >
+                                        Next
+                                    </Button>
+                                </>
+                            )}
                         </div>
                     </div>
 

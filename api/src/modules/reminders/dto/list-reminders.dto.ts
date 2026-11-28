@@ -1,7 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsEnum, IsIn, IsInt, IsOptional, IsString, IsUUID, Max, Min } from 'class-validator';
-import { ReminderStatus } from '@/generated/prisma';
+import { ReminderQuickOption, ReminderStatus } from '@/generated/prisma';
 
 export class ListRemindersDto {
     @ApiPropertyOptional({ format: 'uuid' })
@@ -21,6 +21,11 @@ export class ListRemindersDto {
     @IsOptional()
     @IsEnum(ReminderStatus)
     status?: ReminderStatus;
+
+    @ApiPropertyOptional({ enum: ReminderQuickOption })
+    @IsOptional()
+    @IsEnum(ReminderQuickOption)
+    quick_option?: ReminderQuickOption;
 
     @ApiPropertyOptional({ enum: ['today', 'week', 'month', 'all', 'overdue'] })
     @IsOptional()

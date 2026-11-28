@@ -56,6 +56,7 @@ export function parseContactFiltersFromSearchParams(
         contact_list_uuid: searchParams.get("contact_list_uuid") || undefined,
         status: isLeadStatus(statusParam) ? statusParam : undefined,
         source_type: isSourceType(sourceTypeParam) ? sourceTypeParam : undefined,
+        company_type: searchParams.get("company_type") || undefined,
         tags: tags.length > 0 ? tags : undefined,
         score_rules: (() => {
             const rules = parseScoreRulesParam(searchParams.get("score_rules"));
@@ -94,6 +95,7 @@ export function serializeContactFiltersToSearchParams(
         contact_list_uuid: filters.contact_list_uuid,
         status: filters.status,
         source_type: filters.source_type,
+        company_type: filters.company_type,
         tags: filters.tags?.length ? filters.tags.join(",") : undefined,
         score_rules: scoreRules,
         profile_field: filters.profile_field,
@@ -146,6 +148,7 @@ export function describeContactFilters(filters: ContactFilters): string[] {
     if (filters.search) parts.push(`search "${filters.search}"`);
     if (filters.status) parts.push(`status ${filters.status.toLowerCase()}`);
     if (filters.source_type) parts.push(`source ${filters.source_type.toLowerCase()}`);
+    if (filters.company_type) parts.push(`type ${filters.company_type}`);
     if (filters.tags?.length) parts.push(`tags ${filters.tags.join(" / ")}`);
     if (filters.score_rules?.length) parts.push(`${filters.score_rules.length} score rule(s)`);
     if (filters.profile_field) {
@@ -187,6 +190,7 @@ export const CONTACT_FILTER_KEYS: (keyof ContactFilters)[] = [
     "filter_uuid",
     "contact_list_uuid",
     "source_type",
+    "company_type",
     "status",
     "tags",
     "score_rules",
@@ -236,6 +240,7 @@ export function buildContactListApiParams(
     if (query.search) params.search = query.search;
     if (query.status) params.status = query.status;
     if (query.source_type) params.source_type = query.source_type;
+    if (query.company_type) params.company_type = query.company_type;
     if (query.filter_uuid) params.filter_uuid = query.filter_uuid;
     if (query.lead_uuid) params.lead_uuid = query.lead_uuid;
     if (query.exclude_list_uuid) params.exclude_list_uuid = query.exclude_list_uuid;

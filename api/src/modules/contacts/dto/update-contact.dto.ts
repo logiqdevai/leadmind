@@ -26,6 +26,7 @@ export class UpdateContactDto extends PartialType(
         'country',
         'linkedin_url',
         'industry',
+        'company_type',
         'description',
     ] as const),
 ) {

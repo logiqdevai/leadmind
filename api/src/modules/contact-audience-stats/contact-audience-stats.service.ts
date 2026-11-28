@@ -113,6 +113,7 @@ export class ContactAudienceStatsService {
             search: query.search,
             filter_uuid: scope.type === 'filter' ? scope.uuid : query.filter_uuid,
             lead_uuid: query.lead_uuid,
+            company_type: query.company_type,
             score_rules: query.score_rules,
             profile_field: query.profile_field,
             has_profile_field: query.has_profile_field,

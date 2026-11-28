@@ -20,6 +20,7 @@ import type { SourceType } from "@/features/leads/interfaces/lead.interface";
 import { hasActiveContactFilters, toFullContactFiltersPatch } from "@/lib/contact-filter-params";
 import { cn } from "@/lib/utils";
 import { SearchSelect } from "@/components/ui/search-select";
+import { COMPANY_TYPE_OPTIONS, companyTypeOptions } from "@/features/contacts/constants/company-type.constants";
 import { WEEKDAYS, WEEKDAY_LABELS, type Weekday } from "@/features/contacts/constants/opening-hours.constants";
 import { CALL_NOTE_STATUS_OPTIONS, type CallNoteStatus } from "@/features/contacts/constants/call-note-status.constants";
 import { CallOutcome } from "@/features/contacts/interfaces/contact.interface";
@@ -237,6 +238,19 @@ export function ContactFiltersForm({
                 title="Contact criteria"
                 description="Filter by CRM status, tags, and score thresholds."
             >
+                <div>
+                    <Label>Company type</Label>
+                    <SearchSelect
+                        aria-label="Company type"
+                        emptyLabel="Any type"
+                        searchPlaceholder="Search types…"
+                        options={value.company_type ? companyTypeOptions(value.company_type) : COMPANY_TYPE_OPTIONS}
+                        value={value.company_type}
+                        onChange={(v) => onChange({ company_type: v === "" ? undefined : v })}
+                        isDisabled={disabled}
+                        fullWidth
+                    />
+                </div>
                 <div>
                     <Label>Status</Label>
                     <Select

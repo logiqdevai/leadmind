@@ -353,6 +353,8 @@ export interface Contact {
     location: string | null;
     /** ISO 3166-1 alpha-2 code, e.g. "GR". */
     country: string | null;
+    /** Free-text business type, e.g. "Hotel". */
+    company_type: string | null;
     industry: string | null;
     description: string | null;
     /** Business opening hours; only on the single-contact response. */
@@ -431,6 +433,7 @@ export interface ListContactsQuery {
     score_rules?: ContactScoreRule[];
     tags?: string[];
     source_type?: SourceType;
+    company_type?: string;
     filter_uuid?: string;
     lead_uuid?: string;
     profile_field?: ContactProfileField;
@@ -539,6 +542,7 @@ export interface CreateContactPayload {
     country?: string;
     linkedin_url?: string;
     industry?: string;
+    company_type?: string;
     description?: string;
     tags?: string[];
     notes?: string;
@@ -558,6 +562,8 @@ export interface UpdateContactPayload {
     country?: string | null;
     linkedin_url?: string | null;
     industry?: string | null;
+    /** Null (or empty) clears the company type. */
+    company_type?: string | null;
     description?: string | null;
     notes?: string;
     /** null clears the hours. */

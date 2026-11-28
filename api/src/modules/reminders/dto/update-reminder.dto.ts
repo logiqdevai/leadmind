@@ -11,7 +11,7 @@ import {
     IsUUID,
     MaxLength,
 } from 'class-validator';
-import { ReminderStatus } from '@/generated/prisma';
+import { ReminderQuickOption, ReminderStatus } from '@/generated/prisma';
 
 export class UpdateReminderDto {
     @ApiPropertyOptional({ maxLength: 200 })
@@ -19,6 +19,15 @@ export class UpdateReminderDto {
     @IsString()
     @MaxLength(200)
     title?: string;
+
+    @ApiPropertyOptional({
+        enum: ReminderQuickOption,
+        nullable: true,
+        description: 'Ready-made reason from the Quick options list, used for filtering.',
+    })
+    @IsOptional()
+    @IsEnum(ReminderQuickOption)
+    quick_option?: ReminderQuickOption | null;
 
     @ApiPropertyOptional({ maxLength: 5000 })
     @IsOptional()

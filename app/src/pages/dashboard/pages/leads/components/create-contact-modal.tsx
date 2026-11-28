@@ -8,6 +8,8 @@ import { useContactLists } from "@/features/contact-lists/hooks/use-contact-list
 import { useCreateContact } from "@/features/contacts/hooks/use-contacts";
 import type { CreateContactPayload } from "@/features/contacts/interfaces/contact.interface";
 import { Routes } from "@/routes/routes";
+import { SearchSelect } from "@/components/ui/search-select";
+import { COMPANY_TYPE_OPTIONS } from "@/features/contacts/constants/company-type.constants";
 
 interface CreateContactModalProps {
   isOpen: boolean;
@@ -24,6 +26,7 @@ const emptyForm = (): CreateContactPayload => ({
   location: "",
   linkedin_url: "",
   industry: "",
+  company_type: "",
   description: "",
   tags: [],
   notes: "",
@@ -73,7 +76,7 @@ export function CreateContactModal({ isOpen, onOpenChange }: CreateContactModalP
     setError(null);
 
     const trimmed: Partial<CreateContactPayload> = {};
-    for (const k of ["name", "email", "phone", "company", "website", "title", "location", "linkedin_url", "industry", "description", "notes"] as const) {
+    for (const k of ["name", "email", "phone", "company", "website", "title", "location", "linkedin_url", "industry", "company_type", "description", "notes"] as const) {
       const v = form[k]?.trim();
       if (v) trimmed[k] = v;
     }
@@ -158,6 +161,19 @@ export function CreateContactModal({ isOpen, onOpenChange }: CreateContactModalP
                 <div className="flex flex-col gap-1.5">
                   <Label htmlFor="cl-linkedin">LinkedIn URL</Label>
                   <Input id="cl-linkedin" placeholder="https://linkedin.com/in/..." value={form.linkedin_url ?? ""} onChange={(e) => set("linkedin_url", e.target.value)} />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label>Company type</Label>
+                  <SearchSelect
+                    aria-label="Company type"
+                    emptyLabel="None"
+                    placeholder="Select a type"
+                    searchPlaceholder="Search types…"
+                    options={COMPANY_TYPE_OPTIONS}
+                    value={form.company_type}
+                    onChange={(v) => set("company_type", v)}
+                    fullWidth
+                  />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <Label htmlFor="cl-industry">Industry</Label>

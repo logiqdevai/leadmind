@@ -742,6 +742,7 @@ export const CallNoteStatus: {
   NOT_AVAILABLE: 'NOT_AVAILABLE',
   NOT_INTERESTED: 'NOT_INTERESTED',
   CALL_LATER: 'CALL_LATER',
+  THEY_WILL_CALL: 'THEY_WILL_CALL',
   SEND_INFO: 'SEND_INFO',
   WRONG_NUMBER: 'WRONG_NUMBER',
   DO_NOT_CALL: 'DO_NOT_CALL',
@@ -970,6 +971,20 @@ export const ReminderType: {
 };
 
 export type ReminderType = (typeof ReminderType)[keyof typeof ReminderType]
+
+
+export const ReminderQuickOption: {
+  CALL_LATER: 'CALL_LATER',
+  SEND_EMAIL: 'SEND_EMAIL',
+  SEND_INFO: 'SEND_INFO',
+  SEND_PROPOSAL: 'SEND_PROPOSAL',
+  BOOK_MEETING: 'BOOK_MEETING',
+  FOLLOW_UP: 'FOLLOW_UP',
+  CHECK_IN: 'CHECK_IN',
+  THEY_WILL_CALL: 'THEY_WILL_CALL'
+};
+
+export type ReminderQuickOption = (typeof ReminderQuickOption)[keyof typeof ReminderQuickOption]
 
 
 export const FieldType: {
@@ -1480,6 +1495,10 @@ export const ReminderSource: typeof $Enums.ReminderSource
 export type ReminderType = $Enums.ReminderType
 
 export const ReminderType: typeof $Enums.ReminderType
+
+export type ReminderQuickOption = $Enums.ReminderQuickOption
+
+export const ReminderQuickOption: typeof $Enums.ReminderQuickOption
 
 export type FieldType = $Enums.FieldType
 
@@ -13959,6 +13978,7 @@ export namespace Prisma {
     timezone: string | null
     reply_to_email: string | null
     reply_forward_email: string | null
+    booking_notification_email: string | null
     created_at: Date | null
     updated_at: Date | null
   }
@@ -13971,6 +13991,7 @@ export namespace Prisma {
     timezone: string | null
     reply_to_email: string | null
     reply_forward_email: string | null
+    booking_notification_email: string | null
     created_at: Date | null
     updated_at: Date | null
   }
@@ -13983,6 +14004,7 @@ export namespace Prisma {
     timezone: number
     reply_to_email: number
     reply_forward_email: number
+    booking_notification_email: number
     created_at: number
     updated_at: number
     _all: number
@@ -14005,6 +14027,7 @@ export namespace Prisma {
     timezone?: true
     reply_to_email?: true
     reply_forward_email?: true
+    booking_notification_email?: true
     created_at?: true
     updated_at?: true
   }
@@ -14017,6 +14040,7 @@ export namespace Prisma {
     timezone?: true
     reply_to_email?: true
     reply_forward_email?: true
+    booking_notification_email?: true
     created_at?: true
     updated_at?: true
   }
@@ -14029,6 +14053,7 @@ export namespace Prisma {
     timezone?: true
     reply_to_email?: true
     reply_forward_email?: true
+    booking_notification_email?: true
     created_at?: true
     updated_at?: true
     _all?: true
@@ -14128,6 +14153,7 @@ export namespace Prisma {
     timezone: string
     reply_to_email: string | null
     reply_forward_email: string | null
+    booking_notification_email: string | null
     created_at: Date
     updated_at: Date
     _count: OrganisationCountAggregateOutputType | null
@@ -14159,6 +14185,7 @@ export namespace Prisma {
     timezone?: boolean
     reply_to_email?: boolean
     reply_forward_email?: boolean
+    booking_notification_email?: boolean
     created_at?: boolean
     updated_at?: boolean
     members?: boolean | Organisation$membersArgs<ExtArgs>
@@ -14221,6 +14248,7 @@ export namespace Prisma {
     timezone?: boolean
     reply_to_email?: boolean
     reply_forward_email?: boolean
+    booking_notification_email?: boolean
     created_at?: boolean
     updated_at?: boolean
   }, ExtArgs["result"]["organisation"]>
@@ -14233,6 +14261,7 @@ export namespace Prisma {
     timezone?: boolean
     reply_to_email?: boolean
     reply_forward_email?: boolean
+    booking_notification_email?: boolean
     created_at?: boolean
     updated_at?: boolean
   }, ExtArgs["result"]["organisation"]>
@@ -14245,11 +14274,12 @@ export namespace Prisma {
     timezone?: boolean
     reply_to_email?: boolean
     reply_forward_email?: boolean
+    booking_notification_email?: boolean
     created_at?: boolean
     updated_at?: boolean
   }
 
-  export type OrganisationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "name" | "slug" | "timezone" | "reply_to_email" | "reply_forward_email" | "created_at" | "updated_at", ExtArgs["result"]["organisation"]>
+  export type OrganisationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "name" | "slug" | "timezone" | "reply_to_email" | "reply_forward_email" | "booking_notification_email" | "created_at" | "updated_at", ExtArgs["result"]["organisation"]>
   export type OrganisationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     members?: boolean | Organisation$membersArgs<ExtArgs>
     invitations?: boolean | Organisation$invitationsArgs<ExtArgs>
@@ -14366,6 +14396,10 @@ export namespace Prisma {
       timezone: string
       reply_to_email: string | null
       reply_forward_email: string | null
+      /**
+       * Where booking alerts for the organiser go. Empty: no booking email is sent to the organiser.
+       */
+      booking_notification_email: string | null
       created_at: Date
       updated_at: Date
     }, ExtArgs["result"]["organisation"]>
@@ -14847,6 +14881,7 @@ export namespace Prisma {
     readonly timezone: FieldRef<"Organisation", 'String'>
     readonly reply_to_email: FieldRef<"Organisation", 'String'>
     readonly reply_forward_email: FieldRef<"Organisation", 'String'>
+    readonly booking_notification_email: FieldRef<"Organisation", 'String'>
     readonly created_at: FieldRef<"Organisation", 'DateTime'>
     readonly updated_at: FieldRef<"Organisation", 'DateTime'>
   }
@@ -29608,6 +29643,7 @@ export namespace Prisma {
     email: string | null
     phone: string | null
     company: string | null
+    company_type: string | null
     website: string | null
     google_maps_url: string | null
     linkedin_url: string | null
@@ -29644,6 +29680,7 @@ export namespace Prisma {
     email: string | null
     phone: string | null
     company: string | null
+    company_type: string | null
     website: string | null
     google_maps_url: string | null
     linkedin_url: string | null
@@ -29680,6 +29717,7 @@ export namespace Prisma {
     email: number
     phone: number
     company: number
+    company_type: number
     website: number
     google_maps_url: number
     linkedin_url: number
@@ -29727,6 +29765,7 @@ export namespace Prisma {
     email?: true
     phone?: true
     company?: true
+    company_type?: true
     website?: true
     google_maps_url?: true
     linkedin_url?: true
@@ -29763,6 +29802,7 @@ export namespace Prisma {
     email?: true
     phone?: true
     company?: true
+    company_type?: true
     website?: true
     google_maps_url?: true
     linkedin_url?: true
@@ -29799,6 +29839,7 @@ export namespace Prisma {
     email?: true
     phone?: true
     company?: true
+    company_type?: true
     website?: true
     google_maps_url?: true
     linkedin_url?: true
@@ -29923,6 +29964,7 @@ export namespace Prisma {
     email: string | null
     phone: string | null
     company: string | null
+    company_type: string | null
     website: string | null
     google_maps_url: string | null
     linkedin_url: string | null
@@ -29979,6 +30021,7 @@ export namespace Prisma {
     email?: boolean
     phone?: boolean
     company?: boolean
+    company_type?: boolean
     website?: boolean
     google_maps_url?: boolean
     linkedin_url?: boolean
@@ -30037,6 +30080,7 @@ export namespace Prisma {
     email?: boolean
     phone?: boolean
     company?: boolean
+    company_type?: boolean
     website?: boolean
     google_maps_url?: boolean
     linkedin_url?: boolean
@@ -30077,6 +30121,7 @@ export namespace Prisma {
     email?: boolean
     phone?: boolean
     company?: boolean
+    company_type?: boolean
     website?: boolean
     google_maps_url?: boolean
     linkedin_url?: boolean
@@ -30117,6 +30162,7 @@ export namespace Prisma {
     email?: boolean
     phone?: boolean
     company?: boolean
+    company_type?: boolean
     website?: boolean
     google_maps_url?: boolean
     linkedin_url?: boolean
@@ -30142,7 +30188,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type ContactOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "organisation_uuid" | "lead_uuid" | "filter_uuid" | "status" | "notes" | "name" | "email" | "phone" | "company" | "website" | "google_maps_url" | "linkedin_url" | "title" | "location" | "country" | "industry" | "description" | "enrichment_summary" | "enrichment_metadata" | "email_validation_status" | "email_validation_reason" | "email_validated_at" | "website_validation_status" | "website_validation_reason" | "website_validated_at" | "unsubscribed_at" | "unsubscribe_token" | "bounced_at" | "bounce_reason" | "last_interaction_at" | "created_at" | "updated_at", ExtArgs["result"]["contact"]>
+  export type ContactOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "organisation_uuid" | "lead_uuid" | "filter_uuid" | "status" | "notes" | "name" | "email" | "phone" | "company" | "company_type" | "website" | "google_maps_url" | "linkedin_url" | "title" | "location" | "country" | "industry" | "description" | "enrichment_summary" | "enrichment_metadata" | "email_validation_status" | "email_validation_reason" | "email_validated_at" | "website_validation_status" | "website_validation_reason" | "website_validated_at" | "unsubscribed_at" | "unsubscribe_token" | "bounced_at" | "bounce_reason" | "last_interaction_at" | "created_at" | "updated_at", ExtArgs["result"]["contact"]>
   export type ContactInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
     lead?: boolean | LeadDefaultArgs<ExtArgs>
@@ -30213,6 +30259,10 @@ export namespace Prisma {
       email: string | null
       phone: string | null
       company: string | null
+      /**
+       * Free-text business type (e.g. "Hotel"); the app offers a long preset list but any value is stored.
+       */
+      company_type: string | null
       website: string | null
       google_maps_url: string | null
       linkedin_url: string | null
@@ -30690,6 +30740,7 @@ export namespace Prisma {
     readonly email: FieldRef<"Contact", 'String'>
     readonly phone: FieldRef<"Contact", 'String'>
     readonly company: FieldRef<"Contact", 'String'>
+    readonly company_type: FieldRef<"Contact", 'String'>
     readonly website: FieldRef<"Contact", 'String'>
     readonly google_maps_url: FieldRef<"Contact", 'String'>
     readonly linkedin_url: FieldRef<"Contact", 'String'>
@@ -71972,6 +72023,7 @@ export namespace Prisma {
     status: $Enums.ReminderStatus | null
     source: $Enums.ReminderSource | null
     type: $Enums.ReminderType | null
+    quick_option: $Enums.ReminderQuickOption | null
     job_id: string | null
     outreach_message_uuid: string | null
     calendar_event_id: string | null
@@ -71993,6 +72045,7 @@ export namespace Prisma {
     status: $Enums.ReminderStatus | null
     source: $Enums.ReminderSource | null
     type: $Enums.ReminderType | null
+    quick_option: $Enums.ReminderQuickOption | null
     job_id: string | null
     outreach_message_uuid: string | null
     calendar_event_id: string | null
@@ -72014,6 +72067,7 @@ export namespace Prisma {
     status: number
     source: number
     type: number
+    quick_option: number
     job_id: number
     outreach_message_uuid: number
     metadata: number
@@ -72046,6 +72100,7 @@ export namespace Prisma {
     status?: true
     source?: true
     type?: true
+    quick_option?: true
     job_id?: true
     outreach_message_uuid?: true
     calendar_event_id?: true
@@ -72067,6 +72122,7 @@ export namespace Prisma {
     status?: true
     source?: true
     type?: true
+    quick_option?: true
     job_id?: true
     outreach_message_uuid?: true
     calendar_event_id?: true
@@ -72088,6 +72144,7 @@ export namespace Prisma {
     status?: true
     source?: true
     type?: true
+    quick_option?: true
     job_id?: true
     outreach_message_uuid?: true
     metadata?: true
@@ -72197,6 +72254,7 @@ export namespace Prisma {
     status: $Enums.ReminderStatus
     source: $Enums.ReminderSource
     type: $Enums.ReminderType
+    quick_option: $Enums.ReminderQuickOption | null
     job_id: string | null
     outreach_message_uuid: string | null
     metadata: JsonValue | null
@@ -72238,6 +72296,7 @@ export namespace Prisma {
     status?: boolean
     source?: boolean
     type?: boolean
+    quick_option?: boolean
     job_id?: boolean
     outreach_message_uuid?: boolean
     metadata?: boolean
@@ -72267,6 +72326,7 @@ export namespace Prisma {
     status?: boolean
     source?: boolean
     type?: boolean
+    quick_option?: boolean
     job_id?: boolean
     outreach_message_uuid?: boolean
     metadata?: boolean
@@ -72292,6 +72352,7 @@ export namespace Prisma {
     status?: boolean
     source?: boolean
     type?: boolean
+    quick_option?: boolean
     job_id?: boolean
     outreach_message_uuid?: boolean
     metadata?: boolean
@@ -72317,6 +72378,7 @@ export namespace Prisma {
     status?: boolean
     source?: boolean
     type?: boolean
+    quick_option?: boolean
     job_id?: boolean
     outreach_message_uuid?: boolean
     metadata?: boolean
@@ -72328,7 +72390,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type ReminderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "organisation_uuid" | "contact_uuid" | "title" | "notes" | "remind_at" | "status" | "source" | "type" | "job_id" | "outreach_message_uuid" | "metadata" | "calendar_event_id" | "calendar_connection_uuid" | "is_private" | "created_by_user_uuid" | "created_at" | "updated_at", ExtArgs["result"]["reminder"]>
+  export type ReminderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "organisation_uuid" | "contact_uuid" | "title" | "notes" | "remind_at" | "status" | "source" | "type" | "quick_option" | "job_id" | "outreach_message_uuid" | "metadata" | "calendar_event_id" | "calendar_connection_uuid" | "is_private" | "created_by_user_uuid" | "created_at" | "updated_at", ExtArgs["result"]["reminder"]>
   export type ReminderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organisation?: boolean | OrganisationDefaultArgs<ExtArgs>
     contact?: boolean | ContactDefaultArgs<ExtArgs>
@@ -72376,6 +72438,7 @@ export namespace Prisma {
       status: $Enums.ReminderStatus
       source: $Enums.ReminderSource
       type: $Enums.ReminderType
+      quick_option: $Enums.ReminderQuickOption | null
       job_id: string | null
       outreach_message_uuid: string | null
       metadata: Prisma.JsonValue | null
@@ -72830,6 +72893,7 @@ export namespace Prisma {
     readonly status: FieldRef<"Reminder", 'ReminderStatus'>
     readonly source: FieldRef<"Reminder", 'ReminderSource'>
     readonly type: FieldRef<"Reminder", 'ReminderType'>
+    readonly quick_option: FieldRef<"Reminder", 'ReminderQuickOption'>
     readonly job_id: FieldRef<"Reminder", 'String'>
     readonly outreach_message_uuid: FieldRef<"Reminder", 'String'>
     readonly metadata: FieldRef<"Reminder", 'Json'>
@@ -117769,6 +117833,7 @@ export namespace Prisma {
     dedupe_key: string | null
     status: $Enums.BookingNotificationStatus | null
     error: string | null
+    provider_message_id: string | null
     sent_at: Date | null
     created_at: Date | null
   }
@@ -117782,6 +117847,7 @@ export namespace Prisma {
     dedupe_key: string | null
     status: $Enums.BookingNotificationStatus | null
     error: string | null
+    provider_message_id: string | null
     sent_at: Date | null
     created_at: Date | null
   }
@@ -117795,6 +117861,7 @@ export namespace Prisma {
     dedupe_key: number
     status: number
     error: number
+    provider_message_id: number
     sent_at: number
     created_at: number
     _all: number
@@ -117818,6 +117885,7 @@ export namespace Prisma {
     dedupe_key?: true
     status?: true
     error?: true
+    provider_message_id?: true
     sent_at?: true
     created_at?: true
   }
@@ -117831,6 +117899,7 @@ export namespace Prisma {
     dedupe_key?: true
     status?: true
     error?: true
+    provider_message_id?: true
     sent_at?: true
     created_at?: true
   }
@@ -117844,6 +117913,7 @@ export namespace Prisma {
     dedupe_key?: true
     status?: true
     error?: true
+    provider_message_id?: true
     sent_at?: true
     created_at?: true
     _all?: true
@@ -117944,6 +118014,7 @@ export namespace Prisma {
     dedupe_key: string
     status: $Enums.BookingNotificationStatus
     error: string | null
+    provider_message_id: string | null
     sent_at: Date | null
     created_at: Date
     _count: BookingNotificationCountAggregateOutputType | null
@@ -117976,6 +118047,7 @@ export namespace Prisma {
     dedupe_key?: boolean
     status?: boolean
     error?: boolean
+    provider_message_id?: boolean
     sent_at?: boolean
     created_at?: boolean
     booking?: boolean | BookingDefaultArgs<ExtArgs>
@@ -117990,6 +118062,7 @@ export namespace Prisma {
     dedupe_key?: boolean
     status?: boolean
     error?: boolean
+    provider_message_id?: boolean
     sent_at?: boolean
     created_at?: boolean
     booking?: boolean | BookingDefaultArgs<ExtArgs>
@@ -118004,6 +118077,7 @@ export namespace Prisma {
     dedupe_key?: boolean
     status?: boolean
     error?: boolean
+    provider_message_id?: boolean
     sent_at?: boolean
     created_at?: boolean
     booking?: boolean | BookingDefaultArgs<ExtArgs>
@@ -118018,11 +118092,12 @@ export namespace Prisma {
     dedupe_key?: boolean
     status?: boolean
     error?: boolean
+    provider_message_id?: boolean
     sent_at?: boolean
     created_at?: boolean
   }
 
-  export type BookingNotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "booking_uuid" | "kind" | "recipient_email" | "dedupe_key" | "status" | "error" | "sent_at" | "created_at", ExtArgs["result"]["bookingNotification"]>
+  export type BookingNotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "booking_uuid" | "kind" | "recipient_email" | "dedupe_key" | "status" | "error" | "provider_message_id" | "sent_at" | "created_at", ExtArgs["result"]["bookingNotification"]>
   export type BookingNotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     booking?: boolean | BookingDefaultArgs<ExtArgs>
   }
@@ -118047,6 +118122,10 @@ export namespace Prisma {
       dedupe_key: string
       status: $Enums.BookingNotificationStatus
       error: string | null
+      /**
+       * Email provider message id, used to match later bounce / suppression webhooks to this notification.
+       */
+      provider_message_id: string | null
       sent_at: Date | null
       created_at: Date
     }, ExtArgs["result"]["bookingNotification"]>
@@ -118481,6 +118560,7 @@ export namespace Prisma {
     readonly dedupe_key: FieldRef<"BookingNotification", 'String'>
     readonly status: FieldRef<"BookingNotification", 'BookingNotificationStatus'>
     readonly error: FieldRef<"BookingNotification", 'String'>
+    readonly provider_message_id: FieldRef<"BookingNotification", 'String'>
     readonly sent_at: FieldRef<"BookingNotification", 'DateTime'>
     readonly created_at: FieldRef<"BookingNotification", 'DateTime'>
   }
@@ -122574,6 +122654,7 @@ export namespace Prisma {
     timezone: 'timezone',
     reply_to_email: 'reply_to_email',
     reply_forward_email: 'reply_forward_email',
+    booking_notification_email: 'booking_notification_email',
     created_at: 'created_at',
     updated_at: 'updated_at'
   };
@@ -122776,6 +122857,7 @@ export namespace Prisma {
     email: 'email',
     phone: 'phone',
     company: 'company',
+    company_type: 'company_type',
     website: 'website',
     google_maps_url: 'google_maps_url',
     linkedin_url: 'linkedin_url',
@@ -123458,6 +123540,7 @@ export namespace Prisma {
     status: 'status',
     source: 'source',
     type: 'type',
+    quick_option: 'quick_option',
     job_id: 'job_id',
     outreach_message_uuid: 'outreach_message_uuid',
     metadata: 'metadata',
@@ -124154,6 +124237,7 @@ export namespace Prisma {
     dedupe_key: 'dedupe_key',
     status: 'status',
     error: 'error',
+    provider_message_id: 'provider_message_id',
     sent_at: 'sent_at',
     created_at: 'created_at'
   };
@@ -124992,6 +125076,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'ReminderQuickOption'
+   */
+  export type EnumReminderQuickOptionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReminderQuickOption'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReminderQuickOption[]'
+   */
+  export type ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReminderQuickOption[]'>
+    
+
+
+  /**
    * Reference to a field of type 'FieldType'
    */
   export type EnumFieldTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FieldType'>
@@ -125600,6 +125698,7 @@ export namespace Prisma {
     timezone?: StringFilter<"Organisation"> | string
     reply_to_email?: StringNullableFilter<"Organisation"> | string | null
     reply_forward_email?: StringNullableFilter<"Organisation"> | string | null
+    booking_notification_email?: StringNullableFilter<"Organisation"> | string | null
     created_at?: DateTimeFilter<"Organisation"> | Date | string
     updated_at?: DateTimeFilter<"Organisation"> | Date | string
     members?: OrganisationMemberListRelationFilter
@@ -125661,6 +125760,7 @@ export namespace Prisma {
     timezone?: SortOrder
     reply_to_email?: SortOrderInput | SortOrder
     reply_forward_email?: SortOrderInput | SortOrder
+    booking_notification_email?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     members?: OrganisationMemberOrderByRelationAggregateInput
@@ -125725,6 +125825,7 @@ export namespace Prisma {
     name?: StringFilter<"Organisation"> | string
     timezone?: StringFilter<"Organisation"> | string
     reply_forward_email?: StringNullableFilter<"Organisation"> | string | null
+    booking_notification_email?: StringNullableFilter<"Organisation"> | string | null
     created_at?: DateTimeFilter<"Organisation"> | Date | string
     updated_at?: DateTimeFilter<"Organisation"> | Date | string
     members?: OrganisationMemberListRelationFilter
@@ -125786,6 +125887,7 @@ export namespace Prisma {
     timezone?: SortOrder
     reply_to_email?: SortOrderInput | SortOrder
     reply_forward_email?: SortOrderInput | SortOrder
+    booking_notification_email?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     _count?: OrganisationCountOrderByAggregateInput
@@ -125806,6 +125908,7 @@ export namespace Prisma {
     timezone?: StringWithAggregatesFilter<"Organisation"> | string
     reply_to_email?: StringNullableWithAggregatesFilter<"Organisation"> | string | null
     reply_forward_email?: StringNullableWithAggregatesFilter<"Organisation"> | string | null
+    booking_notification_email?: StringNullableWithAggregatesFilter<"Organisation"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"Organisation"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"Organisation"> | Date | string
   }
@@ -126811,6 +126914,7 @@ export namespace Prisma {
     email?: StringNullableFilter<"Contact"> | string | null
     phone?: StringNullableFilter<"Contact"> | string | null
     company?: StringNullableFilter<"Contact"> | string | null
+    company_type?: StringNullableFilter<"Contact"> | string | null
     website?: StringNullableFilter<"Contact"> | string | null
     google_maps_url?: StringNullableFilter<"Contact"> | string | null
     linkedin_url?: StringNullableFilter<"Contact"> | string | null
@@ -126868,6 +126972,7 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     company?: SortOrderInput | SortOrder
+    company_type?: SortOrderInput | SortOrder
     website?: SortOrderInput | SortOrder
     google_maps_url?: SortOrderInput | SortOrder
     linkedin_url?: SortOrderInput | SortOrder
@@ -126930,6 +127035,7 @@ export namespace Prisma {
     email?: StringNullableFilter<"Contact"> | string | null
     phone?: StringNullableFilter<"Contact"> | string | null
     company?: StringNullableFilter<"Contact"> | string | null
+    company_type?: StringNullableFilter<"Contact"> | string | null
     website?: StringNullableFilter<"Contact"> | string | null
     google_maps_url?: StringNullableFilter<"Contact"> | string | null
     linkedin_url?: StringNullableFilter<"Contact"> | string | null
@@ -126986,6 +127092,7 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     company?: SortOrderInput | SortOrder
+    company_type?: SortOrderInput | SortOrder
     website?: SortOrderInput | SortOrder
     google_maps_url?: SortOrderInput | SortOrder
     linkedin_url?: SortOrderInput | SortOrder
@@ -127031,6 +127138,7 @@ export namespace Prisma {
     email?: StringNullableWithAggregatesFilter<"Contact"> | string | null
     phone?: StringNullableWithAggregatesFilter<"Contact"> | string | null
     company?: StringNullableWithAggregatesFilter<"Contact"> | string | null
+    company_type?: StringNullableWithAggregatesFilter<"Contact"> | string | null
     website?: StringNullableWithAggregatesFilter<"Contact"> | string | null
     google_maps_url?: StringNullableWithAggregatesFilter<"Contact"> | string | null
     linkedin_url?: StringNullableWithAggregatesFilter<"Contact"> | string | null
@@ -130541,6 +130649,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFilter<"Reminder"> | $Enums.ReminderStatus
     source?: EnumReminderSourceFilter<"Reminder"> | $Enums.ReminderSource
     type?: EnumReminderTypeFilter<"Reminder"> | $Enums.ReminderType
+    quick_option?: EnumReminderQuickOptionNullableFilter<"Reminder"> | $Enums.ReminderQuickOption | null
     job_id?: StringNullableFilter<"Reminder"> | string | null
     outreach_message_uuid?: StringNullableFilter<"Reminder"> | string | null
     metadata?: JsonNullableFilter<"Reminder">
@@ -130569,6 +130678,7 @@ export namespace Prisma {
     status?: SortOrder
     source?: SortOrder
     type?: SortOrder
+    quick_option?: SortOrderInput | SortOrder
     job_id?: SortOrderInput | SortOrder
     outreach_message_uuid?: SortOrderInput | SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -130601,6 +130711,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFilter<"Reminder"> | $Enums.ReminderStatus
     source?: EnumReminderSourceFilter<"Reminder"> | $Enums.ReminderSource
     type?: EnumReminderTypeFilter<"Reminder"> | $Enums.ReminderType
+    quick_option?: EnumReminderQuickOptionNullableFilter<"Reminder"> | $Enums.ReminderQuickOption | null
     outreach_message_uuid?: StringNullableFilter<"Reminder"> | string | null
     metadata?: JsonNullableFilter<"Reminder">
     calendar_event_id?: StringNullableFilter<"Reminder"> | string | null
@@ -130628,6 +130739,7 @@ export namespace Prisma {
     status?: SortOrder
     source?: SortOrder
     type?: SortOrder
+    quick_option?: SortOrderInput | SortOrder
     job_id?: SortOrderInput | SortOrder
     outreach_message_uuid?: SortOrderInput | SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -130658,6 +130770,7 @@ export namespace Prisma {
     status?: EnumReminderStatusWithAggregatesFilter<"Reminder"> | $Enums.ReminderStatus
     source?: EnumReminderSourceWithAggregatesFilter<"Reminder"> | $Enums.ReminderSource
     type?: EnumReminderTypeWithAggregatesFilter<"Reminder"> | $Enums.ReminderType
+    quick_option?: EnumReminderQuickOptionNullableWithAggregatesFilter<"Reminder"> | $Enums.ReminderQuickOption | null
     job_id?: StringNullableWithAggregatesFilter<"Reminder"> | string | null
     outreach_message_uuid?: StringNullableWithAggregatesFilter<"Reminder"> | string | null
     metadata?: JsonNullableWithAggregatesFilter<"Reminder">
@@ -134321,6 +134434,7 @@ export namespace Prisma {
     dedupe_key?: StringFilter<"BookingNotification"> | string
     status?: EnumBookingNotificationStatusFilter<"BookingNotification"> | $Enums.BookingNotificationStatus
     error?: StringNullableFilter<"BookingNotification"> | string | null
+    provider_message_id?: StringNullableFilter<"BookingNotification"> | string | null
     sent_at?: DateTimeNullableFilter<"BookingNotification"> | Date | string | null
     created_at?: DateTimeFilter<"BookingNotification"> | Date | string
     booking?: XOR<BookingScalarRelationFilter, BookingWhereInput>
@@ -134335,6 +134449,7 @@ export namespace Prisma {
     dedupe_key?: SortOrder
     status?: SortOrder
     error?: SortOrderInput | SortOrder
+    provider_message_id?: SortOrderInput | SortOrder
     sent_at?: SortOrderInput | SortOrder
     created_at?: SortOrder
     booking?: BookingOrderByWithRelationInput
@@ -134352,6 +134467,7 @@ export namespace Prisma {
     recipient_email?: StringFilter<"BookingNotification"> | string
     status?: EnumBookingNotificationStatusFilter<"BookingNotification"> | $Enums.BookingNotificationStatus
     error?: StringNullableFilter<"BookingNotification"> | string | null
+    provider_message_id?: StringNullableFilter<"BookingNotification"> | string | null
     sent_at?: DateTimeNullableFilter<"BookingNotification"> | Date | string | null
     created_at?: DateTimeFilter<"BookingNotification"> | Date | string
     booking?: XOR<BookingScalarRelationFilter, BookingWhereInput>
@@ -134366,6 +134482,7 @@ export namespace Prisma {
     dedupe_key?: SortOrder
     status?: SortOrder
     error?: SortOrderInput | SortOrder
+    provider_message_id?: SortOrderInput | SortOrder
     sent_at?: SortOrderInput | SortOrder
     created_at?: SortOrder
     _count?: BookingNotificationCountOrderByAggregateInput
@@ -134387,6 +134504,7 @@ export namespace Prisma {
     dedupe_key?: StringWithAggregatesFilter<"BookingNotification"> | string
     status?: EnumBookingNotificationStatusWithAggregatesFilter<"BookingNotification"> | $Enums.BookingNotificationStatus
     error?: StringNullableWithAggregatesFilter<"BookingNotification"> | string | null
+    provider_message_id?: StringNullableWithAggregatesFilter<"BookingNotification"> | string | null
     sent_at?: DateTimeNullableWithAggregatesFilter<"BookingNotification"> | Date | string | null
     created_at?: DateTimeWithAggregatesFilter<"BookingNotification"> | Date | string
   }
@@ -134895,6 +135013,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -134956,6 +135075,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -135016,6 +135136,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -135077,6 +135198,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -135138,6 +135260,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -135149,6 +135272,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -135161,6 +135285,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -136221,6 +136346,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -136278,6 +136404,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -136328,6 +136455,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -136385,6 +136513,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -136439,6 +136568,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -136472,6 +136602,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -136509,6 +136640,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -140350,6 +140482,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -140377,6 +140510,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -140399,6 +140533,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -140426,6 +140561,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -140451,6 +140587,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -140470,6 +140607,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -140491,6 +140629,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -144386,6 +144525,7 @@ export namespace Prisma {
     dedupe_key: string
     status: $Enums.BookingNotificationStatus
     error?: string | null
+    provider_message_id?: string | null
     sent_at?: Date | string | null
     created_at?: Date | string
     booking: BookingCreateNestedOneWithoutNotificationsInput
@@ -144400,6 +144540,7 @@ export namespace Prisma {
     dedupe_key: string
     status: $Enums.BookingNotificationStatus
     error?: string | null
+    provider_message_id?: string | null
     sent_at?: Date | string | null
     created_at?: Date | string
   }
@@ -144411,6 +144552,7 @@ export namespace Prisma {
     dedupe_key?: StringFieldUpdateOperationsInput | string
     status?: EnumBookingNotificationStatusFieldUpdateOperationsInput | $Enums.BookingNotificationStatus
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_message_id?: NullableStringFieldUpdateOperationsInput | string | null
     sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     booking?: BookingUpdateOneRequiredWithoutNotificationsNestedInput
@@ -144425,6 +144567,7 @@ export namespace Prisma {
     dedupe_key?: StringFieldUpdateOperationsInput | string
     status?: EnumBookingNotificationStatusFieldUpdateOperationsInput | $Enums.BookingNotificationStatus
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_message_id?: NullableStringFieldUpdateOperationsInput | string | null
     sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -144438,6 +144581,7 @@ export namespace Prisma {
     dedupe_key: string
     status: $Enums.BookingNotificationStatus
     error?: string | null
+    provider_message_id?: string | null
     sent_at?: Date | string | null
     created_at?: Date | string
   }
@@ -144449,6 +144593,7 @@ export namespace Prisma {
     dedupe_key?: StringFieldUpdateOperationsInput | string
     status?: EnumBookingNotificationStatusFieldUpdateOperationsInput | $Enums.BookingNotificationStatus
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_message_id?: NullableStringFieldUpdateOperationsInput | string | null
     sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -144462,6 +144607,7 @@ export namespace Prisma {
     dedupe_key?: StringFieldUpdateOperationsInput | string
     status?: EnumBookingNotificationStatusFieldUpdateOperationsInput | $Enums.BookingNotificationStatus
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_message_id?: NullableStringFieldUpdateOperationsInput | string | null
     sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -145501,6 +145647,7 @@ export namespace Prisma {
     timezone?: SortOrder
     reply_to_email?: SortOrder
     reply_forward_email?: SortOrder
+    booking_notification_email?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -145517,6 +145664,7 @@ export namespace Prisma {
     timezone?: SortOrder
     reply_to_email?: SortOrder
     reply_forward_email?: SortOrder
+    booking_notification_email?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -145529,6 +145677,7 @@ export namespace Prisma {
     timezone?: SortOrder
     reply_to_email?: SortOrder
     reply_forward_email?: SortOrder
+    booking_notification_email?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -146594,6 +146743,7 @@ export namespace Prisma {
     email?: SortOrder
     phone?: SortOrder
     company?: SortOrder
+    company_type?: SortOrder
     website?: SortOrder
     google_maps_url?: SortOrder
     linkedin_url?: SortOrder
@@ -146635,6 +146785,7 @@ export namespace Prisma {
     email?: SortOrder
     phone?: SortOrder
     company?: SortOrder
+    company_type?: SortOrder
     website?: SortOrder
     google_maps_url?: SortOrder
     linkedin_url?: SortOrder
@@ -146671,6 +146822,7 @@ export namespace Prisma {
     email?: SortOrder
     phone?: SortOrder
     company?: SortOrder
+    company_type?: SortOrder
     website?: SortOrder
     google_maps_url?: SortOrder
     linkedin_url?: SortOrder
@@ -149506,6 +149658,13 @@ export namespace Prisma {
     not?: NestedEnumReminderTypeFilter<$PrismaModel> | $Enums.ReminderType
   }
 
+  export type EnumReminderQuickOptionNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReminderQuickOption | EnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    in?: $Enums.ReminderQuickOption[] | ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.ReminderQuickOption[] | ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumReminderQuickOptionNullableFilter<$PrismaModel> | $Enums.ReminderQuickOption | null
+  }
+
   export type BookingNullableScalarRelationFilter = {
     is?: BookingWhereInput | null
     isNot?: BookingWhereInput | null
@@ -149522,6 +149681,7 @@ export namespace Prisma {
     status?: SortOrder
     source?: SortOrder
     type?: SortOrder
+    quick_option?: SortOrder
     job_id?: SortOrder
     outreach_message_uuid?: SortOrder
     metadata?: SortOrder
@@ -149548,6 +149708,7 @@ export namespace Prisma {
     status?: SortOrder
     source?: SortOrder
     type?: SortOrder
+    quick_option?: SortOrder
     job_id?: SortOrder
     outreach_message_uuid?: SortOrder
     calendar_event_id?: SortOrder
@@ -149569,6 +149730,7 @@ export namespace Prisma {
     status?: SortOrder
     source?: SortOrder
     type?: SortOrder
+    quick_option?: SortOrder
     job_id?: SortOrder
     outreach_message_uuid?: SortOrder
     calendar_event_id?: SortOrder
@@ -149611,6 +149773,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumReminderTypeFilter<$PrismaModel>
     _max?: NestedEnumReminderTypeFilter<$PrismaModel>
+  }
+
+  export type EnumReminderQuickOptionNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReminderQuickOption | EnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    in?: $Enums.ReminderQuickOption[] | ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.ReminderQuickOption[] | ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumReminderQuickOptionNullableWithAggregatesFilter<$PrismaModel> | $Enums.ReminderQuickOption | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumReminderQuickOptionNullableFilter<$PrismaModel>
+    _max?: NestedEnumReminderQuickOptionNullableFilter<$PrismaModel>
   }
 
   export type ReminderScalarRelationFilter = {
@@ -152411,6 +152583,7 @@ export namespace Prisma {
     dedupe_key?: SortOrder
     status?: SortOrder
     error?: SortOrder
+    provider_message_id?: SortOrder
     sent_at?: SortOrder
     created_at?: SortOrder
   }
@@ -152428,6 +152601,7 @@ export namespace Prisma {
     dedupe_key?: SortOrder
     status?: SortOrder
     error?: SortOrder
+    provider_message_id?: SortOrder
     sent_at?: SortOrder
     created_at?: SortOrder
   }
@@ -152441,6 +152615,7 @@ export namespace Prisma {
     dedupe_key?: SortOrder
     status?: SortOrder
     error?: SortOrder
+    provider_message_id?: SortOrder
     sent_at?: SortOrder
     created_at?: SortOrder
   }
@@ -160000,6 +160175,10 @@ export namespace Prisma {
     set?: $Enums.ReminderType
   }
 
+  export type NullableEnumReminderQuickOptionFieldUpdateOperationsInput = {
+    set?: $Enums.ReminderQuickOption | null
+  }
+
   export type OrganisationUpdateOneRequiredWithoutRemindersNestedInput = {
     create?: XOR<OrganisationCreateWithoutRemindersInput, OrganisationUncheckedCreateWithoutRemindersInput>
     connectOrCreate?: OrganisationCreateOrConnectWithoutRemindersInput
@@ -163554,6 +163733,13 @@ export namespace Prisma {
     not?: NestedEnumReminderTypeFilter<$PrismaModel> | $Enums.ReminderType
   }
 
+  export type NestedEnumReminderQuickOptionNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReminderQuickOption | EnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    in?: $Enums.ReminderQuickOption[] | ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.ReminderQuickOption[] | ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumReminderQuickOptionNullableFilter<$PrismaModel> | $Enums.ReminderQuickOption | null
+  }
+
   export type NestedEnumReminderStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.ReminderStatus | EnumReminderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ReminderStatus[] | ListEnumReminderStatusFieldRefInput<$PrismaModel>
@@ -163582,6 +163768,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumReminderTypeFilter<$PrismaModel>
     _max?: NestedEnumReminderTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumReminderQuickOptionNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReminderQuickOption | EnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    in?: $Enums.ReminderQuickOption[] | ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.ReminderQuickOption[] | ListEnumReminderQuickOptionFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumReminderQuickOptionNullableWithAggregatesFilter<$PrismaModel> | $Enums.ReminderQuickOption | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumReminderQuickOptionNullableFilter<$PrismaModel>
+    _max?: NestedEnumReminderQuickOptionNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumFieldTypeFilter<$PrismaModel = never> = {
@@ -166705,6 +166901,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -166760,6 +166957,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -167338,6 +167536,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -167363,6 +167562,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -169063,6 +169263,7 @@ export namespace Prisma {
     email?: StringNullableFilter<"Contact"> | string | null
     phone?: StringNullableFilter<"Contact"> | string | null
     company?: StringNullableFilter<"Contact"> | string | null
+    company_type?: StringNullableFilter<"Contact"> | string | null
     website?: StringNullableFilter<"Contact"> | string | null
     google_maps_url?: StringNullableFilter<"Contact"> | string | null
     linkedin_url?: StringNullableFilter<"Contact"> | string | null
@@ -169396,6 +169597,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFilter<"Reminder"> | $Enums.ReminderStatus
     source?: EnumReminderSourceFilter<"Reminder"> | $Enums.ReminderSource
     type?: EnumReminderTypeFilter<"Reminder"> | $Enums.ReminderType
+    quick_option?: EnumReminderQuickOptionNullableFilter<"Reminder"> | $Enums.ReminderQuickOption | null
     job_id?: StringNullableFilter<"Reminder"> | string | null
     outreach_message_uuid?: StringNullableFilter<"Reminder"> | string | null
     metadata?: JsonNullableFilter<"Reminder">
@@ -170325,6 +170527,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     invitations?: OrganisationInvitationCreateNestedManyWithoutOrganisationInput
@@ -170385,6 +170588,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     invitations?: OrganisationInvitationUncheckedCreateNestedManyWithoutOrganisationInput
@@ -170544,6 +170748,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     invitations?: OrganisationInvitationUpdateManyWithoutOrganisationNestedInput
@@ -170604,6 +170809,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     invitations?: OrganisationInvitationUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -170753,6 +170959,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -170813,6 +171020,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -170972,6 +171180,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -171032,6 +171241,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -171181,6 +171391,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -171241,6 +171452,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -171400,6 +171612,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -171460,6 +171673,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -171609,6 +171823,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -171669,6 +171884,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -171801,6 +172017,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -171856,6 +172073,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -172054,6 +172272,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -172114,6 +172333,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -172361,6 +172581,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -172421,6 +172642,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -172496,6 +172718,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -172556,6 +172779,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -172789,6 +173013,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -172849,6 +173074,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -172967,6 +173193,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -173027,6 +173254,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -173556,6 +173784,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -173611,6 +173840,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -173927,6 +174157,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -173987,6 +174218,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -174485,6 +174717,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -174510,6 +174743,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -174920,6 +175154,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -174980,6 +175215,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -175542,6 +175778,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -175598,6 +175835,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -175663,6 +175901,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -175719,6 +175958,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -175768,6 +176008,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -175824,6 +176065,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -175889,6 +176131,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -175945,6 +176188,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -175994,6 +176238,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -176050,6 +176295,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -176163,6 +176409,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -176219,6 +176466,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -176322,6 +176570,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -176378,6 +176627,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -176443,6 +176693,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -176499,6 +176750,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -176548,6 +176800,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -176604,6 +176857,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -176695,6 +176949,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -176751,6 +177006,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -176831,6 +177087,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -176891,6 +177148,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -177305,6 +177563,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -177365,6 +177624,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -177673,6 +177933,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -177729,6 +177990,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -177836,6 +178098,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -177892,6 +178155,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -177941,6 +178205,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -177997,6 +178262,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -178062,6 +178328,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178118,6 +178385,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178167,6 +178435,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -178223,6 +178492,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -178276,6 +178546,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -178336,6 +178607,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -178604,6 +178876,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178660,6 +178933,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178719,6 +178993,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -178779,6 +179054,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -179042,6 +179318,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -179102,6 +179379,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -179167,6 +179445,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -179223,6 +179502,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -179620,6 +179900,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -179646,6 +179927,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -179735,6 +180017,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -179795,6 +180078,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -179866,6 +180150,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -179922,6 +180207,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180388,6 +180674,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -180448,6 +180735,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -180513,6 +180801,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -180569,6 +180858,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -180732,6 +181022,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -180792,6 +181083,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -180863,6 +181155,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180919,6 +181212,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180983,6 +181277,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -181043,6 +181338,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -181385,6 +181681,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -181445,6 +181742,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -182264,6 +182562,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -182320,6 +182619,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -182660,6 +182960,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -182716,6 +183017,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183028,6 +183330,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -183088,6 +183391,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -183247,6 +183551,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -183307,6 +183612,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -183456,6 +183762,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -183516,6 +183823,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -183591,6 +183899,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -183651,6 +183960,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -183710,6 +184020,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -183770,6 +184081,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -184124,6 +184436,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -184184,6 +184497,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -184381,6 +184695,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -184441,6 +184756,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -184819,6 +185135,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -184879,6 +185196,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -185215,6 +185533,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -185275,6 +185594,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -185350,6 +185670,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -185410,6 +185731,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -185469,6 +185791,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -185529,6 +185852,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -186014,6 +186338,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -186074,6 +186399,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -186455,6 +186781,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -186511,6 +186838,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -186680,6 +187008,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -186736,6 +187065,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -186784,6 +187114,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -186844,6 +187175,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -187003,6 +187335,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -187063,6 +187396,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -187212,6 +187546,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -187272,6 +187607,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -187413,6 +187749,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -187473,6 +187810,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -187947,6 +188285,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -188007,6 +188346,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -188082,6 +188422,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -188142,6 +188483,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -188201,6 +188543,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -188261,6 +188604,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -188336,6 +188680,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -188396,6 +188741,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -188455,6 +188801,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -188515,6 +188862,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -188667,6 +189015,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -188727,6 +189076,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -189114,6 +189464,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -189174,6 +189525,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -189239,6 +189591,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -189295,6 +189648,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -189673,6 +190027,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -189733,6 +190088,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -189804,6 +190160,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -189860,6 +190217,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -190237,6 +190595,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -190263,6 +190622,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -190384,6 +190744,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -190410,6 +190771,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -190520,6 +190882,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -190580,6 +190943,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -190727,6 +191091,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -190787,6 +191152,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -191039,6 +191405,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -191095,6 +191462,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -191303,6 +191671,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -191359,6 +191728,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -191649,6 +192019,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -191709,6 +192080,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -191966,6 +192338,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -192026,6 +192399,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -192285,6 +192659,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -192345,6 +192720,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -192420,6 +192796,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -192480,6 +192857,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -192539,6 +192917,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -192599,6 +192978,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -192674,6 +193054,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -192734,6 +193115,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -192793,6 +193175,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -192853,6 +193236,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -193045,6 +193429,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -193105,6 +193490,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -193270,6 +193656,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -193330,6 +193717,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -193405,6 +193793,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -193465,6 +193854,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -193524,6 +193914,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -193584,6 +193975,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -193820,6 +194212,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -193880,6 +194273,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -194802,6 +195196,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -194862,6 +195257,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -195051,6 +195447,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -195111,6 +195508,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -195296,6 +195694,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -195356,6 +195755,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -195515,6 +195915,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -195575,6 +195976,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -195724,6 +196126,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -195784,6 +196187,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -195943,6 +196347,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -196003,6 +196408,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -196152,6 +196558,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -196212,6 +196619,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -196371,6 +196779,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -196431,6 +196840,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -196580,6 +196990,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -196640,6 +197051,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -196715,6 +197127,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -196775,6 +197188,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -196834,6 +197248,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -196894,6 +197309,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -196994,6 +197410,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -197054,6 +197471,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -197195,6 +197613,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -197255,6 +197674,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -197443,6 +197863,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -197503,6 +197924,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -197740,6 +198162,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -197800,6 +198223,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -198043,6 +198467,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -198103,6 +198528,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -198342,6 +198768,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -198402,6 +198829,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -198645,6 +199073,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -198705,6 +199134,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -198944,6 +199374,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -199004,6 +199435,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -199518,6 +199950,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -199578,6 +200011,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -200303,6 +200737,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -200363,6 +200798,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -200570,6 +201006,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -200626,6 +201063,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -200953,6 +201391,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -201013,6 +201452,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -201232,6 +201672,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -201288,6 +201729,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -201584,6 +202026,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -201644,6 +202087,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -201897,6 +202341,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -201953,6 +202398,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -202227,6 +202673,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -202253,6 +202700,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -202279,6 +202727,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -202305,6 +202754,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -202363,6 +202813,7 @@ export namespace Prisma {
     dedupe_key: string
     status: $Enums.BookingNotificationStatus
     error?: string | null
+    provider_message_id?: string | null
     sent_at?: Date | string | null
     created_at?: Date | string
   }
@@ -202375,6 +202826,7 @@ export namespace Prisma {
     dedupe_key: string
     status: $Enums.BookingNotificationStatus
     error?: string | null
+    provider_message_id?: string | null
     sent_at?: Date | string | null
     created_at?: Date | string
   }
@@ -202407,6 +202859,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -202467,6 +202920,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -202738,6 +203192,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -202794,6 +203249,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -203092,6 +203548,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -203118,6 +203575,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -203150,6 +203608,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -203176,6 +203635,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -203233,6 +203693,7 @@ export namespace Prisma {
     dedupe_key?: StringFilter<"BookingNotification"> | string
     status?: EnumBookingNotificationStatusFilter<"BookingNotification"> | $Enums.BookingNotificationStatus
     error?: StringNullableFilter<"BookingNotification"> | string | null
+    provider_message_id?: StringNullableFilter<"BookingNotification"> | string | null
     sent_at?: DateTimeNullableFilter<"BookingNotification"> | Date | string | null
     created_at?: DateTimeFilter<"BookingNotification"> | Date | string
   }
@@ -203244,6 +203705,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -203304,6 +203766,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -203563,6 +204026,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -203623,6 +204087,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -203878,6 +204343,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -203938,6 +204404,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -204013,6 +204480,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -204073,6 +204541,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -204132,6 +204601,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -204192,6 +204662,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -204313,6 +204784,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -204373,6 +204845,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -204484,6 +204957,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -204544,6 +205018,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -204797,6 +205272,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -204853,6 +205329,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -204917,6 +205394,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -204977,6 +205455,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -205248,6 +205727,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -205304,6 +205784,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -205946,6 +206427,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -206006,6 +206488,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -206270,6 +206753,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -206330,6 +206814,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -206495,6 +206980,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberCreateNestedManyWithoutOrganisationInput
@@ -206555,6 +207041,7 @@ export namespace Prisma {
     timezone?: string
     reply_to_email?: string | null
     reply_forward_email?: string | null
+    booking_notification_email?: string | null
     created_at?: Date | string
     updated_at?: Date | string
     members?: OrganisationMemberUncheckedCreateNestedManyWithoutOrganisationInput
@@ -206714,6 +207201,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUpdateManyWithoutOrganisationNestedInput
@@ -206774,6 +207262,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     reply_to_email?: NullableStringFieldUpdateOperationsInput | string | null
     reply_forward_email?: NullableStringFieldUpdateOperationsInput | string | null
+    booking_notification_email?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: OrganisationMemberUncheckedUpdateManyWithoutOrganisationNestedInput
@@ -209155,6 +209644,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -209389,6 +209879,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -210121,6 +210612,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -210176,6 +210668,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -210229,6 +210722,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -210889,6 +211383,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -210914,6 +211409,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -210938,6 +211434,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -212762,6 +213259,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -212871,6 +213369,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -212926,6 +213425,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -212979,6 +213479,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -213195,6 +213696,7 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     company?: string | null
+    company_type?: string | null
     website?: string | null
     google_maps_url?: string | null
     linkedin_url?: string | null
@@ -213242,6 +213744,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -213297,6 +213800,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -213350,6 +213854,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     company?: NullableStringFieldUpdateOperationsInput | string | null
+    company_type?: NullableStringFieldUpdateOperationsInput | string | null
     website?: NullableStringFieldUpdateOperationsInput | string | null
     google_maps_url?: NullableStringFieldUpdateOperationsInput | string | null
     linkedin_url?: NullableStringFieldUpdateOperationsInput | string | null
@@ -213546,6 +214051,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     outreach_message_uuid?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -214065,6 +214571,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -214090,6 +214597,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -214114,6 +214622,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     outreach_message_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -214900,6 +215409,7 @@ export namespace Prisma {
     status?: $Enums.ReminderStatus
     source?: $Enums.ReminderSource
     type?: $Enums.ReminderType
+    quick_option?: $Enums.ReminderQuickOption | null
     job_id?: string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: string | null
@@ -214965,6 +215475,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -214991,6 +215502,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -215015,6 +215527,7 @@ export namespace Prisma {
     status?: EnumReminderStatusFieldUpdateOperationsInput | $Enums.ReminderStatus
     source?: EnumReminderSourceFieldUpdateOperationsInput | $Enums.ReminderSource
     type?: EnumReminderTypeFieldUpdateOperationsInput | $Enums.ReminderType
+    quick_option?: NullableEnumReminderQuickOptionFieldUpdateOperationsInput | $Enums.ReminderQuickOption | null
     job_id?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     calendar_event_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -218646,6 +219159,7 @@ export namespace Prisma {
     dedupe_key: string
     status: $Enums.BookingNotificationStatus
     error?: string | null
+    provider_message_id?: string | null
     sent_at?: Date | string | null
     created_at?: Date | string
   }
@@ -218692,6 +219206,7 @@ export namespace Prisma {
     dedupe_key?: StringFieldUpdateOperationsInput | string
     status?: EnumBookingNotificationStatusFieldUpdateOperationsInput | $Enums.BookingNotificationStatus
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_message_id?: NullableStringFieldUpdateOperationsInput | string | null
     sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -218704,6 +219219,7 @@ export namespace Prisma {
     dedupe_key?: StringFieldUpdateOperationsInput | string
     status?: EnumBookingNotificationStatusFieldUpdateOperationsInput | $Enums.BookingNotificationStatus
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_message_id?: NullableStringFieldUpdateOperationsInput | string | null
     sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -218716,6 +219232,7 @@ export namespace Prisma {
     dedupe_key?: StringFieldUpdateOperationsInput | string
     status?: EnumBookingNotificationStatusFieldUpdateOperationsInput | $Enums.BookingNotificationStatus
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_message_id?: NullableStringFieldUpdateOperationsInput | string | null
     sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }

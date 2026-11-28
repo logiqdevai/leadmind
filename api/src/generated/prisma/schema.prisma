@@ -61,15 +61,17 @@ model User {
 }
 
 model Organisation {
-  id                  Int      @id @default(autoincrement())
-  uuid                String   @unique @default(uuid())
-  name                String
-  slug                String   @unique
-  timezone            String   @default("UTC")
-  reply_to_email      String?  @unique
-  reply_forward_email String?
-  created_at          DateTime @default(now())
-  updated_at          DateTime @updatedAt
+  id                         Int      @id @default(autoincrement())
+  uuid                       String   @unique @default(uuid())
+  name                       String
+  slug                       String   @unique
+  timezone                   String   @default("UTC")
+  reply_to_email             String?  @unique
+  reply_forward_email        String?
+  /// Where booking alerts for the organiser go. Empty: no booking email is sent to the organiser.
+  booking_notification_email String?
+  created_at                 DateTime @default(now())
+  updated_at                 DateTime @updatedAt
 
   members                   OrganisationMember[]
   invitations               OrganisationInvitation[]
@@ -372,6 +374,8 @@ model Contact {
   email                     String?
   phone                     String?
   company                   String?
+  /// Free-text business type (e.g. "Hotel"); the app offers a long preset list but any value is stored.
+  company_type              String?
   website                   String?
   google_maps_url           String?
   linkedin_url              String?
@@ -426,6 +430,7 @@ model Contact {
   @@index([unsubscribed_at])
   @@index([bounced_at])
   @@index([last_interaction_at])
+  @@index([organisation_uuid, company_type])
 }
 
 /// One opening interval of a contact's business on one weekday; several rows per day = split shifts.
@@ -1267,6 +1272,7 @@ enum CallNoteStatus {
   NOT_AVAILABLE
   NOT_INTERESTED
   CALL_LATER
+  THEY_WILL_CALL
   SEND_INFO
   WRONG_NUMBER
   DO_NOT_CALL
@@ -1673,25 +1679,38 @@ enum ReminderType {
   FOLLOW_UP
 }
 
+/// Ready-made reason picked from the reminder's Quick options list; stored so reminders can be filtered by it.
+enum ReminderQuickOption {
+  CALL_LATER
+  SEND_EMAIL
+  SEND_INFO
+  SEND_PROPOSAL
+  BOOK_MEETING
+  FOLLOW_UP
+  CHECK_IN
+  THEY_WILL_CALL
+}
+
 model Reminder {
-  id                       Int            @id @default(autoincrement())
-  uuid                     String         @unique @default(uuid())
+  id                       Int                  @id @default(autoincrement())
+  uuid                     String               @unique @default(uuid())
   organisation_uuid        String
   contact_uuid             String
   title                    String?
-  notes                    String?        @db.Text
+  notes                    String?              @db.Text
   remind_at                DateTime
-  status                   ReminderStatus @default(PENDING)
-  source                   ReminderSource @default(MANUAL)
-  type                     ReminderType   @default(GENERAL)
-  job_id                   String?        @unique
+  status                   ReminderStatus       @default(PENDING)
+  source                   ReminderSource       @default(MANUAL)
+  type                     ReminderType         @default(GENERAL)
+  quick_option             ReminderQuickOption?
+  job_id                   String?              @unique
   outreach_message_uuid    String?
   metadata                 Json?
   /// Google Calendar event mirroring this reminder, on the calendar connection that created it.
   calendar_event_id        String?
   calendar_connection_uuid String?
   /// Private reminders are only visible to, and notified to, the member who created them.
-  is_private               Boolean        @default(false)
+  is_private               Boolean              @default(false)
   created_by_user_uuid     String?
 
   created_at DateTime @default(now())
@@ -1712,6 +1731,7 @@ model Reminder {
   @@index([status])
   @@index([organisation_uuid, status])
   @@index([organisation_uuid, remind_at])
+  @@index([organisation_uuid, quick_option])
   @@index([outreach_message_uuid])
   @@map("reminders")
 }
@@ -2914,20 +2934,23 @@ model BookingInvitation {
 
 /// One row per email attempt; dedupe_key makes retries and duplicate jobs idempotent.
 model BookingNotification {
-  id              Int                       @id @default(autoincrement())
-  uuid            String                    @unique @default(uuid())
-  booking_uuid    String
-  kind            BookingNotificationKind
-  recipient_email String
-  dedupe_key      String                    @unique
-  status          BookingNotificationStatus
-  error           String?                   @db.Text
-  sent_at         DateTime?
-  created_at      DateTime                  @default(now())
+  id                  Int                       @id @default(autoincrement())
+  uuid                String                    @unique @default(uuid())
+  booking_uuid        String
+  kind                BookingNotificationKind
+  recipient_email     String
+  dedupe_key          String                    @unique
+  status              BookingNotificationStatus
+  error               String?                   @db.Text
+  /// Email provider message id, used to match later bounce / suppression webhooks to this notification.
+  provider_message_id String?
+  sent_at             DateTime?
+  created_at          DateTime                  @default(now())
 
   booking Booking @relation(fields: [booking_uuid], references: [uuid], onDelete: Cascade)
 
   @@index([booking_uuid])
+  @@index([provider_message_id])
   @@map("booking_notifications")
 }
 

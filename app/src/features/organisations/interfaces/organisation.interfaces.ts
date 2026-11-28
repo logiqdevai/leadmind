@@ -22,6 +22,7 @@ export interface OrganisationSummary {
     timezone: string;
     reply_to_email: string | null;
     reply_forward_email: string | null;
+    booking_notification_email?: string | null;
     role: OrganisationRole;
     created_at: string;
     updated_at: string;
@@ -105,6 +106,7 @@ export interface UpdateOrganisationDto {
     timezone?: string;
     reply_to_email?: string | null;
     reply_forward_email?: string | null;
+    booking_notification_email?: string | null;
 }
 
 export interface CreateInvitationDto {

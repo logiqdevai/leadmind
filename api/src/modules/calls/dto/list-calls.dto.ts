@@ -15,12 +15,12 @@ export class ListCallsDto {
     @Min(1)
     page?: number = 1;
 
-    @ApiPropertyOptional({ default: 25, maximum: 100 })
+    @ApiPropertyOptional({ default: 25, maximum: 10000 })
     @IsOptional()
     @Type(() => Number)
     @IsInt()
     @Min(1)
-    @Max(100)
+    @Max(10000)
     limit?: number = 25;
 
     @ApiPropertyOptional({ description: 'Contact name, email or phone' })

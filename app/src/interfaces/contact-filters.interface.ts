@@ -9,6 +9,7 @@ export interface ContactFilters {
     filter_uuid?: string;
     contact_list_uuid?: string;
     source_type?: SourceType;
+    company_type?: string;
     status?: LeadStatus;
     tags?: string[];
     score_rules?: ContactScoreRule[];
