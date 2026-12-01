@@ -2,6 +2,7 @@ import { useEffect, useRef, type FC } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Modal } from "@heroui/react";
 import { cn } from "@/lib/utils";
+import { useMyCallsToday } from "@/features/calls/hooks/use-calls";
 import { contactsQueryKeys } from "@/features/contacts/hooks/use-contacts";
 import { getContact } from "@/features/contacts/services/contacts.service";
 import { ContactStackViewerToolbar } from "../contact-stack-viewer/contact-stack-viewer-toolbar";
@@ -26,6 +27,7 @@ export const ContactCallViewerModal: FC<ContactStackViewerProps> = ({
 }) => {
     const queryClient = useQueryClient();
     const bodyRef = useRef<HTMLDivElement | null>(null);
+    const callsToday = useMyCallsToday(isOpen);
 
     const { navigation, goPrev, goNext } = useContactStackNavigation({
         contactUuids,
@@ -95,6 +97,12 @@ export const ContactCallViewerModal: FC<ContactStackViewerProps> = ({
                             onPrev={goPrev}
                             onNext={goNext}
                         />
+                    ) : null}
+
+                    {callsToday !== undefined ? (
+                        <div className="shrink-0 border-b border-separator px-4 py-1.5 text-xs text-muted sm:px-6">
+                            Your calls today: <span className="font-semibold tabular-nums text-foreground">{callsToday}</span>
+                        </div>
                     ) : null}
 
                     <div
