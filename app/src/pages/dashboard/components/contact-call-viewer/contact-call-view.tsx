@@ -143,15 +143,7 @@ export const ContactCallView: FC<ContactCallViewProps> = ({ contactUuid }) => {
 
     return (
         <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0 space-y-0.5">
-                    <h2 className="text-xl font-semibold tracking-tight text-foreground leading-snug break-words">
-                        {contact.name?.trim() || "Unnamed contact"}
-                    </h2>
-                    {contact.company?.trim() ? (
-                        <p className="text-sm text-muted break-words">{contact.company.trim()}</p>
-                    ) : null}
-                </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-end">
                 <Select
                     aria-label="CRM status"
                     className="w-full sm:w-48 shrink-0"

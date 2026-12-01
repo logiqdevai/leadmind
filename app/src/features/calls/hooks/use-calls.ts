@@ -31,6 +31,8 @@ export function useCallStats(query: Omit<ListCallsQuery, "page" | "limit" | "sor
 export interface MyCallsToday {
     /** Calls with the Connected outcome; the headline number. */
     connected: number;
+    /** Calls where the caller reached the owner. */
+    reachedOwner: number;
     /** Quick-note status counts for today's calls, empty ones left out. */
     breakdown: { status: CallNoteStatus; count: number }[];
 }
@@ -54,6 +56,7 @@ export function useMyCallsToday(isActive = true): MyCallsToday | undefined {
     if (!currentUserUuid || !data) return undefined;
     return {
         connected: data.connected,
+        reachedOwner: data.reached_owner,
         breakdown: data.by_note_status
             .filter((row): row is { status: CallNoteStatus; count: number } => row.status !== null && row.count > 0)
             .sort((a, b) => b.count - a.count),
