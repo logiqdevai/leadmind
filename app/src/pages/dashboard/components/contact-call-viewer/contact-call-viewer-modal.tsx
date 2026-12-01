@@ -2,6 +2,7 @@ import { useEffect, useRef, type FC } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Modal } from "@heroui/react";
 import { cn } from "@/lib/utils";
+import { CALL_NOTE_STATUS_LABELS } from "@/features/contacts/constants/call-note-status.constants";
 import { useMyCallsToday } from "@/features/calls/hooks/use-calls";
 import { contactsQueryKeys } from "@/features/contacts/hooks/use-contacts";
 import { getContact } from "@/features/contacts/services/contacts.service";
@@ -99,9 +100,18 @@ export const ContactCallViewerModal: FC<ContactStackViewerProps> = ({
                         />
                     ) : null}
 
-                    {callsToday !== undefined ? (
-                        <div className="shrink-0 border-b border-separator px-4 py-1.5 text-xs text-muted sm:px-6">
-                            Your calls today: <span className="font-semibold tabular-nums text-foreground">{callsToday}</span>
+                    {callsToday ? (
+                        <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-separator px-4 py-1.5 text-xs text-muted sm:px-6">
+                            <span>
+                                Connected calls today:{" "}
+                                <span className="font-semibold tabular-nums text-foreground">{callsToday.connected}</span>
+                            </span>
+                            {callsToday.breakdown.map(({ status, count }) => (
+                                <span key={status} className="inline-flex items-center gap-1">
+                                    {CALL_NOTE_STATUS_LABELS[status]}
+                                    <span className="font-semibold tabular-nums text-foreground">{count}</span>
+                                </span>
+                            ))}
                         </div>
                     ) : null}
 

@@ -9,7 +9,6 @@ import {
 } from "@/features/contacts/interfaces/contact.interface";
 import { useLogCall, useUpdateInteraction } from "@/features/contacts/hooks/use-contacts";
 import { cn } from "@/lib/utils";
-import { useMyCallsToday } from "@/features/calls/hooks/use-calls";
 import {
   CALL_NOTE_STATUS_OPTIONS,
   isCallNoteStatus,
@@ -57,9 +56,6 @@ export function LogCallModal({ contactUuid, interaction, isOpen, onOpenChange }:
   const [occurredAt, setOccurredAt] = useState<string>(() => toLocalDatetimeValue(new Date()));
   const [notes, setNotes] = useState<string>("");
   const [quickNote, setQuickNote] = useState<CallNoteStatus | null>(null);
-
-  // Calls the signed-in user has logged today, refreshed whenever a call is logged.
-  const callsToday = useMyCallsToday(isOpen);
 
   const handleQuickNote = (id: string) => {
     const preset = QUICK_NOTES.find((n) => n.id === id);
@@ -131,11 +127,6 @@ export function LogCallModal({ contactUuid, interaction, isOpen, onOpenChange }:
           <Modal.CloseTrigger />
           <Modal.Header>
             <Modal.Heading>{isEditing ? "Edit call" : "Log call"}</Modal.Heading>
-            {callsToday !== undefined && (
-              <p className="text-sm text-muted">
-                You've made {callsToday} {callsToday === 1 ? "call" : "calls"} today
-              </p>
-            )}
           </Modal.Header>
           <Modal.Body className="space-y-4">
             <div className="flex flex-col gap-1.5">
